@@ -1,0 +1,122 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "replace-me",
+  "name": "City name",
+  "country": "Country",
+  "timezone": "Region/City",
+  "currency": "XXX",
+  "summary": "One or two sentences on why to go and how this pack is angled (loyalty, food, wine, coffee).",
+  "recommendedDays": 5,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": 0, "lng": 0 },
+    "zoom": 13,
+    "bounds": { "south": -0.1, "west": -0.1, "north": 0.1, "east": 0.1 },
+    "neighbourhoods": [
+      { "id": "central", "name": "Central", "center": { "lat": 0, "lng": 0 }, "blurb": "Why stay or eat here.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "XXX",
+    "origins": {
+      "HKG": {
+        "label": "From Hong Kong",
+        "routes": [
+          {
+            "id": "hkg-xxx-cx",
+            "carriers": ["CX"],
+            "path": ["HKG", "XXX"],
+            "flightNumbers": ["CX 123"],
+            "cabin": "business",
+            "duration": "≈ 3h",
+            "awardNotes": "Award sweet spots (Qantas Points / Avios / Asia Miles).",
+            "statusEarnNote": "Status Credit earn note.",
+            "rank": 1,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            { "id": "hkg-the-pier-first", "name": "Cathay Pacific The Pier, First", "airport": "HKG", "terminal": "T1", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "verified": false }
+          ],
+          "transit": [],
+          "arrival": []
+        }
+      },
+      "SYD": {
+        "label": "From Sydney",
+        "routes": [
+          { "id": "syd-xxx-qf", "carriers": ["QF"], "path": ["SYD", "XXX"], "cabin": "business", "duration": "≈ 9h", "verified": false }
+        ],
+        "lounges": {
+          "departure": [
+            { "id": "syd-qf-first", "name": "Qantas International First Lounge", "airport": "SYD", "terminal": "T1", "accessBasis": "emerald", "verified": false }
+          ],
+          "transit": [],
+          "arrival": []
+        }
+      }
+    },
+    "arrivalLounges": [
+      { "id": "xxx-arrival-lounge", "name": "Lounge at destination", "airport": "XXX", "accessBasis": "business", "verified": false }
+    ],
+    "amexFallback": [
+      { "id": "hkg-amex-centurion", "name": "The Centurion Lounge Hong Kong", "airport": "HKG", "terminal": "T1", "accessBasis": "centurion", "verified": false },
+      { "id": "xxx-priority-pass", "name": "Priority Pass lounge", "airport": "XXX", "accessBasis": "priority-pass", "verified": false }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "example-ihg-hotel",
+      "name": "InterContinental Example",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "central",
+      "lat": 0, "lng": 0,
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Why this is the Home Base.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "example-ihg-hotel",
+  "places": [
+    {
+      "id": "example-restaurant",
+      "name": "Example restaurant",
+      "category": "restaurant",
+      "tags": ["local-traditional"],
+      "neighbourhoodId": "central",
+      "lat": 0, "lng": 0,
+      "description": "What to order and when to go.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["A clean-eating dish"] },
+      "googleMapsQuery": "Example restaurant City",
+      "verified": false
+    },
+    {
+      "id": "example-wine-bar",
+      "name": "Example wine bar",
+      "category": "wine-bar",
+      "tags": ["by-the-glass"],
+      "neighbourhoodId": "central",
+      "lat": 0, "lng": 0,
+      "description": "Vibe and booking notes.",
+      "sommelierNotes": "List depth, regions, markups, Coravin pours.",
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      { "id": "day-arrival", "title": "Arrive", "kind": "arrival", "priority": "core", "slots": { "evening": [{ "text": "Dinner", "ref": "example-restaurant" }] }, "verified": false },
+      { "id": "day-one", "title": "Core day", "kind": "standard", "priority": "core", "order": 10, "slots": { "morning": [{ "text": "Something" }], "evening": [{ "text": "Wine", "ref": "example-wine-bar" }] }, "verified": false },
+      { "id": "day-departure", "title": "Depart", "kind": "departure", "priority": "core", "slots": { "morning": [{ "text": "Late checkout", "ref": "example-ihg-hotel" }] }, "verified": false }
+    ]
+  },
+  "tips": [
+    { "id": "tip-example", "title": "Tip title", "body": "Tip body.", "verified": false }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "destinations": [
+    { "slug": "singapore", "name": "Singapore", "country": "Singapore", "file": "singapore.json" }
+  ]
+}

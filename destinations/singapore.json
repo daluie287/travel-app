@@ -1,0 +1,813 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "singapore",
+  "name": "Singapore",
+  "country": "Singapore",
+  "timezone": "Asia/Singapore",
+  "currency": "SGD",
+  "summary": "A one-week starter pack built around oneworld Emerald flying from HKG or SYD, an IHG Diamond Ambassador Home Base on the river, hawker classics, specialty coffee and a short list of serious wine bars. DRAFT seed data: every item needs verification.",
+  "recommendedDays": 7,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": 1.2905, "lng": 103.8470 },
+    "zoom": 13,
+    "bounds": { "south": 1.225, "west": 103.785, "north": 1.375, "east": 104.005 },
+    "neighbourhoods": [
+      { "id": "robertson-quay", "name": "Robertson Quay", "center": { "lat": 1.2905, "lng": 103.8385 }, "blurb": "Quiet riverside stretch with good coffee, early runs along the Singapore River and easy taxis everywhere.", "verified": false },
+      { "id": "tiong-bahru", "name": "Tiong Bahru", "center": { "lat": 1.2848, "lng": 103.8318 }, "blurb": "1930s Art Deco walk-ups, an excellent wet market and hawker centre, bakeries and indie shops.", "verified": false },
+      { "id": "chinatown-keong-saik", "name": "Chinatown / Keong Saik", "center": { "lat": 1.2808, "lng": 103.8430 }, "blurb": "Shophouse dining strip: Keong Saik, Bukit Pasoh, Club Street and Amoy Street. The densest cluster of good restaurants and wine bars.", "verified": false },
+      { "id": "marina-bay", "name": "Marina Bay & Civic District", "center": { "lat": 1.2870, "lng": 103.8560 }, "blurb": "Colonial civic core, National Gallery, the bay and Gardens by the Bay.", "verified": false },
+      { "id": "bugis", "name": "Bugis & Kampong Glam", "center": { "lat": 1.3010, "lng": 103.8570 }, "blurb": "Kampong Glam's Malay-Arab heritage streets, Sultan Mosque and nearby Jalan Besar coffee.", "verified": false },
+      { "id": "orchard", "name": "Orchard", "center": { "lat": 1.3045, "lng": 103.8320 }, "blurb": "Shopping spine; mostly useful for errands and a couple of hotel bars.", "verified": false },
+      { "id": "dempsey", "name": "Dempsey & Botanic Gardens", "center": { "lat": 1.3060, "lng": 103.8125 }, "blurb": "Former barracks turned restaurant enclave, next to the UNESCO-listed Botanic Gardens.", "verified": false },
+      { "id": "katong", "name": "Katong / Joo Chiat", "center": { "lat": 1.3055, "lng": 103.9035 }, "blurb": "Peranakan shophouses, laksa, kueh and the East Coast Park seafront.", "verified": false },
+      { "id": "sentosa", "name": "Sentosa", "center": { "lat": 1.2490, "lng": 103.8300 }, "blurb": "Resort island; mostly relevant for Capella and a beach afternoon.", "verified": false },
+      { "id": "changi", "name": "Changi", "center": { "lat": 1.3580, "lng": 103.9890 }, "blurb": "Airport and Jewel; worth a late check-in or a pre-flight walk.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "SIN",
+    "notes": "Draft. Flight numbers and schedules change seasonally; confirm on qantas.com / cathaypacific.com before booking. oneworld Emerald gives First lounge access when departing on any oneworld flight.",
+    "origins": {
+      "HKG": {
+        "label": "From Hong Kong",
+        "routes": [
+          {
+            "id": "hkg-sin-cx",
+            "carriers": ["CX"],
+            "path": ["HKG", "SIN"],
+            "flightNumbers": ["CX 691", "CX 715", "CX 759"],
+            "cabin": "business",
+            "duration": "≈ 3h 55m",
+            "frequency": "Multiple daily",
+            "awardNotes": "Short-haul Asia Miles and Qantas Classic Reward pricing is usually good value in Business; Avios distance-based pricing for HKG–SIN is also worth comparing.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer.",
+            "notes": "Typically regional Business (lie-flat on some A350 rotations). Check aircraft type before booking.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "hkg-sin-cx-a350",
+            "carriers": ["CX"],
+            "path": ["HKG", "SIN"],
+            "cabin": "premium-economy",
+            "duration": "≈ 3h 55m",
+            "awardNotes": "Cheaper cash fares; upgrade with Asia Miles or Qantas Points where offered.",
+            "statusEarnNote": "Lower Status Credit earn than Business.",
+            "rank": 3,
+            "verified": false
+          },
+          {
+            "id": "hkg-nrt-sin-jl",
+            "carriers": ["JL"],
+            "path": ["HKG", "NRT", "SIN"],
+            "cabin": "business",
+            "duration": "≈ 12h incl. connection",
+            "awardNotes": "Only worth it as a Tokyo stopover; JAL Business Classic Rewards via Qantas can open up when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "notes": "Stopover option rather than a commuting route.",
+            "rank": 9,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            { "id": "hkg-the-wing-first", "name": "Cathay Pacific The Wing, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 2", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.", "verified": false },
+            { "id": "hkg-the-pier-first", "name": "Cathay Pacific The Pier, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 63", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Calmer than The Wing; good dining room and day suites.", "verified": false },
+            { "id": "hkg-qantas-lounge", "name": "Qantas Hong Kong Lounge", "airport": "HKG", "terminal": "T1", "location": "Near gate 15", "operator": "Qantas", "accessBasis": "business", "accessNote": "Platinum / Emerald or Business ticket.", "notes": "Smaller; useful if CX lounges are busy.", "verified": false }
+          ],
+          "transit": [],
+          "arrival": [
+            { "id": "hkg-the-arrival", "name": "Cathay Pacific The Arrival", "airport": "HKG", "terminal": "T1", "location": "Arrivals hall (landside)", "operator": "Cathay Pacific", "accessBasis": "first", "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.", "notes": "Return leg only: showers after an overnight flight.", "verified": false }
+          ]
+        }
+      },
+      "SYD": {
+        "label": "From Sydney",
+        "routes": [
+          {
+            "id": "syd-sin-qf",
+            "carriers": ["QF"],
+            "path": ["SYD", "SIN"],
+            "flightNumbers": ["QF 1", "QF 81"],
+            "cabin": "business",
+            "duration": "≈ 8h 10m",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward Business seats SYD–SIN release well in advance; Points Plus Pay is a fallback. Consider an upgrade bid on Premium Economy.",
+            "statusEarnNote": "Full Status Credits on QF metal; Lifetime Platinum progress.",
+            "notes": "QF1 continues to London; A380 on some days (upper deck Business).",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "syd-sin-ba",
+            "carriers": ["BA"],
+            "path": ["SYD", "SIN"],
+            "flightNumbers": ["BA 16"],
+            "cabin": "business",
+            "duration": "≈ 8h 15m",
+            "frequency": "Daily",
+            "awardNotes": "Avios Business redemptions on BA16 can be decent value with Reward Flight Saver-style pricing; carrier charges apply.",
+            "statusEarnNote": "Credit to Qantas FF for Status Credits; check fare class earn table.",
+            "notes": "Club Suite on the 777 on most rotations.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "syd-hkg-sin-cx",
+            "carriers": ["CX"],
+            "path": ["SYD", "HKG", "SIN"],
+            "cabin": "business",
+            "duration": "≈ 14h incl. connection",
+            "awardNotes": "Useful if combining with a Hong Kong stop; Classic Reward pricing is per sector.",
+            "statusEarnNote": "Two sectors of Status Credits.",
+            "notes": "Doubles as a HKG home stop on the way.",
+            "rank": 4,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            { "id": "syd-qf-first", "name": "Qantas International First Lounge", "airport": "SYD", "terminal": "T1", "location": "Level 4 after security", "operator": "Qantas", "accessBasis": "emerald", "accessNote": "Platinum / oneworld Emerald on a oneworld departure.", "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.", "verified": false },
+            { "id": "syd-qf-business", "name": "Qantas International Business Lounge", "airport": "SYD", "terminal": "T1", "location": "Level 4 after security", "operator": "Qantas", "accessBasis": "business", "accessNote": "Business ticket or oneworld Sapphire/Emerald.", "verified": false }
+          ],
+          "transit": [
+            { "id": "hkg-the-wing-first", "name": "Cathay Pacific The Wing, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 2", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.", "verified": false },
+            { "id": "hkg-the-pier-first", "name": "Cathay Pacific The Pier, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 63", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Calmer than The Wing; good dining room and day suites.", "verified": false }
+          ],
+          "arrival": [
+            { "id": "syd-qf-arrivals", "name": "Qantas International Arrivals Lounge", "airport": "SYD", "terminal": "T1", "location": "Arrivals level", "operator": "Qantas", "accessBasis": "first", "accessNote": "Return leg only; eligibility rules change, check before relying on it.", "notes": "Draft: confirm this still operates.", "verified": false }
+          ]
+        }
+      }
+    },
+    "arrivalLounges": [
+      { "id": "sin-qf-first", "name": "Qantas Singapore Lounge (First section)", "airport": "SIN", "terminal": "T1", "location": "Level 3, after immigration", "operator": "Qantas", "accessBasis": "emerald", "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).", "notes": "Return-leg pick before QF1/QF81-type departures.", "verified": false },
+      { "id": "sin-qf-business", "name": "Qantas Singapore Lounge (Business section)", "airport": "SIN", "terminal": "T1", "location": "Level 3, after immigration", "operator": "Qantas", "accessBasis": "business", "verified": false },
+      { "id": "sin-ba-lounge", "name": "British Airways Lounge Singapore", "airport": "SIN", "terminal": "T1", "operator": "British Airways", "accessBasis": "emerald", "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).", "verified": false },
+      { "id": "sin-cx-lounge", "name": "Cathay Pacific Lounge Singapore", "airport": "SIN", "terminal": "T4", "operator": "Cathay Pacific", "accessBasis": "business", "accessNote": "Emerald or Business on a CX departure.", "notes": "T4 is separate; the default lounge for CX back to HKG.", "verified": false }
+    ],
+    "amexFallback": [
+      { "id": "hkg-amex-centurion", "name": "The Centurion Lounge Hong Kong", "airport": "HKG", "terminal": "T1", "location": "Near gate 60", "operator": "American Express", "accessBasis": "centurion", "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.", "notes": "Fallback if CX lounges are at capacity.", "verified": false },
+      { "id": "syd-amex-lounge", "name": "American Express Lounge Sydney", "airport": "SYD", "terminal": "T1", "operator": "American Express", "accessBasis": "centurion", "accessNote": "Amex Platinum card holder.", "verified": false },
+      { "id": "sin-pp-plaza-premium", "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)", "airport": "SIN", "terminal": "T1 / T3", "operator": "Plaza Premium / SATS", "accessBasis": "priority-pass", "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.", "verified": false },
+      { "id": "hkg-pp-plaza-premium", "name": "Plaza Premium Lounge (Priority Pass)", "airport": "HKG", "terminal": "T1", "operator": "Plaza Premium", "accessBasis": "priority-pass", "accessNote": "Priority Pass via Amex Platinum.", "verified": false }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "ic-robertson-quay",
+      "name": "InterContinental Singapore Robertson Quay",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2903, "lng": 103.8377,
+      "address": "1 Nanson Road",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade (suites possible) per IHG terms", "Welcome amenity / breakfast choice per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental access depends on room booked — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Default Home Base: quiet river location, walkable to Tiong Bahru and Keong Saik, good for early river runs.",
+      "googleMapsQuery": "InterContinental Singapore Robertson Quay",
+      "verified": false
+    },
+    {
+      "id": "ic-singapore-bugis",
+      "name": "InterContinental Singapore",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "bugis",
+      "lat": 1.2987, "lng": 103.8553,
+      "address": "80 Middle Road",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental on eligible room types"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Restored shophouse wing; good base for Kampong Glam and the civic district.",
+      "verified": false
+    },
+    {
+      "id": "indigo-katong",
+      "name": "Hotel Indigo Singapore Katong",
+      "brand": "Hotel Indigo",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "katong",
+      "lat": 1.3053, "lng": 103.9047,
+      "address": "86 East Coast Road",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Rooftop infinity pool; walk to laksa and kueh. 20–25 min taxi to the CBD.",
+      "verified": false
+    },
+    {
+      "id": "voco-orchard",
+      "name": "voco Orchard Singapore",
+      "brand": "voco",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "orchard",
+      "lat": 1.3068, "lng": 103.8292,
+      "address": "581 Orchard Road",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Draft: confirm brand/name. Practical value option near Orchard and Dempsey.",
+      "verified": false
+    },
+    {
+      "id": "crowne-plaza-changi",
+      "name": "Crowne Plaza Changi Airport",
+      "brand": "Crowne Plaza",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "changi",
+      "lat": 1.3556, "lng": 103.9869,
+      "address": "75 Airport Boulevard",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Late checkout subject to availability — useful for late departures"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Last-night option before a dawn departure; connected to T3.",
+      "verified": false
+    },
+    {
+      "id": "raffles",
+      "name": "Raffles Singapore",
+      "brand": "Raffles",
+      "program": "amex-fhr",
+      "neighbourhoodId": "marina-bay",
+      "lat": 1.2949, "lng": 103.8545,
+      "address": "1 Beach Road",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "All-suite; splurge night or two. Compare FHR rate with Accor/Diamond-equivalent offers.",
+      "verified": false
+    },
+    {
+      "id": "capella",
+      "name": "Capella Singapore",
+      "brand": "Capella",
+      "program": "amex-fhr",
+      "neighbourhoodId": "sentosa",
+      "lat": 1.2484, "lng": 103.8245,
+      "address": "1 The Knolls, Sentosa",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Resort reset at the end of a work trip; isolated from the city food scene.",
+      "verified": false
+    },
+    {
+      "id": "fullerton-bay",
+      "name": "The Fullerton Bay Hotel",
+      "brand": "Fullerton",
+      "program": "amex-fhr",
+      "neighbourhoodId": "marina-bay",
+      "lat": 1.2834, "lng": 103.8533,
+      "address": "80 Collyer Quay",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Bay views, rooftop bar; walk to Chinatown and the CBD.",
+      "verified": false
+    },
+    {
+      "id": "warehouse-hotel",
+      "name": "The Warehouse Hotel",
+      "program": "amex-thc",
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2887, "lng": 103.8372,
+      "address": "320 Havelock Road",
+      "priceLevel": 3,
+      "amexBenefits": ["Room upgrade on arrival when available", "Hotel credit (typically US$100) — The Hotel Collection requires a 2-night minimum", "Draft: confirm THC participation"],
+      "notes": "Converted godown on the river; design-led and small.",
+      "verified": false
+    },
+    {
+      "id": "the-clan",
+      "name": "The Clan Hotel",
+      "program": "independent",
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2817, "lng": 103.8474,
+      "address": "10 Cross Street",
+      "priceLevel": 3,
+      "notes": "Independent option on the Chinatown/CBD edge; check direct-booking perks.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "ic-robertson-quay",
+  "places": [
+    {
+      "id": "tiong-bahru-market",
+      "name": "Tiong Bahru Market & Food Centre",
+      "category": "restaurant",
+      "tags": ["local-traditional", "hawker", "breakfast", "walk-in"],
+      "neighbourhoodId": "tiong-bahru",
+      "lat": 1.2852, "lng": 103.8325,
+      "description": "Wet market downstairs, hawker centre upstairs. Go before 9am for chwee kueh, lor mee and fish soup.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Sliced fish soup (no milk, extra greens)", "Yong tau foo, clear soup", "Fresh-cut fruit from the market"] },
+      "hours": "Early morning to early afternoon; many stalls closed one weekday",
+      "verified": false
+    },
+    {
+      "id": "born",
+      "name": "Born",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2797, "lng": 103.8431,
+      "description": "Tasting menu in the restored Jinrikisha Station building; Chinese-influenced modern cooking. Draft: confirm current Michelin status.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Vegetable-forward tasting menu can be requested", "Ask for lighter sauces"] },
+      "verified": false
+    },
+    {
+      "id": "euphoria",
+      "name": "Euphoria",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2776, "lng": 103.8438,
+      "description": "Vegetable-led French tasting menu on Tras Street. Draft: confirm star and menu format.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Onion-centric, vegetable-first courses", "Lighter, low-butter options on request"] },
+      "verified": false
+    },
+    {
+      "id": "candlenut",
+      "name": "Candlenut",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "local-traditional", "reservation-needed"],
+      "neighbourhoodId": "dempsey",
+      "lat": 1.3036, "lng": 103.8098,
+      "description": "Peranakan cooking with a Michelin star (draft); the 'ah-ma-kase' menu is the way to go.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Wing bean salad", "Grilled fish otak", "Sambal greens, ask for less oil"] },
+      "verified": false
+    },
+    {
+      "id": "burnt-ends",
+      "name": "Burnt Ends",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "dempsey",
+      "lat": 1.3046, "lng": 103.8105,
+      "description": "Wood-fired Australian barbecue in Dempsey. Hard booking; counter seats are the move.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Grilled leeks / vegetables from the oven", "Lean grilled cuts, skip the sanger"] },
+      "sommelierNotes": "Serious Australian and natural list; ask what's open by the glass.",
+      "verified": false
+    },
+    {
+      "id": "labyrinth",
+      "name": "Labyrinth",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "local-traditional", "reservation-needed"],
+      "neighbourhoodId": "marina-bay",
+      "lat": 1.2899, "lng": 103.8556,
+      "description": "Han Li Guang's modern Singaporean tasting menu built on local produce.",
+      "priceLevel": 4,
+      "verified": false
+    },
+    {
+      "id": "chinatown-complex",
+      "name": "Chinatown Complex Food Centre",
+      "category": "restaurant",
+      "tags": ["local-traditional", "hawker", "walk-in"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2823, "lng": 103.8429,
+      "description": "The biggest hawker centre in town; claypot rice and traditional stalls. Go with a target list.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Steamed fish / fish bee hoon soup (no milk)", "Economic rice: steamed tofu + greens"] },
+      "verified": false
+    },
+    {
+      "id": "hjh-maimunah",
+      "name": "Hjh Maimunah",
+      "category": "restaurant",
+      "tags": ["local-traditional", "bib-gourmand", "family-run", "walk-in"],
+      "neighbourhoodId": "bugis",
+      "lat": 1.3026, "lng": 103.8592,
+      "description": "Nasi padang canteen near Kampong Glam; point at what looks good. Draft: confirm Bib Gourmand.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Grilled fish (ikan bakar)", "Sayur lodeh, go light on rice", "Tempeh"] },
+      "verified": false
+    },
+    {
+      "id": "katong-laksa-328",
+      "name": "328 Katong Laksa",
+      "category": "restaurant",
+      "tags": ["local-traditional", "walk-in"],
+      "neighbourhoodId": "katong",
+      "lat": 1.3048, "lng": 103.9056,
+      "description": "Short-cut noodles in coconut laksa, eaten with a spoon. A Katong ritual.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "kim-choo",
+      "name": "Kim Choo Kueh Chang",
+      "category": "restaurant",
+      "tags": ["local-traditional", "family-run", "heritage"],
+      "neighbourhoodId": "katong",
+      "lat": 1.3064, "lng": 103.9049,
+      "description": "Peranakan dumplings (bak chang) and kueh with a small heritage shop upstairs.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "le-bon-funk",
+      "name": "Le Bon Funk",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "late-night"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2826, "lng": 103.8466,
+      "description": "Club Street natural wine bar with very good small plates.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Raw / crudo plates", "Seasonal vegetable dishes"] },
+      "sommelierNotes": "Low-intervention focus (Loire, Jura, Australian minimal-intervention). Ask for something off-list; staff open bottles for the counter.",
+      "verified": false
+    },
+    {
+      "id": "wine-rvlt",
+      "name": "Wine RVLT",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "walk-in"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2843, "lng": 103.8454,
+      "description": "Tiny, relaxed bottle bar in Chinatown; great for a post-dinner glass.",
+      "priceLevel": 2,
+      "sommelierNotes": "Rotating glass pours; skin-contact and pet-nat heavy. A good palate reset after tasting menus.",
+      "verified": false
+    },
+    {
+      "id": "atlas-bar",
+      "name": "Atlas",
+      "category": "wine-bar",
+      "tags": ["cocktails", "old-world", "by-the-glass"],
+      "neighbourhoodId": "bugis",
+      "lat": 1.2992, "lng": 103.8577,
+      "description": "Art Deco grand lobby bar in Parkview Square; gin tower plus a deep Champagne list.",
+      "priceLevel": 4,
+      "sommelierNotes": "Go for the grower Champagne and vintage cuvées; the list is one of the deepest in Asia (draft).",
+      "verified": false
+    },
+    {
+      "id": "burgundy-bar-draft",
+      "name": "Shophouse Burgundy bar (TBC)",
+      "category": "wine-bar",
+      "tags": ["old-world", "by-the-glass", "reservation-needed"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2800, "lng": 103.8418,
+      "description": "Placeholder for a classic Old World / Burgundy-focused bar around Keong Saik. Clara to pick a verified venue.",
+      "priceLevel": 3,
+      "sommelierNotes": "Looking for: Coravin pours of mature Burgundy and Rhône, knowledgeable floor staff, fair markups.",
+      "verified": false
+    },
+    {
+      "id": "common-man",
+      "name": "Common Man Coffee Roasters",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "breakfast"],
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2913, "lng": 103.8394,
+      "description": "Martin Road roastery café a few minutes from the Home Base; reliable flat whites and breakfast.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Eggs + greens bowls", "Smoked salmon on sourdough, no hollandaise"] },
+      "verified": false
+    },
+    {
+      "id": "forty-hands",
+      "name": "Forty Hands",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "breakfast"],
+      "neighbourhoodId": "tiong-bahru",
+      "lat": 1.2845, "lng": 103.8319,
+      "description": "Tiong Bahru specialty coffee pioneer.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "nylon",
+      "name": "Nylon Coffee Roasters",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "walk-in"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2771, "lng": 103.8396,
+      "description": "Tiny Everton Park roaster-bar; best espresso-focused stop in the area. Standing room.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "apartment-coffee",
+      "name": "Apartment Coffee",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "walk-in"],
+      "neighbourhoodId": "bugis",
+      "lat": 1.3022, "lng": 103.8507,
+      "description": "Minimalist Selegie Road bar; light-roast filter and seasonal espresso.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "chye-seng-huat",
+      "name": "Chye Seng Huat Hardware",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "heritage"],
+      "neighbourhoodId": "bugis",
+      "lat": 1.3109, "lng": 103.8569,
+      "description": "Roastery in a former hardware shop on Tyrwhitt Road, Jalan Besar.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "ya-kun",
+      "name": "Ya Kun Kaya Toast (Far East Square)",
+      "category": "coffee",
+      "tags": ["local-traditional", "breakfast", "heritage"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2840, "lng": 103.8486,
+      "description": "Kopi, kaya toast and soft-boiled eggs at the original-style outlet.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Soft-boiled eggs with white pepper and soy", "Kopi-O kosong (black, no sugar)"] },
+      "verified": false
+    },
+    {
+      "id": "river-run",
+      "name": "Singapore River run loop",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor"],
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2896, "lng": 103.8430,
+      "description": "Robertson Quay → Clarke Quay → Boat Quay → Marina Bay and back: ≈ 7–8 km flat loop. Go before 7:30am to beat the heat.",
+      "verified": false
+    },
+    {
+      "id": "delta-pool",
+      "name": "Delta Swimming Complex",
+      "category": "gym-pool",
+      "tags": ["pool", "outdoor"],
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2905, "lng": 103.8292,
+      "description": "Public 50m outdoor pool near Tiong Bahru; cheap and uncrowded early. Draft: confirm open after renovations.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "katong-pool",
+      "name": "Katong Swimming Complex",
+      "category": "gym-pool",
+      "tags": ["pool", "outdoor"],
+      "neighbourhoodId": "katong",
+      "lat": 1.3043, "lng": 103.9095,
+      "description": "Public pool by East Coast; alternative to the Indigo rooftop.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "ic-rq-gym",
+      "name": "InterContinental Robertson Quay gym & pool",
+      "category": "gym-pool",
+      "tags": ["gym", "pool"],
+      "neighbourhoodId": "robertson-quay",
+      "lat": 1.2902, "lng": 103.8379,
+      "description": "Hotel gym and rooftop pool at the Home Base.",
+      "loyaltyNotes": "Hotel guests; check hours at check-in.",
+      "verified": false
+    },
+    {
+      "id": "gardens-by-the-bay",
+      "name": "Gardens by the Bay — Cloud Forest & Flower Dome",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "marina-bay",
+      "lat": 1.2840, "lng": 103.8650,
+      "description": "Go late afternoon for the conservatories, stay for the evening Supertree show.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "national-gallery",
+      "name": "National Gallery Singapore",
+      "category": "activity",
+      "tags": ["museum", "culture", "heritage"],
+      "neighbourhoodId": "marina-bay",
+      "lat": 1.2903, "lng": 103.8515,
+      "description": "Southeast Asian art in the old Supreme Court and City Hall; rooftop views of the Padang.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "botanic-gardens",
+      "name": "Singapore Botanic Gardens",
+      "category": "activity",
+      "tags": ["outdoor", "run-route", "heritage"],
+      "neighbourhoodId": "dempsey",
+      "lat": 1.3138, "lng": 103.8159,
+      "description": "UNESCO-listed gardens; early walk or run, then breakfast in Dempsey.",
+      "verified": false
+    },
+    {
+      "id": "koon-seng-road",
+      "name": "Koon Seng Road Peranakan houses",
+      "category": "activity",
+      "tags": ["heritage", "culture"],
+      "neighbourhoodId": "katong",
+      "lat": 1.3119, "lng": 103.9014,
+      "description": "The pastel shophouse terraces; a short walk from Katong's laksa strip.",
+      "verified": false
+    },
+    {
+      "id": "thian-hock-keng",
+      "name": "Thian Hock Keng Temple",
+      "category": "activity",
+      "tags": ["heritage", "culture"],
+      "neighbourhoodId": "chinatown-keong-saik",
+      "lat": 1.2809, "lng": 103.8476,
+      "description": "Hokkien temple from the 1840s on Telok Ayer Street.",
+      "verified": false
+    },
+    {
+      "id": "kampong-glam",
+      "name": "Kampong Glam & Sultan Mosque",
+      "category": "activity",
+      "tags": ["heritage", "culture", "shopping"],
+      "neighbourhoodId": "bugis",
+      "lat": 1.3023, "lng": 103.8590,
+      "description": "Sultan Mosque, Arab Street textiles and Haji Lane; go late afternoon.",
+      "verified": false
+    },
+    {
+      "id": "jewel-changi",
+      "name": "Jewel Changi — Rain Vortex",
+      "category": "activity",
+      "tags": ["view", "shopping"],
+      "neighbourhoodId": "changi",
+      "lat": 1.3602, "lng": 103.9897,
+      "description": "Indoor waterfall connected to T1; a good last stop before checking in.",
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      {
+        "id": "day-arrival",
+        "title": "Arrive & settle on the river",
+        "kind": "arrival",
+        "priority": "core",
+        "summary": "Land, check in to the Home Base, light dinner nearby.",
+        "slots": {
+          "afternoon": [
+            { "text": "Check in; ask about Diamond upgrade and late checkout", "ref": "ic-robertson-quay" },
+            { "text": "Coffee and a riverside walk", "ref": "common-man" }
+          ],
+          "evening": [
+            { "text": "Easy hawker dinner", "ref": "chinatown-complex" },
+            { "text": "Glass of something natural", "ref": "wine-rvlt" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-tiong-bahru",
+        "title": "Tiong Bahru morning, Keong Saik night",
+        "kind": "standard",
+        "priority": "core",
+        "order": 10,
+        "slots": {
+          "morning": [
+            { "text": "River run loop", "ref": "river-run" },
+            { "text": "Market breakfast", "ref": "tiong-bahru-market" },
+            { "text": "Flat white", "ref": "forty-hands" }
+          ],
+          "afternoon": [{ "text": "Espresso at Everton Park", "ref": "nylon" }],
+          "evening": [
+            { "text": "Tasting menu", "ref": "born" },
+            { "text": "Nightcap on Club Street", "ref": "le-bon-funk" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-civic-bay",
+        "title": "Civic district & the bay",
+        "kind": "standard",
+        "priority": "core",
+        "order": 20,
+        "slots": {
+          "morning": [{ "text": "Kopi and kaya toast", "ref": "ya-kun" }, { "text": "Telok Ayer temples", "ref": "thian-hock-keng" }],
+          "afternoon": [{ "text": "National Gallery", "ref": "national-gallery" }, { "text": "Gardens by the Bay conservatories", "ref": "gardens-by-the-bay" }],
+          "evening": [{ "text": "Modern Singaporean tasting menu", "ref": "labyrinth" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-katong",
+        "title": "Katong & Joo Chiat",
+        "kind": "standard",
+        "priority": "core",
+        "order": 30,
+        "slots": {
+          "morning": [{ "text": "Peranakan terraces walk", "ref": "koon-seng-road" }, { "text": "Kueh and bak chang", "ref": "kim-choo" }],
+          "afternoon": [{ "text": "Laksa", "ref": "katong-laksa-328" }, { "text": "Swim", "ref": "katong-pool" }],
+          "evening": [{ "text": "Back to the river; early night or a quiet glass", "ref": "wine-rvlt" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-dempsey",
+        "title": "Botanic Gardens & Dempsey",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 40,
+        "slots": {
+          "morning": [{ "text": "Botanic Gardens walk or run", "ref": "botanic-gardens" }],
+          "afternoon": [{ "text": "Peranakan lunch", "ref": "candlenut" }],
+          "evening": [{ "text": "Counter seats at the barbecue", "ref": "burnt-ends" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-kampong-glam",
+        "title": "Kampong Glam & Jalan Besar",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 50,
+        "slots": {
+          "morning": [{ "text": "Roastery coffee", "ref": "chye-seng-huat" }],
+          "afternoon": [{ "text": "Nasi padang lunch", "ref": "hjh-maimunah" }, { "text": "Sultan Mosque & Arab Street", "ref": "kampong-glam" }],
+          "evening": [{ "text": "Champagne at Atlas", "ref": "atlas-bar" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-slow-river",
+        "title": "Slow day on the river",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 60,
+        "summary": "Recovery day: gym, pool, coffee, one great dinner.",
+        "slots": {
+          "morning": [{ "text": "Hotel gym and pool", "ref": "ic-rq-gym" }, { "text": "Breakfast", "ref": "common-man" }],
+          "afternoon": [{ "text": "Laps at the 50m pool", "ref": "delta-pool" }],
+          "evening": [{ "text": "Vegetable-led tasting menu", "ref": "euphoria" }, { "text": "Old World glass", "ref": "burgundy-bar-draft" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-sentosa",
+        "title": "Sentosa reset",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 70,
+        "slots": {
+          "morning": [{ "text": "Coffee before heading out", "ref": "apartment-coffee" }],
+          "afternoon": [{ "text": "Lunch and pool at Capella (or day-pass equivalent)", "ref": "capella" }],
+          "evening": [{ "text": "Back in town for hawker supper", "ref": "chinatown-complex" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-east-coast",
+        "title": "East Coast Park ride",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 80,
+        "slots": {
+          "morning": [{ "text": "Hire a bike along East Coast Park from Katong" }],
+          "afternoon": [{ "text": "Laksa recovery", "ref": "katong-laksa-328" }],
+          "evening": [{ "text": "Dinner TBD — try a new opening" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-work",
+        "title": "Work day / meetings",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 90,
+        "slots": {
+          "morning": [{ "text": "Early swim", "ref": "ic-rq-gym" }],
+          "afternoon": [{ "text": "CBD meetings; lunch at the hawker centre", "ref": "chinatown-complex" }],
+          "evening": [{ "text": "Drinks at the bay", "ref": "fullerton-bay" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-departure",
+        "title": "Depart via Jewel",
+        "kind": "departure",
+        "priority": "core",
+        "slots": {
+          "morning": [{ "text": "Last market breakfast", "ref": "tiong-bahru-market" }],
+          "afternoon": [{ "text": "Late checkout, then Jewel", "ref": "jewel-changi" }],
+          "evening": [{ "text": "Qantas Singapore First lounge before the flight (see Flights tab)" }]
+        },
+        "verified": false
+      }
+    ]
+  },
+  "tips": [
+    { "id": "tip-heat", "title": "Plan for the heat", "body": "Run and walk before 8am or after 6pm. Afternoons are for museums, lounges and pools.", "verified": false },
+    { "id": "tip-hawker", "title": "Hawker etiquette", "body": "A packet of tissues on a seat means it's reserved. Many stalls are cash or PayNow only; carry some SGD.", "verified": false },
+    { "id": "tip-transport", "title": "Getting around", "body": "MRT accepts contactless cards directly. Grab and taxis are cheap; Robertson Quay to Katong is ≈ 20 min.", "verified": false },
+    { "id": "tip-ihg", "title": "IHG rate checks", "body": "Compare Best Flexible, member and corporate rates in the IHG app; Diamond benefits apply to eligible rates only.", "verified": false }
+  ]
+}

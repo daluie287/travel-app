@@ -1,0 +1,887 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-atlas.local/destinations/schema.json",
+  "title": "Travel Atlas destination pack",
+  "description": "A self-contained, offline destination pack. See CLAUDE.md for conventions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "slug",
+    "name",
+    "country",
+    "timezone",
+    "currency",
+    "summary",
+    "recommendedDays",
+    "verified",
+    "map",
+    "flights",
+    "hotels",
+    "defaultHomeBaseId",
+    "places",
+    "itinerary",
+    "tips"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "kebab-case id, unique within the pack"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "type": "string",
+      "pattern": "^[A-Za-z_]+/[A-Za-z_]+"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommendedDays": {
+      "$ref": "#/$defs/tripLength"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "true only once a human/agent has checked this against sources"
+    },
+    "verifiedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "map": {
+      "$ref": "#/$defs/map"
+    },
+    "flights": {
+      "$ref": "#/$defs/flights"
+    },
+    "hotels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/hotel"
+      }
+    },
+    "defaultHomeBaseId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "kebab-case id, unique within the pack"
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    },
+    "itinerary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocks"
+      ],
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "tips": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tip"
+      }
+    }
+  },
+  "$defs": {
+    "tripLength": {
+      "enum": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    "priceLevel": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "latLng": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "south",
+        "west",
+        "north",
+        "east"
+      ],
+      "properties": {
+        "south": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "west": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "north": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "east": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "neighbourhood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "center",
+        "blurb",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "$ref": "#/$defs/latLng"
+        },
+        "blurb": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "center",
+        "zoom",
+        "bounds",
+        "neighbourhoods"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/latLng"
+        },
+        "zoom": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 19
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "neighbourhoods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/neighbourhood"
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "carriers",
+        "path",
+        "cabin",
+        "duration",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "carriers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{2,3}$"
+          }
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "flightNumbers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{2}\\s?\\d{1,4}$"
+          }
+        },
+        "cabin": {
+          "enum": [
+            "first",
+            "business",
+            "premium-economy",
+            "economy"
+          ]
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frequency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "awardNotes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statusEarnNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "lounge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "airport",
+        "accessBasis",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "airport": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "terminal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessBasis": {
+          "enum": [
+            "first",
+            "emerald",
+            "business",
+            "centurion",
+            "priority-pass",
+            "other"
+          ]
+        },
+        "accessNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "lounges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lounge"
+      }
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "routes",
+        "lounges"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/route"
+          }
+        },
+        "lounges": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "departure",
+            "transit",
+            "arrival"
+          ],
+          "properties": {
+            "departure": {
+              "$ref": "#/$defs/lounges"
+            },
+            "transit": {
+              "$ref": "#/$defs/lounges"
+            },
+            "arrival": {
+              "$ref": "#/$defs/lounges"
+            }
+          }
+        }
+      }
+    },
+    "flights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "destinationAirport",
+        "origins",
+        "arrivalLounges",
+        "amexFallback"
+      ],
+      "properties": {
+        "destinationAirport": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "origins": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Z]{3}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/origin"
+          }
+        },
+        "arrivalLounges": {
+          "$ref": "#/$defs/lounges"
+        },
+        "amexFallback": {
+          "$ref": "#/$defs/lounges"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "hotel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "program",
+        "neighbourhoodId",
+        "lat",
+        "lng",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "program": {
+          "enum": [
+            "ihg-diamond-ambassador",
+            "amex-fhr",
+            "amex-thc",
+            "independent"
+          ]
+        },
+        "neighbourhoodId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priceLevel": {
+          "$ref": "#/$defs/priceLevel"
+        },
+        "diamondPerks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "amexBenefits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "corporateRateCheck": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "googleMapsQuery": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "tags",
+        "neighbourhoodId",
+        "lat",
+        "lng",
+        "description",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "restaurant",
+            "wine-bar",
+            "coffee",
+            "gym-pool",
+            "activity"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "michelin-1star",
+              "new-michelin",
+              "local-traditional",
+              "bib-gourmand",
+              "hawker",
+              "natural-wine",
+              "old-world",
+              "by-the-glass",
+              "cocktails",
+              "specialty-coffee",
+              "roastery",
+              "breakfast",
+              "gym",
+              "pool",
+              "run-route",
+              "outdoor",
+              "culture",
+              "museum",
+              "heritage",
+              "shopping",
+              "view",
+              "reservation-needed",
+              "walk-in",
+              "late-night",
+              "family-run"
+            ]
+          }
+        },
+        "neighbourhoodId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priceLevel": {
+          "$ref": "#/$defs/priceLevel"
+        },
+        "cleanEating": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "highlights"
+          ],
+          "properties": {
+            "highlights": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "sommelierNotes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loyaltyNotes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hours": {
+          "type": "string",
+          "minLength": 1
+        },
+        "googleMapsQuery": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "slotItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        }
+      }
+    },
+    "slot": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slotItem"
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "priority",
+        "slots",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "arrival",
+            "standard",
+            "departure"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "recommended",
+            "optional"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "morning": {
+              "$ref": "#/$defs/slot"
+            },
+            "afternoon": {
+              "$ref": "#/$defs/slot"
+            },
+            "evening": {
+              "$ref": "#/$defs/slot"
+            }
+          },
+          "minProperties": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "tip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "body",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
