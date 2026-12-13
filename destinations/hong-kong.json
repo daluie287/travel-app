@@ -1,0 +1,1213 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "hong-kong",
+  "name": "Hong Kong",
+  "country": "Hong Kong SAR",
+  "timezone": "Asia/Hong_Kong",
+  "currency": "HKD",
+  "summary": "A one-week starter pack built around oneworld Emerald flying into Cathay's hub, an IHG Diamond Ambassador Home Base on the Kowloon waterfront, clean Cantonese cooking and dim sum, specialty coffee in Sheung Wan, harbour runs and ridge hikes, and a short list of wine bars that clear a sommelier's bar. DRAFT seed data: every item needs verification.",
+  "recommendedDays": 7,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": 22.2870, "lng": 114.1700 },
+    "zoom": 13,
+    "bounds": { "south": 22.2150, "west": 114.1150, "north": 22.3400, "east": 114.2550 },
+    "neighbourhoods": [
+      { "id": "central", "name": "Central & Admiralty", "center": { "lat": 22.2810, "lng": 114.1580 }, "blurb": "Banks, Tai Kwun, the Mid-Levels escalator and SoHo; the densest cluster of serious restaurants and bars.", "verified": false },
+      { "id": "sheung-wan", "name": "Sheung Wan", "center": { "lat": 22.2865, "lng": 114.1505 }, "blurb": "Dried-seafood streets, Man Mo Temple, Hollywood Road galleries and the best specialty coffee on the island.", "verified": false },
+      { "id": "kennedy-town", "name": "Kennedy Town", "center": { "lat": 22.2830, "lng": 114.1290 }, "blurb": "Relaxed western end of the island: waterfront promenade, old-school dim sum and sunset drinks.", "verified": false },
+      { "id": "the-peak", "name": "The Peak & Mid-Levels trails", "center": { "lat": 22.2710, "lng": 114.1500 }, "blurb": "Lugard Road and Bowen Road: shaded, mostly flat trails with skyline views. Go early.", "verified": false },
+      { "id": "wan-chai", "name": "Wan Chai", "center": { "lat": 22.2770, "lng": 114.1730 }, "blurb": "Old tenement streets, Star Street lanes, wet markets and good-value Cantonese dining rooms.", "verified": false },
+      { "id": "causeway-bay", "name": "Causeway Bay & Tin Hau", "center": { "lat": 22.2800, "lng": 114.1850 }, "blurb": "Shopping crush around the MTR, calmer streets towards Tai Hang and Tin Hau, and Victoria Park for laps and runs.", "verified": false },
+      { "id": "tsim-sha-tsui", "name": "Tsim Sha Tsui & West Kowloon", "center": { "lat": 22.2975, "lng": 114.1720 }, "blurb": "Harbourfront hotels, the Star Ferry, the waterfront promenade and the M+ / West Kowloon Cultural District.", "verified": false },
+      { "id": "sham-shui-po", "name": "Sham Shui Po", "center": { "lat": 22.3305, "lng": 114.1620 }, "blurb": "Working-class Kowloon at its most local: fabric and electronics markets, tofu shops and cha chaan tengs.", "verified": false },
+      { "id": "southside", "name": "Southside & Shek O", "center": { "lat": 22.2350, "lng": 114.2200 }, "blurb": "Dragon's Back ridge, Shek O village and beaches; a half-day escape 30 minutes from Central.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "HKG",
+    "notes": "Draft. Flight numbers, aircraft and schedules change seasonally; confirm on the airline sites before booking. oneworld Emerald gives First / Emerald lounge access when departing on a oneworld flight.",
+    "origins": {
+      "SIN": {
+        "label": "From Singapore",
+        "routes": [
+          {
+            "id": "sin-hkg-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SIN",
+              "HKG"
+            ],
+            "flightNumbers": [
+              "CX 712",
+              "CX 734",
+              "CX 738"
+            ],
+            "cabin": "business",
+            "duration": "≈ 3h 50m",
+            "frequency": "Multiple daily",
+            "awardNotes": "Short-haul Asia Miles / Qantas Classic Reward Business is usually good value; compare Avios distance pricing.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "CX departs SIN Terminal 4: use the Cathay lounge there.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sin-hkg-cx-pe",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SIN",
+              "HKG"
+            ],
+            "cabin": "premium-economy",
+            "duration": "≈ 3h 50m",
+            "awardNotes": "Cheaper cash fares; upgrade with Asia Miles or Qantas Points where offered.",
+            "statusEarnNote": "Lower Status Credit earn than Business.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sin-qf-first",
+              "name": "Qantas Singapore Lounge (First section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).",
+              "notes": "Return-leg pick before QF1/QF81-type departures.",
+              "verified": false
+            },
+            {
+              "id": "sin-qf-business",
+              "name": "Qantas Singapore Lounge (Business section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "verified": false
+            },
+            {
+              "id": "sin-ba-lounge",
+              "name": "British Airways Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T1",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).",
+              "verified": false
+            },
+            {
+              "id": "sin-cx-lounge",
+              "name": "Cathay Pacific Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T4",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Emerald or Business on a CX departure.",
+              "notes": "T4 is separate; the default lounge for CX back to HKG.",
+              "verified": false
+            }
+          ],
+          "transit": [],
+          "arrival": []
+        }
+      },
+      "JFK": {
+        "label": "From New York (JFK)",
+        "routes": [
+          {
+            "id": "jfk-hkg-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "JFK",
+              "HKG"
+            ],
+            "flightNumbers": [
+              "CX 841",
+              "CX 845"
+            ],
+            "cabin": "business",
+            "duration": "≈ 16h 30m",
+            "frequency": "Daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Polar-ish great-circle route; lands HKG early morning or evening depending on flight.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "jfk-hkg-cx-first",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "JFK",
+              "HKG"
+            ],
+            "cabin": "first",
+            "duration": "≈ 16h 30m",
+            "awardNotes": "First Classic Rewards on CX long-haul are scarce; set alerts and check Asia Miles and Qantas Points.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "First on select rotations only.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "jfk-hnd-hkg-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "JFK",
+              "HND",
+              "HKG"
+            ],
+            "cabin": "business",
+            "duration": "≈ 19h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "rank": 5,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "jfk-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "Draft: oneworld Emerald access, including on transcon or domestic-only itineraries, depends on current AA and Qantas rules. Check before relying on it.",
+              "notes": "Flagship First Dining next door is for Flagship First / ConciergeKey only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-ba-lounge",
+              "name": "British Airways lounges, JFK Terminal 8",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure. The Concorde Room is BA First-ticket only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-cx-lounge",
+              "name": "Cathay Pacific Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Draft: confirm the current location after the T8 move. The natural pick before the evening CX flight to Hong Kong.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "SFO": {
+        "label": "From San Francisco",
+        "routes": [
+          {
+            "id": "sfo-hkg-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SFO",
+              "HKG"
+            ],
+            "flightNumbers": [
+              "CX 873",
+              "CX 879"
+            ],
+            "cabin": "business",
+            "duration": "≈ 15h",
+            "frequency": "Daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Late-night departure lands HKG early morning. Use The Arrival for a shower.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sfo-hnd-hkg-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "SFO",
+              "HND",
+              "HKG"
+            ],
+            "cabin": "business",
+            "duration": "≈ 17h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "rank": 5,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sfo-cx-lounge",
+              "name": "Cathay Pacific Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "G gates",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Default lounge before CX to Hong Kong.",
+              "verified": false
+            },
+            {
+              "id": "sfo-ba-lounge",
+              "name": "British Airways Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "A gates",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Often the designated oneworld lounge for Qantas departures. Confirm which lounge QF uses this season.",
+              "verified": false
+            },
+            {
+              "id": "sfo-aa-admirals",
+              "name": "American Airlines Admirals Club San Francisco",
+              "airport": "SFO",
+              "terminal": "Harvey Milk Terminal 1",
+              "operator": "American Airlines",
+              "accessBasis": "other",
+              "accessNote": "Draft: Emerald access on a domestic-only AA itinerary depends on your programme and ticket. Check current AA and Qantas rules before relying on it.",
+              "notes": "Relevant for the AA transcon to JFK.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "SYD": {
+        "label": "From Sydney",
+        "routes": [
+          {
+            "id": "syd-hkg-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SYD",
+              "HKG"
+            ],
+            "flightNumbers": [
+              "CX 100",
+              "CX 110",
+              "CX 162"
+            ],
+            "cabin": "business",
+            "duration": "≈ 9h 30m",
+            "frequency": "Multiple daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Day and overnight options.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "syd-hkg-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SYD",
+              "HKG"
+            ],
+            "flightNumbers": [
+              "QF 127"
+            ],
+            "cabin": "business",
+            "duration": "≈ 9h 30m",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "Daytime departure, evening arrival in Hong Kong.",
+            "rank": 2,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "syd-qf-first",
+              "name": "Qantas International First Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure.",
+              "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.",
+              "verified": false
+            },
+            {
+              "id": "syd-qf-business",
+              "name": "Qantas International Business Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Sapphire/Emerald.",
+              "verified": false
+            }
+          ],
+          "transit": [],
+          "arrival": [
+            {
+              "id": "syd-qf-arrivals",
+              "name": "Qantas International Arrivals Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Arrivals level",
+              "operator": "Qantas",
+              "accessBasis": "first",
+              "accessNote": "Return leg only; eligibility rules change, check before relying on it.",
+              "notes": "Draft: confirm this still operates.",
+              "verified": false
+            }
+          ]
+        }
+      }
+    },
+    "arrivalLounges": [
+      {
+        "id": "hkg-the-wing-first",
+        "name": "Cathay Pacific The Wing, First",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 2",
+        "operator": "Cathay Pacific",
+        "accessBasis": "emerald",
+        "accessNote": "oneworld Emerald on a oneworld departure.",
+        "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+        "verified": false
+      },
+      {
+        "id": "hkg-the-pier-first",
+        "name": "Cathay Pacific The Pier, First",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 63",
+        "operator": "Cathay Pacific",
+        "accessBasis": "emerald",
+        "accessNote": "oneworld Emerald on a oneworld departure.",
+        "notes": "Calmer than The Wing; good dining room and day suites.",
+        "verified": false
+      },
+      {
+        "id": "hkg-qantas-lounge",
+        "name": "Qantas Hong Kong Lounge",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 15",
+        "operator": "Qantas",
+        "accessBasis": "business",
+        "accessNote": "Platinum / Emerald or Business ticket.",
+        "notes": "Smaller; useful if CX lounges are busy.",
+        "verified": false
+      },
+      {
+        "id": "hkg-the-arrival",
+        "name": "Cathay Pacific The Arrival",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Arrivals hall (landside)",
+        "operator": "Cathay Pacific",
+        "accessBasis": "first",
+        "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.",
+        "notes": "Return leg only: showers after an overnight flight.",
+        "verified": false
+      }
+    ],
+    "amexFallback": [
+      {
+        "id": "hkg-amex-centurion",
+        "name": "The Centurion Lounge Hong Kong",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 60",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.",
+        "notes": "Fallback if CX lounges are at capacity.",
+        "verified": false
+      },
+      {
+        "id": "hkg-pp-plaza-premium",
+        "name": "Plaza Premium Lounge (Priority Pass)",
+        "airport": "HKG",
+        "terminal": "T1",
+        "operator": "Plaza Premium",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum.",
+        "verified": false
+      },
+      {
+        "id": "sin-pp-plaza-premium",
+        "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)",
+        "airport": "SIN",
+        "terminal": "T1 / T3",
+        "operator": "Plaza Premium / SATS",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.",
+        "verified": false
+      },
+      {
+        "id": "jfk-amex-centurion",
+        "name": "The Centurion Lounge New York JFK",
+        "airport": "JFK",
+        "terminal": "T4",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "oneworld flies from T8, so this only helps if you have time to switch terminals before security.",
+        "verified": false
+      },
+      {
+        "id": "jfk-pp-lounges",
+        "name": "Priority Pass lounges JFK",
+        "airport": "JFK",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges and terminals change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "sfo-amex-centurion",
+        "name": "The Centurion Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "T3",
+        "location": "Near gate F",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "Check the airside walk to International G before relying on it.",
+        "verified": false
+      },
+      {
+        "id": "sfo-pp-lounges",
+        "name": "Priority Pass lounges SFO",
+        "airport": "SFO",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "syd-amex-lounge",
+        "name": "American Express Lounge Sydney",
+        "airport": "SYD",
+        "terminal": "T1",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum card holder.",
+        "verified": false
+      }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "regent-hk",
+      "name": "Regent Hong Kong",
+      "brand": "Regent",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2935, "lng": 114.1742,
+      "address": "18 Salisbury Road, Tsim Sha Tsui",
+      "priceLevel": 4,
+      "diamondPerks": ["Space-available upgrade (suites possible) per IHG terms", "Welcome amenity / breakfast choice per IHG Diamond terms", "Late checkout subject to availability", "Lounge access depends on room booked — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Default Home Base: right on the harbour, a few minutes' walk to the Star Ferry, the TST promenade run and the MTR. Compare Diamond-eligible rates against reward nights.",
+      "googleMapsQuery": "Regent Hong Kong Salisbury Road",
+      "verified": false
+    },
+    {
+      "id": "ic-grand-stanford",
+      "name": "InterContinental Grand Stanford Hong Kong",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2978, "lng": 114.1780,
+      "address": "70 Mody Road, Tsim Sha Tsui East",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental on eligible room types"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Harbour-view rooms at a lower price point than the Regent; on the TST East promenade.",
+      "verified": false
+    },
+    {
+      "id": "indigo-hk-island",
+      "name": "Hotel Indigo Hong Kong Island",
+      "brand": "Hotel Indigo",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "wan-chai",
+      "lat": 22.2752, "lng": 114.1728,
+      "address": "246 Queen's Road East, Wan Chai",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Glass-bottomed rooftop pool; an Island-side base close to Bowen Road and the Wan Chai markets.",
+      "verified": false
+    },
+    {
+      "id": "crowne-plaza-cwb",
+      "name": "Crowne Plaza Hong Kong Causeway Bay",
+      "brand": "Crowne Plaza",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "causeway-bay",
+      "lat": 22.2779, "lng": 114.1836,
+      "address": "8 Leighton Road, Causeway Bay",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Practical value option near Victoria Park and Happy Valley; busy streets outside.",
+      "verified": false
+    },
+    {
+      "id": "holiday-inn-golden-mile",
+      "name": "Holiday Inn Golden Mile Hong Kong",
+      "brand": "Holiday Inn",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2984, "lng": 114.1722,
+      "address": "50 Nathan Road, Tsim Sha Tsui",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Budget-friendly Nathan Road option; on top of the MTR, functional rather than charming.",
+      "verified": false
+    },
+    {
+      "id": "upper-house",
+      "name": "The Upper House",
+      "brand": "Swire Hotels",
+      "program": "amex-fhr",
+      "neighbourhoodId": "central",
+      "lat": 22.2772, "lng": 114.1652,
+      "address": "Pacific Place, 88 Queensway, Admiralty",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Calm, large rooms above Admiralty MTR; easy access to Bowen Road. Splurge night or two; confirm FHR participation.",
+      "verified": false
+    },
+    {
+      "id": "rosewood-hk",
+      "name": "Rosewood Hong Kong",
+      "brand": "Rosewood",
+      "program": "amex-fhr",
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2950, "lng": 114.1748,
+      "address": "Victoria Dockside, 18 Salisbury Road, Tsim Sha Tsui",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Harbour-facing with a strong spa and pool; next door to the Regent, so easy to compare rates.",
+      "verified": false
+    },
+    {
+      "id": "peninsula-hk",
+      "name": "The Peninsula Hong Kong",
+      "brand": "Peninsula",
+      "program": "amex-fhr",
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2950, "lng": 114.1718,
+      "address": "Salisbury Road, Tsim Sha Tsui",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "The 1928 grande dame; Roman-style indoor pool. Compare FHR rate with direct offers.",
+      "verified": false
+    },
+    {
+      "id": "tuve",
+      "name": "Tuve",
+      "program": "independent",
+      "neighbourhoodId": "causeway-bay",
+      "lat": 22.2822, "lng": 114.1925,
+      "address": "16 Tsing Fung Street, Tin Hau",
+      "priceLevel": 2,
+      "notes": "Small concrete-and-brass design hotel on a quiet Tin Hau street; check direct-booking perks.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "regent-hk",
+  "places": [
+    {
+      "id": "sun-hing",
+      "name": "Sun Hing Restaurant",
+      "category": "restaurant",
+      "tags": ["local-traditional", "breakfast", "walk-in", "family-run"],
+      "neighbourhoodId": "kennedy-town",
+      "lat": 22.2846, "lng": 114.1286,
+      "description": "Pre-dawn dim sum on Smithfield; shared tables, tick-sheet ordering. Go before 7am. Draft: confirm hours.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Har gow and steamed vegetable dumplings", "Steamed rice rolls, sauce on the side", "Chinese tea instead of sugary drinks"] },
+      "hours": "Very early morning to mid-afternoon",
+      "verified": false
+    },
+    {
+      "id": "luk-yu",
+      "name": "Luk Yu Tea House",
+      "category": "restaurant",
+      "tags": ["local-traditional", "heritage", "reservation-needed"],
+      "neighbourhoodId": "central",
+      "lat": 22.2834, "lng": 114.1554,
+      "description": "1930s Art Deco tea house on Stanley Street; old-school waiters and classic dim sum. Pricier than it looks.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Steamed fish dumplings", "Seasonal greens with garlic, light oil", "Pu'er or longjing tea"] },
+      "verified": false
+    },
+    {
+      "id": "maks-noodle",
+      "name": "Mak's Noodle",
+      "category": "restaurant",
+      "tags": ["local-traditional", "walk-in", "family-run"],
+      "neighbourhoodId": "central",
+      "lat": 22.2836, "lng": 114.1543,
+      "description": "Small bowls of shrimp wonton in a clear dried-flounder broth on Wellington Street; a quick, light lunch.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Wonton in clear broth", "Blanched kai lan with oyster sauce on the side"] },
+      "verified": false
+    },
+    {
+      "id": "chairman",
+      "name": "The Chairman",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "local-traditional", "reservation-needed"],
+      "neighbourhoodId": "sheung-wan",
+      "lat": 22.2842, "lng": 114.1528,
+      "description": "Produce-driven Cantonese on Kau U Fong; the steamed flowery crab is the signature. Listed in recent guides — verify current status.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Steamed fish or crab, light on oil", "Double-boiled soups", "House-pickled vegetables"] },
+      "verified": false
+    },
+    {
+      "id": "seventh-son",
+      "name": "Seventh Son",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "local-traditional", "reservation-needed"],
+      "neighbourhoodId": "wan-chai",
+      "lat": 22.2785, "lng": 114.1742,
+      "description": "Classic Cantonese dining room in Wan Chai with a strong dim sum lunch. Listed in recent guides — verify.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Steamed garoupa", "Stir-fried seasonal greens", "Clear soups over fried dim sum"] },
+      "verified": false
+    },
+    {
+      "id": "ando",
+      "name": "Andō",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "central",
+      "lat": 22.2808, "lng": 114.1556,
+      "description": "Agustín Balbi's Japanese-Spanish tasting menu in Central. Draft: confirm current Michelin status and menu format.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Seafood-led courses", "Ask for lighter sauces and fewer fried elements"] },
+      "verified": false
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "central",
+      "lat": 22.2816, "lng": 114.1538,
+      "description": "Ricardo Chaneton's Latin American tasting menu on Wyndham Street; mole is the centrepiece. Draft: confirm star and pricing.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Raw seafood courses", "Vegetable-forward options on request"] },
+      "verified": false
+    },
+    {
+      "id": "roganic-hk",
+      "name": "Roganic",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "causeway-bay",
+      "lat": 22.2803, "lng": 114.1834,
+      "description": "Simon Rogan's farm-to-table outpost in Causeway Bay with a strong sustainability focus. Draft: confirm Michelin status and location.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Vegetable-led seasonal tasting menu", "Lighter lunch menu"] },
+      "sommelierNotes": "Pairing leans low-intervention and English sparkling; ask for a shorter half-pairing.",
+      "verified": false
+    },
+    {
+      "id": "tim-ho-wan-ssp",
+      "name": "Tim Ho Wan (Sham Shui Po)",
+      "category": "restaurant",
+      "tags": ["local-traditional", "bib-gourmand", "walk-in"],
+      "neighbourhoodId": "sham-shui-po",
+      "lat": 22.3302, "lng": 114.1631,
+      "description": "Good-value dim sum on Fuk Wing Street; famous for baked BBQ pork buns. Previously starred, now guide-listed — verify current status.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Steamed shrimp dumplings", "Steamed rice rolls", "Skip the fried items"] },
+      "verified": false
+    },
+    {
+      "id": "kung-wo-tofu",
+      "name": "Kung Wo Beancurd Factory",
+      "category": "restaurant",
+      "tags": ["local-traditional", "heritage", "family-run", "walk-in"],
+      "neighbourhoodId": "sham-shui-po",
+      "lat": 22.3291, "lng": 114.1625,
+      "description": "Decades-old tofu shop on Pei Ho Street: silken tofu pudding, fresh soy milk and pan-fried stuffed tofu.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Unsweetened soy milk", "Tofu pudding, go easy on the syrup", "Fresh beancurd sheets"] },
+      "verified": false
+    },
+    {
+      "id": "la-cabane",
+      "name": "La Cabane",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "walk-in"],
+      "neighbourhoodId": "sheung-wan",
+      "lat": 22.2846, "lng": 114.1519,
+      "description": "French wine bistro and shop off Hollywood Road; bottle-shop prices with a corkage-style mark-up. Draft: confirm current format.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Cheese and charcuterie in small portions", "Seasonal salads"] },
+      "sommelierNotes": "French low-intervention focus (Loire, Beaujolais, Jura, Rhône). Ask for grower producers by name; staff can usually open something off-list for the bar.",
+      "verified": false
+    },
+    {
+      "id": "shady-acres",
+      "name": "Shady Acres",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "late-night"],
+      "neighbourhoodId": "central",
+      "lat": 22.2823, "lng": 114.1547,
+      "description": "Small, sociable bar on Peel Street with a rotating natural wine list. Draft: confirm still operating.",
+      "priceLevel": 3,
+      "sommelierNotes": "Rotating glass pours, skin-contact and pét-nat heavy; better for a relaxed glass than a deep cellar. Ask what's just been opened.",
+      "verified": false
+    },
+    {
+      "id": "cafe-gray-bar",
+      "name": "Café Gray Deluxe Bar (The Upper House)",
+      "category": "wine-bar",
+      "tags": ["old-world", "cocktails", "view", "by-the-glass"],
+      "neighbourhoodId": "central",
+      "lat": 22.2773, "lng": 114.1651,
+      "description": "High-floor hotel bar with harbour views; calm enough to talk. Pairs well with an Upper House stay.",
+      "priceLevel": 4,
+      "sommelierNotes": "Classic Old World list with Coravin pours (draft); look for mature Burgundy and Champagne by the glass. Confirm the current list before relying on it.",
+      "verified": false
+    },
+    {
+      "id": "hk-burgundy-bar-draft",
+      "name": "Central Burgundy bar (TBC)",
+      "category": "wine-bar",
+      "tags": ["old-world", "by-the-glass", "reservation-needed"],
+      "neighbourhoodId": "central",
+      "lat": 22.2812, "lng": 114.1565,
+      "description": "Placeholder for a classic Old World / Burgundy-focused bar around Wyndham Street or Lan Kwai Fong. Pick a verified venue.",
+      "priceLevel": 3,
+      "sommelierNotes": "Looking for: Coravin pours of mature Burgundy, Barolo and Champagne, knowledgeable floor staff and fair markups. Hong Kong has no wine duty, so lists should be keenly priced.",
+      "verified": false
+    },
+    {
+      "id": "halfway-coffee",
+      "name": "Halfway Coffee",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "walk-in"],
+      "neighbourhoodId": "sheung-wan",
+      "lat": 22.2857, "lng": 114.1497,
+      "description": "Tiny Sheung Wan coffee bar with retro fittings; precise espresso and seasonal filter.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "cupping-room",
+      "name": "Cupping Room (Sheung Wan)",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "breakfast"],
+      "neighbourhoodId": "sheung-wan",
+      "lat": 22.2869, "lng": 114.1512,
+      "description": "Competition-pedigree baristas and a solid brunch menu; a reliable morning stop.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Eggs with greens and sourdough", "Grain bowls, dressing on the side"] },
+      "verified": false
+    },
+    {
+      "id": "noc-coffee",
+      "name": "NOC Coffee Co.",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "central",
+      "lat": 22.2826, "lng": 114.1532,
+      "description": "Local roaster with minimalist cafés around Central and Sheung Wan; consistent flat whites. Draft: confirm which branch is closest.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "arabica-kt",
+      "name": "% Arabica Kennedy Town",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "view", "walk-in"],
+      "neighbourhoodId": "kennedy-town",
+      "lat": 22.2832, "lng": 114.1276,
+      "description": "Waterfront coffee bar on the Kennedy Town praya; coffee on the sea wall after the promenade run.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "lan-fong-yuen",
+      "name": "Lan Fong Yuen",
+      "category": "coffee",
+      "tags": ["local-traditional", "heritage", "breakfast"],
+      "neighbourhoodId": "central",
+      "lat": 22.2834, "lng": 114.1548,
+      "description": "Gage Street dai pai dong said to have popularised 'silk stocking' milk tea. A heritage stop rather than a specialty one.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Lemon tea, no sugar", "Macaroni soup is the lightest breakfast option"] },
+      "verified": false
+    },
+    {
+      "id": "tst-promenade-run",
+      "name": "TST harbourfront run",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor", "view"],
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2940, "lng": 114.1730,
+      "description": "Avenue of Stars → TST East promenade → Hung Hom and back, extendable west to the West Kowloon waterfront park: ≈ 6–8 km flat. Go before 7am for empty paths.",
+      "verified": false
+    },
+    {
+      "id": "bowen-road-run",
+      "name": "Bowen Road Fitness Trail",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor"],
+      "neighbourhoodId": "wan-chai",
+      "lat": 22.2735, "lng": 114.1690,
+      "description": "Shaded, flat, car-free path along the Mid-Levels from Stubbs Road towards Magazine Gap: ≈ 4 km each way.",
+      "verified": false
+    },
+    {
+      "id": "victoria-park-pool",
+      "name": "Victoria Park Swimming Pool",
+      "category": "gym-pool",
+      "tags": ["pool"],
+      "neighbourhoodId": "causeway-bay",
+      "lat": 22.2830, "lng": 114.1893,
+      "description": "Public 50m indoor/outdoor complex in Victoria Park; cheap with Octopus. Draft: confirm sessions and seasonal closures.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "regent-pool-gym",
+      "name": "Regent Hong Kong gym & pool",
+      "category": "gym-pool",
+      "tags": ["gym", "pool", "view"],
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2936, "lng": 114.1744,
+      "description": "Harbour-facing pool and gym at the default Home Base.",
+      "loyaltyNotes": "Hotel guests; check hours at check-in.",
+      "verified": false
+    },
+    {
+      "id": "star-ferry",
+      "name": "Star Ferry (TST ↔ Central)",
+      "category": "activity",
+      "tags": ["heritage", "view", "outdoor"],
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.2937, "lng": 114.1686,
+      "description": "Ten-minute harbour crossing that still costs a few dollars; ride the upper deck around sunset.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "lugard-road",
+      "name": "Lugard Road Peak loop",
+      "category": "activity",
+      "tags": ["outdoor", "view", "run-route"],
+      "neighbourhoodId": "the-peak",
+      "lat": 22.2775, "lng": 114.1450,
+      "description": "≈ 3.5 km mostly flat loop around Victoria Peak with the classic skyline view. Taxi or minibus up early; walk down via Old Peak Road if legs allow.",
+      "verified": false
+    },
+    {
+      "id": "dragons-back",
+      "name": "Dragon's Back trail",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "southside",
+      "lat": 22.2370, "lng": 114.2435,
+      "description": "Ridge walk from To Tei Wan down to Big Wave Bay (≈ 8.5 km, 3 hours); finish with a swim and a bus to Shek O. Start before 8am outside winter.",
+      "verified": false
+    },
+    {
+      "id": "m-plus",
+      "name": "M+",
+      "category": "activity",
+      "tags": ["museum", "culture", "view"],
+      "neighbourhoodId": "tsim-sha-tsui",
+      "lat": 22.3016, "lng": 114.1595,
+      "description": "Visual culture museum in West Kowloon; strong design and architecture galleries, harbour views from the roof garden.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "tai-kwun",
+      "name": "Tai Kwun",
+      "category": "activity",
+      "tags": ["heritage", "culture", "museum"],
+      "neighbourhoodId": "central",
+      "lat": 22.2815, "lng": 114.1543,
+      "description": "Restored Central Police Station compound with free contemporary art exhibitions and quiet courtyards.",
+      "verified": false
+    },
+    {
+      "id": "man-mo-temple",
+      "name": "Man Mo Temple",
+      "category": "activity",
+      "tags": ["heritage", "culture"],
+      "neighbourhoodId": "sheung-wan",
+      "lat": 22.2840, "lng": 114.1502,
+      "description": "1840s temple on Hollywood Road hung with incense coils; combine with the antique shops and Tai Ping Shan Street.",
+      "verified": false
+    },
+    {
+      "id": "sham-shui-po-markets",
+      "name": "Sham Shui Po street markets",
+      "category": "activity",
+      "tags": ["shopping", "culture", "heritage"],
+      "neighbourhoodId": "sham-shui-po",
+      "lat": 22.3308, "lng": 114.1615,
+      "description": "Apliu Street electronics, Ki Lung Street fabrics and Pei Ho Street wet market; go mid-morning on a weekday.",
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      {
+        "id": "day-arrival",
+        "title": "Arrive & settle on the harbour",
+        "kind": "arrival",
+        "priority": "core",
+        "summary": "Airport Express or taxi in, check in to the Home Base, a light dinner across the water.",
+        "slots": {
+          "afternoon": [
+            { "text": "Check in at your Home Base; ask about an elite upgrade and late checkout (per your program's terms)", "homeBase": true },
+            { "text": "Walk the waterfront to the pier", "ref": "tst-promenade-run" }
+          ],
+          "evening": [
+            { "text": "Star Ferry across at dusk", "ref": "star-ferry" },
+            { "text": "Light wonton dinner", "ref": "maks-noodle" },
+            { "text": "One glass, then bed", "ref": "shady-acres" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-central-sheung-wan",
+        "title": "Peak morning, Sheung Wan & Central",
+        "kind": "standard",
+        "priority": "core",
+        "order": 10,
+        "slots": {
+          "morning": [
+            { "text": "Early Lugard Road loop", "ref": "lugard-road" },
+            { "text": "Espresso", "ref": "halfway-coffee" }
+          ],
+          "afternoon": [
+            { "text": "Hollywood Road and Man Mo Temple", "ref": "man-mo-temple" },
+            { "text": "Tai Kwun exhibitions", "ref": "tai-kwun" }
+          ],
+          "evening": [
+            { "text": "Cantonese dinner", "ref": "chairman" },
+            { "text": "French glass off Hollywood Road", "ref": "la-cabane" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-kowloon",
+        "title": "Harbour run, M+ & a tasting menu",
+        "kind": "standard",
+        "priority": "core",
+        "order": 20,
+        "slots": {
+          "morning": [
+            { "text": "Harbourfront run", "ref": "tst-promenade-run" },
+            { "text": "Breakfast at the hotel", "homeBase": true }
+          ],
+          "afternoon": [{ "text": "M+ and the West Kowloon waterfront", "ref": "m-plus" }],
+          "evening": [
+            { "text": "Star Ferry to Central", "ref": "star-ferry" },
+            { "text": "Tasting menu", "ref": "ando" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-sham-shui-po",
+        "title": "Sham Shui Po & Wan Chai",
+        "kind": "standard",
+        "priority": "core",
+        "order": 30,
+        "slots": {
+          "morning": [
+            { "text": "Soy milk and tofu pudding", "ref": "kung-wo-tofu" },
+            { "text": "Market and fabric streets", "ref": "sham-shui-po-markets" }
+          ],
+          "afternoon": [{ "text": "Dim sum lunch", "ref": "tim-ho-wan-ssp" }],
+          "evening": [{ "text": "Cantonese dinner in Wan Chai", "ref": "seventh-son" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-dragons-back",
+        "title": "Dragon's Back & Shek O",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 40,
+        "slots": {
+          "morning": [{ "text": "Ridge hike to Big Wave Bay", "ref": "dragons-back" }],
+          "afternoon": [{ "text": "Swim at Big Wave Bay, then a simple seafood lunch in Shek O village" }],
+          "evening": [{ "text": "Farm-to-table dinner", "ref": "roganic-hk" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-kennedy-town",
+        "title": "Kennedy Town & the western waterfront",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 50,
+        "slots": {
+          "morning": [
+            { "text": "Early dim sum", "ref": "sun-hing" },
+            { "text": "Coffee on the praya", "ref": "arabica-kt" }
+          ],
+          "afternoon": [{ "text": "Tram east to Sheung Wan; brunch-style coffee", "ref": "cupping-room" }],
+          "evening": [
+            { "text": "Latin American tasting menu", "ref": "mono" },
+            { "text": "Natural wine nightcap", "ref": "shady-acres" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-slow",
+        "title": "Slow day: pools and tea",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 60,
+        "summary": "Recovery day: gym, pool, a long dim sum lunch and one serious glass.",
+        "slots": {
+          "morning": [{ "text": "Hotel gym and pool", "homeBase": true }, { "text": "Flat white", "ref": "noc-coffee" }],
+          "afternoon": [{ "text": "Dim sum at the old tea house", "ref": "luk-yu" }],
+          "evening": [{ "text": "Old World glass", "ref": "hk-burgundy-bar-draft" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-wan-chai-cwb",
+        "title": "Bowen Road, Wan Chai & Causeway Bay",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 70,
+        "slots": {
+          "morning": [{ "text": "Bowen Road run or walk", "ref": "bowen-road-run" }],
+          "afternoon": [{ "text": "Laps in Victoria Park", "ref": "victoria-park-pool" }, { "text": "Browse Tai Hang and Tin Hau lanes" }],
+          "evening": [{ "text": "Harbour-view drinks", "ref": "cafe-gray-bar" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-rain",
+        "title": "Rain or typhoon plan",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 80,
+        "summary": "Indoor day for typhoon signals or heavy rain.",
+        "slots": {
+          "morning": [{ "text": "Milk tea and a heritage breakfast", "ref": "lan-fong-yuen" }],
+          "afternoon": [{ "text": "Long afternoon at M+", "ref": "m-plus" }],
+          "evening": [{ "text": "Dinner close to the hotel", "homeBase": true }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-work",
+        "title": "Work day / meetings",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 90,
+        "slots": {
+          "morning": [{ "text": "Early swim at the hotel", "homeBase": true }],
+          "afternoon": [{ "text": "Central meetings; quick lunch", "ref": "maks-noodle" }],
+          "evening": [{ "text": "Drinks above Admiralty", "ref": "upper-house" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-departure",
+        "title": "Last dim sum & depart",
+        "kind": "departure",
+        "priority": "core",
+        "slots": {
+          "morning": [{ "text": "Last dim sum breakfast", "ref": "sun-hing" }],
+          "afternoon": [{ "text": "Late checkout, then Airport Express (in-town check-in where offered)", "homeBase": true }],
+          "evening": [{ "text": "Cathay Pacific The Pier or The Wing First lounge at HKG before the flight (see Flights tab)" }]
+        },
+        "verified": false
+      }
+    ]
+  },
+  "tips": [
+    { "id": "tip-transport", "title": "Getting around", "body": "Octopus or contactless cards work on the MTR, trams, Star Ferry and minibuses. Taxis are cheap but red (urban) taxis may not want cross-harbour fares; the MTR is usually faster at rush hour.", "verified": false },
+    { "id": "tip-timing", "title": "Heat, humidity and typhoons", "body": "May to October is hot and wet: hike and run before 8am. Check the Observatory's typhoon and rainstorm signals; T8 and Black Rain close much of the city.", "verified": false },
+    { "id": "tip-payments", "title": "Payments and tipping", "body": "Most restaurants add a 10% service charge, so tipping beyond rounding up is optional. Cha chaan tengs, dai pai dongs and markets may be cash or Octopus only; carry some HKD.", "verified": false },
+    { "id": "tip-lounges", "title": "Airport and lounges", "body": "Airport Express in-town check-in (Hong Kong and Kowloon stations) lets you drop bags early on eligible airlines. With Emerald, The Pier is usually calmer than The Wing; check which is closest to your gate.", "verified": false },
+    { "id": "tip-ihg", "title": "IHG rate checks", "body": "Compare Best Flexible, member and corporate rates in the IHG app; Diamond benefits apply to eligible rates only.", "verified": false }
+  ]
+}

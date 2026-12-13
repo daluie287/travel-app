@@ -1,0 +1,1321 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "new-york",
+  "name": "New York",
+  "country": "United States",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "summary": "A one-week starter pack for Manhattan and nearby Brooklyn: oneworld Emerald routings into JFK Terminal 8, an IHG Diamond Ambassador Home Base in Midtown, Amex FHR / Hotel Collection splurges downtown and uptown, good-value Michelin-listed counters, specialty coffee and a short list of wine bars that clear a sommelier bar. DRAFT seed data: every item needs verification.",
+  "recommendedDays": 7,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": 40.7450, "lng": -73.9800 },
+    "zoom": 13,
+    "bounds": { "south": 40.7000, "west": -74.0200, "north": 40.7920, "east": -73.9400 },
+    "neighbourhoods": [
+      { "id": "midtown", "name": "Midtown", "center": { "lat": 40.7549, "lng": -73.9790 }, "blurb": "Grand Central, MoMA and Fifth Avenue. Practical base with every subway line; quieter for dinner than downtown.", "verified": false },
+      { "id": "flatiron-nomad", "name": "Flatiron / NoMad", "center": { "lat": 40.7425, "lng": -73.9890 }, "blurb": "Madison Square Park, the Union Square Greenmarket and a dense cluster of serious restaurants.", "verified": false },
+      { "id": "west-village", "name": "West Village & Meatpacking", "center": { "lat": 40.7340, "lng": -74.0040 }, "blurb": "Tree-lined streets, small neighbourhood restaurants, the Whitney, the High Line and the Hudson River Greenway.", "verified": false },
+      { "id": "soho-tribeca", "name": "SoHo / Nolita / Tribeca", "center": { "lat": 40.7220, "lng": -74.0030 }, "blurb": "Cast-iron lofts, galleries and shopping; Tribeca is calmer and more residential.", "verified": false },
+      { "id": "lower-east-side", "name": "Lower East Side", "center": { "lat": 40.7180, "lng": -73.9890 }, "blurb": "Immigrant food heritage (appetizing shops, delis), the Tenement Museum and a strong natural-wine bar scene.", "verified": false },
+      { "id": "east-village", "name": "East Village", "center": { "lat": 40.7265, "lng": -73.9840 }, "blurb": "Specialty coffee, cheap and cheerful dinners and late bars around Tompkins Square Park.", "verified": false },
+      { "id": "upper-east-side", "name": "Upper East Side & Central Park", "center": { "lat": 40.7730, "lng": -73.9640 }, "blurb": "Museum Mile, the Met and the Central Park Reservoir loop. Quiet, grand and good for early runs.", "verified": false },
+      { "id": "williamsburg", "name": "Williamsburg", "center": { "lat": 40.7140, "lng": -73.9580 }, "blurb": "One subway stop from the LES: waterfront parks, roasteries, wine bars and some of the city's best-value tasting menus.", "verified": false },
+      { "id": "dumbo-bridges", "name": "Brooklyn Bridge & DUMBO", "center": { "lat": 40.7040, "lng": -73.9900 }, "blurb": "Walk the bridge from City Hall for the skyline, then the Brooklyn Bridge Park waterfront.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "JFK",
+    "notes": "Draft. Flight numbers, aircraft and schedules change seasonally; confirm on the airline sites before booking. oneworld Emerald gives First / Emerald lounge access when departing on a oneworld flight.",
+    "origins": {
+      "HKG": {
+        "label": "From Hong Kong",
+        "routes": [
+          {
+            "id": "hkg-jfk-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "JFK"
+            ],
+            "flightNumbers": [
+              "CX 840",
+              "CX 844",
+              "CX 846"
+            ],
+            "cabin": "business",
+            "duration": "≈ 16h",
+            "frequency": "Multiple daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Nonstop over the Pacific. Check aircraft: the newest Business seat is on refurbished 777-300ERs.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "hkg-jfk-cx-first",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "JFK"
+            ],
+            "cabin": "first",
+            "duration": "≈ 16h",
+            "awardNotes": "First Classic Rewards on CX long-haul are scarce; set alerts and check Asia Miles and Qantas Points.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "First is offered on select rotations only. Check the seat map before booking.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "hkg-hnd-jfk-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "HKG",
+              "HND",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 19h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "notes": "Backup when CX nonstop award space is gone; JAL First Lounge at Haneda for the connection.",
+            "rank": 5,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hkg-qantas-lounge",
+              "name": "Qantas Hong Kong Lounge",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 15",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Platinum / Emerald or Business ticket.",
+              "notes": "Smaller; useful if CX lounges are busy.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": [
+            {
+              "id": "hkg-the-arrival",
+              "name": "Cathay Pacific The Arrival",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Arrivals hall (landside)",
+              "operator": "Cathay Pacific",
+              "accessBasis": "first",
+              "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.",
+              "notes": "Return leg only: showers after an overnight flight.",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "SIN": {
+        "label": "From Singapore",
+        "routes": [
+          {
+            "id": "sin-hkg-jfk-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SIN",
+              "HKG",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 23h incl. connection",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Two long sectors of Status Credits.",
+            "notes": "No oneworld nonstop. Via Hong Kong is the cleanest Emerald option; a HKG stopover breaks it up.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sin-hnd-jfk-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "SIN",
+              "HND",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 22h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "notes": "Good alternative with a strong lounge at Haneda.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "sin-lhr-jfk-ba",
+            "carriers": [
+              "BA"
+            ],
+            "path": [
+              "SIN",
+              "LHR",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 23h incl. connection",
+            "awardNotes": "Avios pricing; UK departure taxes apply on a stopover longer than 24h.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Westbound the long way round; only for a London stop.",
+            "rank": 4,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sin-qf-first",
+              "name": "Qantas Singapore Lounge (First section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).",
+              "notes": "Return-leg pick before QF1/QF81-type departures.",
+              "verified": false
+            },
+            {
+              "id": "sin-qf-business",
+              "name": "Qantas Singapore Lounge (Business section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "verified": false
+            },
+            {
+              "id": "sin-ba-lounge",
+              "name": "British Airways Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T1",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).",
+              "verified": false
+            },
+            {
+              "id": "sin-cx-lounge",
+              "name": "Cathay Pacific Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T4",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Emerald or Business on a CX departure.",
+              "notes": "T4 is separate; the default lounge for CX back to HKG.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            },
+            {
+              "id": "lhr-ba-first",
+              "name": "British Airways Galleries First",
+              "airport": "LHR",
+              "terminal": "T5",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "SFO": {
+        "label": "From San Francisco",
+        "routes": [
+          {
+            "id": "sfo-jfk-aa",
+            "carriers": [
+              "AA"
+            ],
+            "path": [
+              "SFO",
+              "JFK"
+            ],
+            "cabin": "first",
+            "duration": "≈ 5h 30m",
+            "frequency": "Multiple daily",
+            "awardNotes": "Avios or Qantas Points work well on AA domestic; transcon premium seats price higher than standard First.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Premium transcon; eastbound red-eye is an option.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sfo-jfk-as",
+            "carriers": [
+              "AS"
+            ],
+            "path": [
+              "SFO",
+              "JFK"
+            ],
+            "cabin": "first",
+            "duration": "≈ 5h 30m",
+            "awardNotes": "Alaska is oneworld; Avios or Qantas Points can work.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Domestic First (recliner).",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sfo-cx-lounge",
+              "name": "Cathay Pacific Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "G gates",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Default lounge before CX to Hong Kong.",
+              "verified": false
+            },
+            {
+              "id": "sfo-ba-lounge",
+              "name": "British Airways Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "A gates",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Often the designated oneworld lounge for Qantas departures. Confirm which lounge QF uses this season.",
+              "verified": false
+            },
+            {
+              "id": "sfo-aa-admirals",
+              "name": "American Airlines Admirals Club San Francisco",
+              "airport": "SFO",
+              "terminal": "Harvey Milk Terminal 1",
+              "operator": "American Airlines",
+              "accessBasis": "other",
+              "accessNote": "Draft: Emerald access on a domestic-only AA itinerary depends on your programme and ticket. Check current AA and Qantas rules before relying on it.",
+              "notes": "Relevant for the AA transcon to JFK.",
+              "verified": false
+            }
+          ],
+          "transit": [],
+          "arrival": []
+        }
+      },
+      "SYD": {
+        "label": "From Sydney",
+        "routes": [
+          {
+            "id": "syd-akl-jfk-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SYD",
+              "AKL",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. stop",
+            "flightNumbers": [
+              "QF 3"
+            ],
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "One-stop via Auckland on the same aircraft.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "syd-lax-jfk-qf-aa",
+            "carriers": [
+              "QF",
+              "AA"
+            ],
+            "path": [
+              "SYD",
+              "LAX",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. connection",
+            "awardNotes": "QF to LAX, then AA transcon on one ticket.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Qantas First Lounge at LAX before the AA transcon.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "syd-dfw-jfk-qf-aa",
+            "carriers": [
+              "QF",
+              "AA"
+            ],
+            "path": [
+              "SYD",
+              "DFW",
+              "JFK"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. connection",
+            "awardNotes": "QF SYD–DFW Classic Rewards can be easier than LAX.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "syd-qf-first",
+              "name": "Qantas International First Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure.",
+              "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.",
+              "verified": false
+            },
+            {
+              "id": "syd-qf-business",
+              "name": "Qantas International Business Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Sapphire/Emerald.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "akl-qf-lounge",
+              "name": "Qantas International Lounge Auckland",
+              "airport": "AKL",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Transit stop on the QF Sydney–New York service.",
+              "verified": false
+            },
+            {
+              "id": "lax-qf-first",
+              "name": "Qantas First Lounge Los Angeles",
+              "airport": "LAX",
+              "terminal": "Tom Bradley International Terminal",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Connection point for QF to Sydney.",
+              "verified": false
+            },
+            {
+              "id": "dfw-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge Dallas/Fort Worth",
+              "airport": "DFW",
+              "terminal": "Terminal D",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": [
+            {
+              "id": "syd-qf-arrivals",
+              "name": "Qantas International Arrivals Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Arrivals level",
+              "operator": "Qantas",
+              "accessBasis": "first",
+              "accessNote": "Return leg only; eligibility rules change, check before relying on it.",
+              "notes": "Draft: confirm this still operates.",
+              "verified": false
+            }
+          ]
+        }
+      }
+    },
+    "arrivalLounges": [
+      {
+        "id": "jfk-aa-flagship-lounge",
+        "name": "American Airlines Flagship Lounge New York",
+        "airport": "JFK",
+        "terminal": "T8",
+        "operator": "American Airlines",
+        "accessBasis": "emerald",
+        "accessNote": "Draft: oneworld Emerald access, including on transcon or domestic-only itineraries, depends on current AA and Qantas rules. Check before relying on it.",
+        "notes": "Flagship First Dining next door is for Flagship First / ConciergeKey only.",
+        "verified": false
+      },
+      {
+        "id": "jfk-ba-lounge",
+        "name": "British Airways lounges, JFK Terminal 8",
+        "airport": "JFK",
+        "terminal": "T8",
+        "operator": "British Airways",
+        "accessBasis": "emerald",
+        "accessNote": "oneworld Emerald on a same-day oneworld departure. The Concorde Room is BA First-ticket only.",
+        "verified": false
+      },
+      {
+        "id": "jfk-cx-lounge",
+        "name": "Cathay Pacific Lounge New York",
+        "airport": "JFK",
+        "terminal": "T8",
+        "operator": "Cathay Pacific",
+        "accessBasis": "business",
+        "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+        "notes": "Draft: confirm the current location after the T8 move. The natural pick before the evening CX flight to Hong Kong.",
+        "verified": false
+      }
+    ],
+    "amexFallback": [
+      {
+        "id": "jfk-amex-centurion",
+        "name": "The Centurion Lounge New York JFK",
+        "airport": "JFK",
+        "terminal": "T4",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "oneworld flies from T8, so this only helps if you have time to switch terminals before security.",
+        "verified": false
+      },
+      {
+        "id": "jfk-pp-lounges",
+        "name": "Priority Pass lounges JFK",
+        "airport": "JFK",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges and terminals change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "hkg-amex-centurion",
+        "name": "The Centurion Lounge Hong Kong",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 60",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.",
+        "notes": "Fallback if CX lounges are at capacity.",
+        "verified": false
+      },
+      {
+        "id": "hkg-pp-plaza-premium",
+        "name": "Plaza Premium Lounge (Priority Pass)",
+        "airport": "HKG",
+        "terminal": "T1",
+        "operator": "Plaza Premium",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum.",
+        "verified": false
+      },
+      {
+        "id": "sin-pp-plaza-premium",
+        "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)",
+        "airport": "SIN",
+        "terminal": "T1 / T3",
+        "operator": "Plaza Premium / SATS",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.",
+        "verified": false
+      },
+      {
+        "id": "sfo-amex-centurion",
+        "name": "The Centurion Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "T3",
+        "location": "Near gate F",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "Check the airside walk to International G before relying on it.",
+        "verified": false
+      },
+      {
+        "id": "sfo-pp-lounges",
+        "name": "Priority Pass lounges SFO",
+        "airport": "SFO",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "syd-amex-lounge",
+        "name": "American Express Lounge Sydney",
+        "airport": "SYD",
+        "terminal": "T1",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum card holder.",
+        "verified": false
+      },
+      {
+        "id": "lax-amex-centurion",
+        "name": "The Centurion Lounge Los Angeles",
+        "airport": "LAX",
+        "terminal": "Tom Bradley International Terminal",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "verified": false
+      }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "ic-barclay",
+      "name": "InterContinental New York Barclay",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "midtown",
+      "lat": 40.7557, "lng": -73.9739,
+      "address": "111 East 48th Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade (suites possible) per IHG terms", "Welcome amenity / breakfast choice per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental access depends on room booked — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Default Home Base: two blocks from Grand Central (subway hub and easy LIRR/AirTrain run to JFK), walkable to MoMA and Fifth Avenue.",
+      "googleMapsQuery": "InterContinental New York Barclay",
+      "verified": false
+    },
+    {
+      "id": "ic-times-square",
+      "name": "InterContinental New York Times Square",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "midtown",
+      "lat": 40.7590, "lng": -73.9895,
+      "address": "300 West 44th Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Backup when the Barclay is expensive; busier area but handy for the West Side and theatre nights.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-eventi",
+      "name": "Kimpton Hotel Eventi",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "flatiron-nomad",
+      "lat": 40.7477, "lng": -73.9893,
+      "address": "851 Avenue of the Americas",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability", "Kimpton evening social hour where offered — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Between NoMad and Chelsea; good subway access in every direction and walkable to Flatiron restaurants.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-theta",
+      "name": "Kimpton Hotel Theta",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "midtown",
+      "lat": 40.7574, "lng": -73.9877,
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Draft: confirm address and coordinates. Design-led Kimpton near Times Square with a well-regarded restaurant.",
+      "verified": false
+    },
+    {
+      "id": "indigo-les",
+      "name": "Hotel Indigo Lower East Side",
+      "brand": "Hotel Indigo",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7218, "lng": -73.9876,
+      "address": "171 Ludlow Street",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Best IHG option for a downtown-focused stay: walk to LES wine bars, the East Village and one stop to Williamsburg. Rooftop pool (seasonal; check).",
+      "verified": false
+    },
+    {
+      "id": "indigo-williamsburg",
+      "name": "Hotel Indigo Williamsburg Brooklyn",
+      "brand": "Hotel Indigo",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7140, "lng": -73.9530,
+      "address": "500 Metropolitan Avenue, Brooklyn",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Draft: confirm current brand. Value option for a Brooklyn-heavy trip; outdoor pool in summer.",
+      "verified": false
+    },
+    {
+      "id": "the-mark",
+      "name": "The Mark",
+      "program": "amex-fhr",
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7750, "lng": -73.9633,
+      "address": "25 East 77th Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Uptown splurge next to the Met and Central Park; benefits per current Amex FHR terms.",
+      "verified": false
+    },
+    {
+      "id": "aman-new-york",
+      "name": "Aman New York",
+      "brand": "Aman",
+      "program": "amex-fhr",
+      "neighbourhoodId": "midtown",
+      "lat": 40.7627, "lng": -73.9741,
+      "address": "730 Fifth Avenue",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Draft: confirm FHR participation. Very expensive; the spa and indoor pool are the draw for a recovery night.",
+      "verified": false
+    },
+    {
+      "id": "crosby-street",
+      "name": "Crosby Street Hotel",
+      "brand": "Firmdale",
+      "program": "amex-fhr",
+      "neighbourhoodId": "soho-tribeca",
+      "lat": 40.7228, "lng": -73.9978,
+      "address": "79 Crosby Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Draft: confirm FHR participation. Bright Firmdale design in the middle of SoHo; walk to Nolita and the LES.",
+      "verified": false
+    },
+    {
+      "id": "the-greenwich",
+      "name": "The Greenwich Hotel",
+      "program": "amex-thc",
+      "neighbourhoodId": "soho-tribeca",
+      "lat": 40.7197, "lng": -74.0100,
+      "address": "377 Greenwich Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Room upgrade on arrival when available", "Hotel credit (typically US$100) — The Hotel Collection requires a 2-night minimum", "Draft: confirm THC vs FHR participation"],
+      "notes": "Quiet Tribeca hideaway with a lantern-lit indoor pool.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "ic-barclay",
+  "places": [
+    {
+      "id": "russ-daughters-cafe",
+      "name": "Russ & Daughters Cafe",
+      "category": "restaurant",
+      "tags": ["local-traditional", "family-run", "breakfast", "heritage"],
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7196, "lng": -73.9898,
+      "description": "Sit-down offshoot of the century-old appetizing shop: smoked fish boards, latkes and egg creams. Expect a wait at weekend brunch.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Smoked salmon or sable board with tomato, onion and capers, bagel optional", "Herring tasting", "Shakshuka-style eggs"] },
+      "verified": false
+    },
+    {
+      "id": "via-carota",
+      "name": "Via Carota",
+      "category": "restaurant",
+      "tags": ["walk-in", "local-traditional"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7332, "lng": -74.0036,
+      "description": "West Village trattoria that is mostly walk-in; put your name down early and have a drink nearby. Vegetable sides are as strong as the pastas.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Insalata verde", "Grilled vegetables and seasonal contorni", "Whole grilled fish when on"] },
+      "verified": false
+    },
+    {
+      "id": "semma",
+      "name": "Semma",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7368, "lng": -74.0003,
+      "description": "South Indian regional cooking from the Unapologetic Foods group. Listed with a star in recent guides — verify. Reservations go fast.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Vegetable poriyal and kootu dishes", "Grilled fish / seafood specials", "Ask for spice and oil levels"] },
+      "verified": false
+    },
+    {
+      "id": "cote",
+      "name": "Cote",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "flatiron-nomad",
+      "lat": 40.7418, "lng": -73.9917,
+      "description": "Korean steakhouse; the Butcher's Feast is the relative-value play. Listed with a star in recent guides — verify.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Tabletop-grilled lean cuts", "Banchan and ssam greens", "Skip the sweeter marinated cuts"] },
+      "sommelierNotes": "Deep list with strong Burgundy and Champagne; ask the sommelier for under-the-radar grower bottles.",
+      "verified": false
+    },
+    {
+      "id": "estela",
+      "name": "Estela",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "soho-tribeca",
+      "lat": 40.7246, "lng": -73.9945,
+      "description": "Small-plates room on East Houston with a produce-led, unfussy style. Has appeared in recent guides — verify current status.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Raw fish and crudo plates", "Seasonal vegetable dishes", "Grilled mains, sauce on the side"] },
+      "sommelierNotes": "Thoughtful list mixing classic and low-intervention producers; good by-the-glass range.",
+      "verified": false
+    },
+    {
+      "id": "francie",
+      "name": "Francie",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7101, "lng": -73.9637,
+      "description": "Brasserie under the Williamsburg Bridge with dry-aged duck as the signature. Listed in recent guides — verify.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Crudo and raw bar", "Roast vegetables", "Duck without the extra sauces"] },
+      "verified": false
+    },
+    {
+      "id": "oxomoco",
+      "name": "Oxomoco",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7299, "lng": -73.9551,
+      "description": "Wood-fired Mexican in Greenpoint (just north of Williamsburg). Has held a star in past guides — verify.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Aguachile and ceviche", "Grilled fish tacos on corn tortillas", "Vegetable sides from the hearth"] },
+      "verified": false
+    },
+    {
+      "id": "dhamaka",
+      "name": "Dhamaka",
+      "category": "restaurant",
+      "tags": ["local-traditional", "reservation-needed"],
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7186, "lng": -73.9877,
+      "description": "Provincial Indian cooking in Essex Market. Loud, fun and good value relative to the tasting-menu rooms.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Tandoor-grilled fish and meats", "Dal and vegetable sabzi", "Skip the fried snacks"] },
+      "verified": false
+    },
+    {
+      "id": "sushi-noz",
+      "name": "Sushi Noz",
+      "category": "restaurant",
+      "tags": ["reservation-needed"],
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7737, "lng": -73.9572,
+      "description": "Edomae omakase counter on the Upper East Side; pair with a Met day. Draft: confirm current guide listing and format.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Nigiri and sashimi omakase", "Seasonal vegetable courses"] },
+      "verified": false
+    },
+    {
+      "id": "joes-pizza",
+      "name": "Joe's Pizza (Carmine St)",
+      "category": "restaurant",
+      "tags": ["local-traditional", "walk-in", "late-night"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7305, "lng": -74.0021,
+      "description": "The classic New York slice since 1975; a two-minute stop, not a meal plan.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "ten-bells",
+      "name": "The Ten Bells",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "walk-in", "late-night"],
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7186, "lng": -73.9902,
+      "description": "Candlelit LES pioneer of natural wine; chalkboard list and oysters.",
+      "priceLevel": 2,
+      "sommelierNotes": "Chalkboard of low-intervention Loire, Beaujolais and Jura by the glass. Ask staff what was just opened; quality varies by bottle, so taste first.",
+      "verified": false
+    },
+    {
+      "id": "four-horsemen",
+      "name": "The Four Horsemen",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass", "reservation-needed"],
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7128, "lng": -73.9578,
+      "description": "Williamsburg wine bar and restaurant with a cult following; book or come early for bar seats. Has appeared in recent guides — verify.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Raw and vegetable small plates", "Grilled fish"] },
+      "sommelierNotes": "One of the deepest natural / low-intervention lists in the US: grower Champagne, Jura, Loire Chenin and older bottles. Ask for the reserve list.",
+      "verified": false
+    },
+    {
+      "id": "cdvs",
+      "name": "Compagnie des Vins Surnaturels",
+      "category": "wine-bar",
+      "tags": ["old-world", "by-the-glass", "late-night"],
+      "neighbourhoodId": "soho-tribeca",
+      "lat": 40.7206, "lng": -73.9977,
+      "description": "Parisian-style wine lounge on Centre Street; good for a classic-leaning glass after SoHo.",
+      "priceLevel": 3,
+      "sommelierNotes": "French-led list with Burgundy, Rhône and Champagne depth; Coravin pours of older bottles (draft — confirm).",
+      "verified": false
+    },
+    {
+      "id": "parcelle",
+      "name": "Parcelle Wine Bar",
+      "category": "wine-bar",
+      "tags": ["old-world", "natural-wine", "by-the-glass"],
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7140, "lng": -73.9930,
+      "description": "Sommelier-run bar and shop on the Chinatown / LES edge. Draft: confirm location and hours.",
+      "priceLevel": 3,
+      "sommelierNotes": "Looking for: well-chosen classic and new-wave producers side by side, mature bottles at fair markups, and staff who taste with you.",
+      "verified": false
+    },
+    {
+      "id": "la-cabra",
+      "name": "La Cabra",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "breakfast"],
+      "neighbourhoodId": "east-village",
+      "lat": 40.7298, "lng": -73.9866,
+      "description": "Danish roaster's East Village café; light-roast filter and excellent cardamom buns.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "abraco",
+      "name": "Abraço",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "walk-in"],
+      "neighbourhoodId": "east-village",
+      "lat": 40.7272, "lng": -73.9866,
+      "description": "Long-running East Village espresso bar; small, strong and consistent.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "devocion",
+      "name": "Devoción",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7158, "lng": -73.9658,
+      "description": "Colombian farm-to-cup roastery in a skylit warehouse; good place to work for an hour.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "partners-coffee",
+      "name": "Partners Coffee (West Village)",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "breakfast"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7354, "lng": -74.0021,
+      "description": "Brooklyn roaster's Charles Street café; ideal after a Hudson River run.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Avocado toast with egg", "Yogurt and granola bowl"] },
+      "verified": false
+    },
+    {
+      "id": "felix-roasting",
+      "name": "Felix Roasting Co. (Park Avenue South)",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "flatiron-nomad",
+      "lat": 40.7437, "lng": -73.9837,
+      "description": "Ornate Park Avenue South café with careful espresso; handy between Midtown and Flatiron.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "cafe-sabarsky",
+      "name": "Café Sabarsky (Neue Galerie)",
+      "category": "coffee",
+      "tags": ["heritage", "breakfast", "culture"],
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7812, "lng": -73.9603,
+      "description": "Viennese coffee house in the Neue Galerie on Museum Mile; Einspänner and Klimt next door.",
+      "priceLevel": 3,
+      "verified": false
+    },
+    {
+      "id": "hudson-greenway-run",
+      "name": "Hudson River Greenway run",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7360, "lng": -74.0100,
+      "description": "Flat riverside path: Christopher Street pier → Battery Park and back is ≈ 8 km; extend north to Chelsea Piers for 12 km+.",
+      "verified": false
+    },
+    {
+      "id": "reservoir-loop",
+      "name": "Central Park Reservoir loop",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor"],
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7851, "lng": -73.9626,
+      "description": "Soft 2.5 km track around the Jacqueline Kennedy Onassis Reservoir; combine with the 10 km park drive loop. Go before 8am.",
+      "verified": false
+    },
+    {
+      "id": "asphalt-green",
+      "name": "Asphalt Green Upper East Side",
+      "category": "gym-pool",
+      "tags": ["pool", "gym"],
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7785, "lng": -73.9450,
+      "description": "Olympic-size indoor pool and gym by the East River. Draft: confirm day-pass availability and lane times.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "ic-barclay-gym",
+      "name": "InterContinental Barclay fitness centre",
+      "category": "gym-pool",
+      "tags": ["gym"],
+      "neighbourhoodId": "midtown",
+      "lat": 40.7556, "lng": -73.9741,
+      "description": "Hotel gym at the Home Base; no pool, so pair with Asphalt Green or a Hudson run.",
+      "loyaltyNotes": "Hotel guests; check hours at check-in.",
+      "verified": false
+    },
+    {
+      "id": "the-met",
+      "name": "The Metropolitan Museum of Art",
+      "category": "activity",
+      "tags": ["museum", "culture"],
+      "neighbourhoodId": "upper-east-side",
+      "lat": 40.7794, "lng": -73.9632,
+      "description": "Pick two or three wings rather than trying everything; the roof garden is seasonal.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "moma",
+      "name": "MoMA",
+      "category": "activity",
+      "tags": ["museum", "culture"],
+      "neighbourhoodId": "midtown",
+      "lat": 40.7614, "lng": -73.9776,
+      "description": "Modern and contemporary art a few blocks from the Home Base; go at opening or on a weekday evening.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "whitney",
+      "name": "Whitney Museum of American Art",
+      "category": "activity",
+      "tags": ["museum", "culture", "view"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7396, "lng": -74.0089,
+      "description": "American art with outdoor terraces over the Hudson; sits at the southern end of the High Line.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "high-line",
+      "name": "The High Line",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "west-village",
+      "lat": 40.7480, "lng": -74.0048,
+      "description": "Elevated park from Gansevoort Street to Hudson Yards; walk it north from the Whitney early in the day before crowds.",
+      "verified": false
+    },
+    {
+      "id": "tenement-museum",
+      "name": "Tenement Museum",
+      "category": "activity",
+      "tags": ["museum", "heritage", "culture", "reservation-needed"],
+      "neighbourhoodId": "lower-east-side",
+      "lat": 40.7188, "lng": -73.9900,
+      "description": "Guided tours of restored immigrant apartments on Orchard Street; tours are timed and sell out.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "brooklyn-bridge",
+      "name": "Brooklyn Bridge walk",
+      "category": "activity",
+      "tags": ["outdoor", "view", "heritage"],
+      "neighbourhoodId": "dumbo-bridges",
+      "lat": 40.7061, "lng": -73.9969,
+      "description": "Walk from City Hall to DUMBO (≈ 30 min) at sunrise or late afternoon, then Brooklyn Bridge Park.",
+      "verified": false
+    },
+    {
+      "id": "domino-park",
+      "name": "Domino Park",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "williamsburg",
+      "lat": 40.7146, "lng": -73.9680,
+      "description": "Waterfront park by the old sugar refinery with Manhattan views; weekend food markets nearby in season.",
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      {
+        "id": "day-arrival",
+        "title": "Arrive & settle in Midtown",
+        "kind": "arrival",
+        "priority": "core",
+        "summary": "Land at JFK, check in to the Home Base, short walk and an easy dinner.",
+        "slots": {
+          "afternoon": [
+            { "text": "Check in at your Home Base; ask about an elite upgrade and late checkout (per your program's terms)", "homeBase": true },
+            { "text": "Coffee on the way downtown", "ref": "felix-roasting" }
+          ],
+          "evening": [
+            { "text": "Easy Korean barbecue dinner (book ahead)", "ref": "cote" },
+            { "text": "Early night; jet lag is real from Asia/Australia", "homeBase": true }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-lower-east-side",
+        "title": "Lower East Side heritage & natural wine",
+        "kind": "standard",
+        "priority": "core",
+        "order": 10,
+        "slots": {
+          "morning": [
+            { "text": "Flat white in the East Village", "ref": "la-cabra" },
+            { "text": "Smoked fish breakfast", "ref": "russ-daughters-cafe" }
+          ],
+          "afternoon": [{ "text": "Timed tour on Orchard Street", "ref": "tenement-museum" }],
+          "evening": [
+            { "text": "Dinner in Essex Market", "ref": "dhamaka" },
+            { "text": "Natural wine by candlelight", "ref": "ten-bells" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-museum-mile",
+        "title": "Central Park & Museum Mile",
+        "kind": "standard",
+        "priority": "core",
+        "order": 20,
+        "slots": {
+          "morning": [{ "text": "Reservoir loop run", "ref": "reservoir-loop" }, { "text": "Viennese coffee", "ref": "cafe-sabarsky" }],
+          "afternoon": [{ "text": "The Met (two or three wings)", "ref": "the-met" }],
+          "evening": [{ "text": "Omakase counter", "ref": "sushi-noz" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-west-village",
+        "title": "Hudson, Whitney & the West Village",
+        "kind": "standard",
+        "priority": "core",
+        "order": 30,
+        "slots": {
+          "morning": [{ "text": "Hudson River Greenway run", "ref": "hudson-greenway-run" }, { "text": "Coffee and eggs", "ref": "partners-coffee" }],
+          "afternoon": [{ "text": "Whitney Museum", "ref": "whitney" }, { "text": "Walk the High Line north", "ref": "high-line" }],
+          "evening": [{ "text": "South Indian dinner", "ref": "semma" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-williamsburg",
+        "title": "Williamsburg",
+        "kind": "standard",
+        "priority": "core",
+        "order": 40,
+        "slots": {
+          "morning": [{ "text": "Roastery coffee", "ref": "devocion" }],
+          "afternoon": [{ "text": "Waterfront and skyline", "ref": "domino-park" }],
+          "evening": [{ "text": "Dry-aged duck under the bridge", "ref": "francie" }, { "text": "Reserve-list glass", "ref": "four-horsemen" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-midtown",
+        "title": "Midtown art & Flatiron",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 50,
+        "slots": {
+          "morning": [{ "text": "MoMA at opening", "ref": "moma" }],
+          "afternoon": [{ "text": "Espresso and Madison Square Park", "ref": "felix-roasting" }],
+          "evening": [{ "text": "Trattoria dinner (walk-in, go early)", "ref": "via-carota" }, { "text": "Slice on the way home", "ref": "joes-pizza" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-soho",
+        "title": "SoHo & Nolita",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 60,
+        "slots": {
+          "morning": [{ "text": "Espresso", "ref": "abraco" }],
+          "afternoon": [{ "text": "Galleries and cast-iron streets; tea at the hotel", "ref": "crosby-street" }],
+          "evening": [{ "text": "Produce-led small plates", "ref": "estela" }, { "text": "Classic Old World glass", "ref": "cdvs" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-bridges",
+        "title": "Brooklyn Bridge & Greenpoint",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 70,
+        "slots": {
+          "morning": [{ "text": "Sunrise bridge walk", "ref": "brooklyn-bridge" }],
+          "afternoon": [{ "text": "Coffee and a rest", "ref": "devocion" }],
+          "evening": [{ "text": "Wood-fired Mexican", "ref": "oxomoco" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-slow",
+        "title": "Slow recovery day",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 80,
+        "summary": "Gym, laps, coffee and one good glass.",
+        "slots": {
+          "morning": [{ "text": "Hotel gym", "homeBase": true }, { "text": "Laps in the Olympic pool", "ref": "asphalt-green" }],
+          "afternoon": [{ "text": "Coffee and a wander", "ref": "la-cabra" }],
+          "evening": [{ "text": "Sommelier-led glasses", "ref": "parcelle" }, { "text": "Smoked fish supper", "ref": "russ-daughters-cafe" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-work",
+        "title": "Work day / meetings",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 90,
+        "slots": {
+          "morning": [{ "text": "Early workout", "ref": "ic-barclay-gym" }],
+          "afternoon": [{ "text": "Midtown meetings; quick coffee", "ref": "felix-roasting" }],
+          "evening": [{ "text": "Drinks uptown", "ref": "the-mark" }]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-departure",
+        "title": "Last run & depart JFK",
+        "kind": "departure",
+        "priority": "core",
+        "slots": {
+          "morning": [{ "text": "Last Central Park run", "ref": "reservoir-loop" }],
+          "afternoon": [{ "text": "Late checkout, then LIRR/AirTrain or car to JFK", "homeBase": true }],
+          "evening": [{ "text": "American Airlines Flagship Lounge or BA lounge at JFK Terminal 8 before the flight (see Flights tab)" }]
+        },
+        "verified": false
+      }
+    ]
+  },
+  "tips": [
+    { "id": "tip-transport", "title": "Getting around", "body": "Subway and buses take contactless cards and phones (OMNY) with a weekly fare cap. To JFK, LIRR from Grand Central or Penn Station plus the AirTrain is often faster than a car at rush hour.", "verified": false },
+    { "id": "tip-tipping", "title": "Tipping and tax", "body": "Menu prices exclude sales tax (≈ 8.9%); tip 18–22% at sit-down restaurants and $1–2 per drink at bars. Cards are accepted almost everywhere.", "verified": false },
+    { "id": "tip-bookings", "title": "Reservations", "body": "Popular tables release on Resy / OpenTable around 2–4 weeks out, often at a set morning time; set alerts. Bar seats and early walk-ins work for many places.", "verified": false },
+    { "id": "tip-lounges", "title": "JFK lounges", "body": "oneworld flies from Terminal 8; Emerald lounge access there can depend on whether your itinerary is international or domestic-only, so check current AA and Qantas rules. The Amex Centurion lounge is in Terminal 4, so only use it with time to spare. Check current rules before relying on any lounge.", "verified": false },
+    { "id": "tip-ihg", "title": "IHG rate checks", "body": "Compare Best Flexible, member and corporate rates in the IHG app; Diamond benefits apply to eligible rates only.", "verified": false }
+  ]
+}

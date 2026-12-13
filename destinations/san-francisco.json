@@ -1,0 +1,1300 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "san-francisco",
+  "name": "San Francisco",
+  "country": "United States",
+  "timezone": "America/Los_Angeles",
+  "currency": "USD",
+  "summary": "A one-week city pack built around oneworld Emerald flying into SFO, an IHG Diamond Ambassador Home Base in SoMa, Ferry Building mornings, clean Californian cooking, serious specialty coffee and a short list of wine bars worth the detour. City only, no wine country. DRAFT seed data: every item needs verification.",
+  "recommendedDays": 7,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": 37.7850, "lng": -122.4250 },
+    "zoom": 13,
+    "bounds": { "south": 37.7450, "west": -122.4850, "north": 37.8150, "east": -122.3800 },
+    "neighbourhoods": [
+      { "id": "union-square-fidi", "name": "Union Square & FiDi", "center": { "lat": 37.7890, "lng": -122.4040 }, "blurb": "Central hotel district with cable cars, department stores and the Financial District towers. Busy by day, quiet after dark; stick to the main streets at night.", "verified": false },
+      { "id": "soma", "name": "SoMa & Mission Bay", "center": { "lat": 37.7810, "lng": -122.4010 }, "blurb": "Moscone, SFMOMA, roasteries in old warehouses and fast BART access to SFO. Mission Bay and Dogpatch run south along the water.", "verified": false },
+      { "id": "embarcadero", "name": "Embarcadero & Ferry Building", "center": { "lat": 37.7955, "lng": -122.3937 }, "blurb": "Waterfront promenade anchored by the Ferry Building marketplace and the Saturday farmers market. The best flat running in the city.", "verified": false },
+      { "id": "north-beach", "name": "North Beach & Telegraph Hill", "center": { "lat": 37.8005, "lng": -122.4100 }, "blurb": "Old Italian quarter: espresso bars, City Lights Books, the Filbert Steps and Coit Tower above. Chinatown is next door.", "verified": false },
+      { "id": "nob-hill", "name": "Nob Hill & Russian Hill", "center": { "lat": 37.7940, "lng": -122.4170 }, "blurb": "Grand hotels at the top of the cable-car lines, and Polk Street's neighbourhood restaurants, oyster bars and cafés just downhill.", "verified": false },
+      { "id": "hayes-valley", "name": "Hayes Valley & NoPa", "center": { "lat": 37.7765, "lng": -122.4241 }, "blurb": "Boutiques, wine bars and some of the city's best mid-priced restaurants, a short walk from the Civic Center and the symphony.", "verified": false },
+      { "id": "mission", "name": "Mission", "center": { "lat": 37.7599, "lng": -122.4148 }, "blurb": "Sunniest neighbourhood in the city. Taquerias, Valencia Street coffee, murals and Dolores Park.", "verified": false },
+      { "id": "japantown", "name": "Japantown & Fillmore", "center": { "lat": 37.7855, "lng": -122.4300 }, "blurb": "Japan Center malls, ramen and izakaya, with Fillmore Street's restaurants and Pacific Heights' mansions uphill.", "verified": false },
+      { "id": "marina-presidio", "name": "Marina & Presidio", "center": { "lat": 37.8010, "lng": -122.4450 }, "blurb": "Crissy Field, the Presidio's trails and Tunnel Tops, and the walk to the Golden Gate Bridge. Fog often lifts by mid-morning.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "SFO",
+    "notes": "Draft. Flight numbers, aircraft and schedules change seasonally; confirm on the airline sites before booking. oneworld Emerald gives First / Emerald lounge access when departing on a oneworld flight.",
+    "origins": {
+      "HKG": {
+        "label": "From Hong Kong",
+        "routes": [
+          {
+            "id": "hkg-sfo-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "SFO"
+            ],
+            "flightNumbers": [
+              "CX 870",
+              "CX 872"
+            ],
+            "cabin": "business",
+            "duration": "≈ 12h",
+            "frequency": "Daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Nonstop; tailwinds make the eastbound sector much quicker than the return.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "hkg-hnd-sfo-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "HKG",
+              "HND",
+              "SFO"
+            ],
+            "cabin": "business",
+            "duration": "≈ 16h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "notes": "Useful as a Tokyo stopover.",
+            "rank": 5,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hkg-qantas-lounge",
+              "name": "Qantas Hong Kong Lounge",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 15",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Platinum / Emerald or Business ticket.",
+              "notes": "Smaller; useful if CX lounges are busy.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": [
+            {
+              "id": "hkg-the-arrival",
+              "name": "Cathay Pacific The Arrival",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Arrivals hall (landside)",
+              "operator": "Cathay Pacific",
+              "accessBasis": "first",
+              "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.",
+              "notes": "Return leg only: showers after an overnight flight.",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "SIN": {
+        "label": "From Singapore",
+        "routes": [
+          {
+            "id": "sin-hkg-sfo-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SIN",
+              "HKG",
+              "SFO"
+            ],
+            "cabin": "business",
+            "duration": "≈ 18h incl. connection",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Two sectors of Status Credits.",
+            "notes": "No oneworld nonstop. Connect at HKG with a First lounge stop.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sin-hnd-sfo-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "SIN",
+              "HND",
+              "SFO"
+            ],
+            "cabin": "business",
+            "duration": "≈ 18h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "rank": 2,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sin-qf-first",
+              "name": "Qantas Singapore Lounge (First section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).",
+              "notes": "Return-leg pick before QF1/QF81-type departures.",
+              "verified": false
+            },
+            {
+              "id": "sin-qf-business",
+              "name": "Qantas Singapore Lounge (Business section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "verified": false
+            },
+            {
+              "id": "sin-ba-lounge",
+              "name": "British Airways Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T1",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).",
+              "verified": false
+            },
+            {
+              "id": "sin-cx-lounge",
+              "name": "Cathay Pacific Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T4",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Emerald or Business on a CX departure.",
+              "notes": "T4 is separate; the default lounge for CX back to HKG.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "JFK": {
+        "label": "From New York (JFK)",
+        "routes": [
+          {
+            "id": "jfk-sfo-aa",
+            "carriers": [
+              "AA"
+            ],
+            "path": [
+              "JFK",
+              "SFO"
+            ],
+            "cabin": "first",
+            "duration": "≈ 6h 30m",
+            "frequency": "Multiple daily",
+            "awardNotes": "Avios or Qantas Points work well on AA domestic; transcon premium seats price higher than standard First.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Premium transcon service. Check whether your flight has the lie-flat Flagship cabin.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "jfk-sfo-as",
+            "carriers": [
+              "AS"
+            ],
+            "path": [
+              "JFK",
+              "SFO"
+            ],
+            "cabin": "first",
+            "duration": "≈ 6h 30m",
+            "awardNotes": "Alaska is oneworld; Avios or Qantas Points can work.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Domestic First (recliner). Fallback when AA is full.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "jfk-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "Draft: oneworld Emerald access, including on transcon or domestic-only itineraries, depends on current AA and Qantas rules. Check before relying on it.",
+              "notes": "Flagship First Dining next door is for Flagship First / ConciergeKey only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-ba-lounge",
+              "name": "British Airways lounges, JFK Terminal 8",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure. The Concorde Room is BA First-ticket only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-cx-lounge",
+              "name": "Cathay Pacific Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Draft: confirm the current location after the T8 move. The natural pick before the evening CX flight to Hong Kong.",
+              "verified": false
+            }
+          ],
+          "transit": [],
+          "arrival": []
+        }
+      },
+      "SYD": {
+        "label": "From Sydney",
+        "routes": [
+          {
+            "id": "syd-sfo-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SYD",
+              "SFO"
+            ],
+            "flightNumbers": [
+              "QF 73"
+            ],
+            "cabin": "business",
+            "duration": "≈ 13h 30m",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "Evening departure, arrives SFO same calendar day.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "syd-lax-sfo-qf-aa",
+            "carriers": [
+              "QF",
+              "AA"
+            ],
+            "path": [
+              "SYD",
+              "LAX",
+              "SFO"
+            ],
+            "cabin": "business",
+            "duration": "≈ 16h incl. connection",
+            "awardNotes": "More QF award space to LAX than SFO.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "syd-qf-first",
+              "name": "Qantas International First Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure.",
+              "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.",
+              "verified": false
+            },
+            {
+              "id": "syd-qf-business",
+              "name": "Qantas International Business Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Sapphire/Emerald.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "lax-qf-first",
+              "name": "Qantas First Lounge Los Angeles",
+              "airport": "LAX",
+              "terminal": "Tom Bradley International Terminal",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Connection point for QF to Sydney.",
+              "verified": false
+            }
+          ],
+          "arrival": [
+            {
+              "id": "syd-qf-arrivals",
+              "name": "Qantas International Arrivals Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Arrivals level",
+              "operator": "Qantas",
+              "accessBasis": "first",
+              "accessNote": "Return leg only; eligibility rules change, check before relying on it.",
+              "notes": "Draft: confirm this still operates.",
+              "verified": false
+            }
+          ]
+        }
+      }
+    },
+    "arrivalLounges": [
+      {
+        "id": "sfo-cx-lounge",
+        "name": "Cathay Pacific Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "International Terminal",
+        "location": "G gates",
+        "operator": "Cathay Pacific",
+        "accessBasis": "business",
+        "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+        "notes": "Default lounge before CX to Hong Kong.",
+        "verified": false
+      },
+      {
+        "id": "sfo-ba-lounge",
+        "name": "British Airways Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "International Terminal",
+        "location": "A gates",
+        "operator": "British Airways",
+        "accessBasis": "emerald",
+        "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+        "notes": "Often the designated oneworld lounge for Qantas departures. Confirm which lounge QF uses this season.",
+        "verified": false
+      },
+      {
+        "id": "sfo-aa-admirals",
+        "name": "American Airlines Admirals Club San Francisco",
+        "airport": "SFO",
+        "terminal": "Harvey Milk Terminal 1",
+        "operator": "American Airlines",
+        "accessBasis": "other",
+        "accessNote": "Draft: Emerald access on a domestic-only AA itinerary depends on your programme and ticket. Check current AA and Qantas rules before relying on it.",
+        "notes": "Relevant for the AA transcon to JFK.",
+        "verified": false
+      }
+    ],
+    "amexFallback": [
+      {
+        "id": "sfo-amex-centurion",
+        "name": "The Centurion Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "T3",
+        "location": "Near gate F",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "Check the airside walk to International G before relying on it.",
+        "verified": false
+      },
+      {
+        "id": "sfo-pp-lounges",
+        "name": "Priority Pass lounges SFO",
+        "airport": "SFO",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "hkg-amex-centurion",
+        "name": "The Centurion Lounge Hong Kong",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 60",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.",
+        "notes": "Fallback if CX lounges are at capacity.",
+        "verified": false
+      },
+      {
+        "id": "hkg-pp-plaza-premium",
+        "name": "Plaza Premium Lounge (Priority Pass)",
+        "airport": "HKG",
+        "terminal": "T1",
+        "operator": "Plaza Premium",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum.",
+        "verified": false
+      },
+      {
+        "id": "sin-pp-plaza-premium",
+        "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)",
+        "airport": "SIN",
+        "terminal": "T1 / T3",
+        "operator": "Plaza Premium / SATS",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.",
+        "verified": false
+      },
+      {
+        "id": "jfk-amex-centurion",
+        "name": "The Centurion Lounge New York JFK",
+        "airport": "JFK",
+        "terminal": "T4",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "oneworld flies from T8, so this only helps if you have time to switch terminals before security.",
+        "verified": false
+      },
+      {
+        "id": "jfk-pp-lounges",
+        "name": "Priority Pass lounges JFK",
+        "airport": "JFK",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges and terminals change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "syd-amex-lounge",
+        "name": "American Express Lounge Sydney",
+        "airport": "SYD",
+        "terminal": "T1",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum card holder.",
+        "verified": false
+      },
+      {
+        "id": "lax-amex-centurion",
+        "name": "The Centurion Lounge Los Angeles",
+        "airport": "LAX",
+        "terminal": "Tom Bradley International Terminal",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "verified": false
+      }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "ic-san-francisco",
+      "name": "InterContinental San Francisco",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "soma",
+      "lat": 37.7822, "lng": -122.4045,
+      "address": "888 Howard Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade (suites possible) per IHG terms", "Welcome amenity / breakfast choice per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental access depends on room booked — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Default Home Base: modern tower next to Moscone, BART to SFO from Powell Street, walkable to SFMOMA, Union Square and the Embarcadero. Rates spike during big conventions.",
+      "googleMapsQuery": "InterContinental San Francisco 888 Howard Street",
+      "verified": false
+    },
+    {
+      "id": "ic-mark-hopkins",
+      "name": "InterContinental Mark Hopkins San Francisco",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "nob-hill",
+      "lat": 37.7915, "lng": -122.4103,
+      "address": "999 California Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental on eligible room types"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Historic Nob Hill landmark with the Top of the Mark bar. Great views; the hill is steep, so use the cable car or rideshare. Draft: confirm current IHG affiliation and any renovation closures.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-sir-francis-drake",
+      "name": "Kimpton Sir Francis Drake",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "union-square-fidi",
+      "lat": 37.7891, "lng": -122.4088,
+      "address": "450 Powell Street",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "1928 landmark on the cable-car line with the Starlight Room on top. Kimpton evening wine hour has varied; check at check-in.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-alton",
+      "name": "Kimpton Alton Hotel",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "marina-presidio",
+      "lat": 37.8029, "lng": -122.4245,
+      "address": "2775 Van Ness Avenue",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Near Aquatic Park and Fort Mason. A good base for waterfront runs, Crissy Field and the bridge, but further from the Mission and SoMa.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-buchanan",
+      "name": "Kimpton Buchanan Hotel",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "japantown",
+      "lat": 37.7867, "lng": -122.4295,
+      "address": "1800 Sutter Street",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Quiet, residential-feeling Japantown base. Walk to Fillmore Street dining; rideshare to the waterfront.",
+      "verified": false
+    },
+    {
+      "id": "kimpton-zetta",
+      "name": "Kimpton Hotel Zetta",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "union-square-fidi",
+      "lat": 37.7834, "lng": -122.4077,
+      "address": "55 5th Street",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Steps from Powell Street BART. Convenient, but the surrounding blocks of Market and 5th can feel rough at night. Draft: confirm still in the Kimpton portfolio.",
+      "verified": false
+    },
+    {
+      "id": "four-seasons-sf",
+      "name": "Four Seasons Hotel San Francisco",
+      "brand": "Four Seasons",
+      "program": "amex-fhr",
+      "neighbourhoodId": "union-square-fidi",
+      "lat": 37.7859, "lng": -122.4040,
+      "address": "757 Market Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Large rooms and city views above Market Street. Guests have typically had access to the Equinox-run sports club in the building; confirm current access terms.",
+      "verified": false
+    },
+    {
+      "id": "st-regis-sf",
+      "name": "The St. Regis San Francisco",
+      "brand": "St. Regis",
+      "program": "amex-fhr",
+      "neighbourhoodId": "soma",
+      "lat": 37.7862, "lng": -122.4010,
+      "address": "125 3rd Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Next door to SFMOMA, with an indoor lap pool. Compare the FHR rate with Marriott Bonvoy offers.",
+      "verified": false
+    },
+    {
+      "id": "ritz-carlton-sf",
+      "name": "The Ritz-Carlton, San Francisco",
+      "brand": "Ritz-Carlton",
+      "program": "amex-fhr",
+      "neighbourhoodId": "nob-hill",
+      "lat": 37.7920, "lng": -122.4078,
+      "address": "600 Stockton Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Neoclassical building on the California Street cable-car line, between Chinatown and Nob Hill. Club level is the splurge.",
+      "verified": false
+    },
+    {
+      "id": "1-hotel-sf",
+      "name": "1 Hotel San Francisco",
+      "brand": "1 Hotels",
+      "program": "amex-thc",
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7934, "lng": -122.3940,
+      "address": "8 Mission Street",
+      "priceLevel": 3,
+      "amexBenefits": ["Hotel credit (typically US$100) on stays of two nights or more", "Room upgrade on arrival when available"],
+      "notes": "Opposite the Ferry Building, so ideal for Embarcadero runs and the Saturday market. Draft: confirm whether it is booked through The Hotel Collection or FHR.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "ic-san-francisco",
+  "places": [
+    {
+      "id": "zuni-cafe",
+      "name": "Zuni Café",
+      "category": "restaurant",
+      "tags": ["local-traditional", "reservation-needed"],
+      "neighbourhoodId": "hayes-valley",
+      "lat": 37.7736, "lng": -122.4216,
+      "description": "Market Street institution since 1979. Order the brick-oven roast chicken for two (allow an hour) and oysters at the copper bar.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Oysters on the half shell", "Roast chicken with bread salad (ask for the salad on the side)", "Seasonal vegetable plates"] },
+      "verified": false
+    },
+    {
+      "id": "swan-oyster-depot",
+      "name": "Swan Oyster Depot",
+      "category": "restaurant",
+      "tags": ["local-traditional", "family-run", "walk-in"],
+      "neighbourhoodId": "nob-hill",
+      "lat": 37.7905, "lng": -122.4206,
+      "description": "Family-run marble-counter seafood bar on Polk Street. No reservations and a long queue; arrive before it opens. Cash has traditionally been preferred, so check.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Dungeness crab (in season)", "Crudo and oysters", "Clam chowder in a small cup"] },
+      "hours": "Lunch only; closed Sundays — check",
+      "verified": false
+    },
+    {
+      "id": "hog-island-oyster",
+      "name": "Hog Island Oyster Co.",
+      "category": "restaurant",
+      "tags": ["walk-in", "view"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7955, "lng": -122.3934,
+      "description": "Tomales Bay oysters at the back of the Ferry Building with Bay Bridge views. Go at opening or mid-afternoon to avoid the queue.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Raw oysters and clams", "Grilled oysters (ask for less butter)", "Green salad with local produce"] },
+      "verified": false
+    },
+    {
+      "id": "kin-khao",
+      "name": "Kin Khao",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "union-square-fidi",
+      "lat": 37.7849, "lng": -122.4089,
+      "description": "Pim Techamuanvivit's punchy, ingredient-driven Thai cooking off Union Square. Listed with a star in recent guides — verify.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Yum salads with herbs and lime", "Grilled fish and khao man gai", "Ask for curries made with less coconut"] },
+      "verified": false
+    },
+    {
+      "id": "nisei",
+      "name": "Nisei",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "nob-hill",
+      "lat": 37.7980, "lng": -122.4220,
+      "description": "Modern Japanese-American tasting menu on Polk Street, using Californian produce and fish. Reported as a relatively recent star — verify the current guide.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Fish-led courses", "Vegetable courses built on Californian produce", "Sake or tea pairing as a lighter option"] },
+      "verified": false
+    },
+    {
+      "id": "state-bird-provisions",
+      "name": "State Bird Provisions",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "japantown",
+      "lat": 37.7838, "lng": -122.4327,
+      "description": "Dim-sum-style carts of Californian small plates on Fillmore. Listed in recent guides — verify. A few counter seats are often held for walk-ins.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Pick vegetable and seafood plates off the carts", "Raw and cured fish", "Skip the fried quail if eating light"] },
+      "verified": false
+    },
+    {
+      "id": "rich-table",
+      "name": "Rich Table",
+      "category": "restaurant",
+      "tags": ["reservation-needed"],
+      "neighbourhoodId": "hayes-valley",
+      "lat": 37.7747, "lng": -122.4226,
+      "description": "Inventive Californian cooking in Hayes Valley, with a serious wine list. Its guide status has changed over the years; treat as good-value fine dining rather than a star chase.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Seasonal vegetable and crudo plates", "Ask for pastas as half portions"] },
+      "verified": false
+    },
+    {
+      "id": "nopa",
+      "name": "Nopa",
+      "category": "restaurant",
+      "tags": ["local-traditional", "late-night"],
+      "neighbourhoodId": "hayes-valley",
+      "lat": 37.7749, "lng": -122.4376,
+      "description": "Busy wood-fired neighbourhood restaurant on Divisadero, cooking organic produce late into the evening. Good weekend brunch.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Wood-grilled fish", "Seasonal salads and roasted vegetables", "Flatbread to share, not to eat alone"] },
+      "verified": false
+    },
+    {
+      "id": "la-taqueria",
+      "name": "La Taqueria",
+      "category": "restaurant",
+      "tags": ["local-traditional", "family-run", "walk-in"],
+      "neighbourhoodId": "mission",
+      "lat": 37.7509, "lng": -122.4181,
+      "description": "Mission District taqueria famous for rice-free burritos. Order tacos or carnitas and expect a queue at lunchtime. Cash has traditionally been preferred.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Carne asada tacos, extra salsa fresca", "Burrito 'dorado' is indulgent; tacos are the lighter call"] },
+      "verified": false
+    },
+    {
+      "id": "mister-jius",
+      "name": "Mister Jiu's",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "north-beach",
+      "lat": 37.7937, "lng": -122.4068,
+      "description": "Brandon Jew's Chinese-American cooking in a Chinatown banquet hall. It has held a star in past guides — verify current status.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Steamed fish", "Seasonal greens with garlic", "Hot and sour soup"] },
+      "verified": false
+    },
+    {
+      "id": "ungrafted",
+      "name": "Ungrafted",
+      "category": "wine-bar",
+      "tags": ["by-the-glass", "old-world"],
+      "neighbourhoodId": "soma",
+      "lat": 37.7584, "lng": -122.3884,
+      "description": "Dogpatch wine bar and restaurant run by Master Sommeliers. The deepest list in this pack.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Crudo and seasonal salads", "Grilled fish"] },
+      "sommelierNotes": "Sommelier-owned, so it passes the bar easily. Expect a broad Old World list (Burgundy, Champagne, the Loire, Germany) alongside serious California, with Coravin pours of mature bottles. Ask the floor somm for something off-list.",
+      "verified": false
+    },
+    {
+      "id": "birba",
+      "name": "Birba",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass"],
+      "neighbourhoodId": "hayes-valley",
+      "lat": 37.7776, "lng": -122.4247,
+      "description": "Tiny Hayes Valley wine bar with a garden patio and small plates. Good before or after the symphony.",
+      "priceLevel": 2,
+      "sommelierNotes": "Short, sharp list leaning toward low-intervention Italy and France, with a few grower Champagnes. The by-the-glass list rotates often. Draft: confirm it is still open.",
+      "verified": false
+    },
+    {
+      "id": "the-riddler",
+      "name": "The Riddler",
+      "category": "wine-bar",
+      "tags": ["by-the-glass", "old-world"],
+      "neighbourhoodId": "hayes-valley",
+      "lat": 37.7764, "lng": -122.4262,
+      "description": "Champagne bar in Hayes Valley. Caviar service is optional; the grower selection is the reason to go.",
+      "priceLevel": 3,
+      "sommelierNotes": "Champagne-focused: grower-producers alongside the grandes marques, with half bottles and magnums. Ask for a single-vineyard or extra-brut pour rather than the house NV.",
+      "verified": false
+    },
+    {
+      "id": "ferry-plaza-wine-merchant",
+      "name": "Ferry Plaza Wine Merchant",
+      "category": "wine-bar",
+      "tags": ["by-the-glass", "old-world"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7956, "lng": -122.3935,
+      "description": "Shop and tasting bar inside the Ferry Building. Easy flights after the market or a waterfront run.",
+      "priceLevel": 2,
+      "sommelierNotes": "Retail-backed list, so flights rotate through small California producers (Sonoma Coast, Santa Cruz Mountains) and classic Old World regions. Good for tasting California properly without driving to wine country.",
+      "verified": false
+    },
+    {
+      "id": "sightglass",
+      "name": "Sightglass Coffee",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "soma",
+      "lat": 37.7769, "lng": -122.4086,
+      "description": "Warehouse roastery on 7th Street, about 10 minutes' walk from the Home Base. Pour-overs at the mezzanine bar.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "blue-bottle-ferry",
+      "name": "Blue Bottle Coffee (Ferry Building)",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "breakfast"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7957, "lng": -122.3937,
+      "description": "The Ferry Building kiosk. The queue moves fast; pair it with market breakfast on a Saturday.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "ritual-valencia",
+      "name": "Ritual Coffee Roasters (Valencia)",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "mission",
+      "lat": 37.7565, "lng": -122.4213,
+      "description": "Original Valencia Street café of one of SF's third-wave pioneers. Bright, light-roast espresso.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "four-barrel",
+      "name": "Four Barrel Coffee",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "mission",
+      "lat": 37.7670, "lng": -122.4220,
+      "description": "Roastery café on Valencia with visible roasting and no-fuss espresso. Draft: confirm hours.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "saint-frank",
+      "name": "Saint Frank Coffee",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery"],
+      "neighbourhoodId": "nob-hill",
+      "lat": 37.7985, "lng": -122.4219,
+      "description": "Calm, light-filled café on Polk Street with carefully sourced single origins. Pairs well with a Russian Hill walk.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "tartine-bakery",
+      "name": "Tartine Bakery",
+      "category": "coffee",
+      "tags": ["breakfast", "walk-in"],
+      "neighbourhoodId": "mission",
+      "lat": 37.7614, "lng": -122.4241,
+      "description": "The bakery that defined SF sourdough. Come early for the morning buns, or pick up a loaf. Coffee is solid and the queue is part of it.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Seasonal fruit and yoghurt", "Open-faced toast with greens and egg"] },
+      "verified": false
+    },
+    {
+      "id": "ic-sf-gym",
+      "name": "InterContinental San Francisco fitness centre",
+      "category": "gym-pool",
+      "tags": ["gym"],
+      "neighbourhoodId": "soma",
+      "lat": 37.7823, "lng": -122.4046,
+      "description": "Hotel gym at the Home Base. For laps, the St. Regis indoor pool is a few blocks away but guest-only.",
+      "loyaltyNotes": "Hotel guests; check hours at check-in.",
+      "verified": false
+    },
+    {
+      "id": "embarcadero-run",
+      "name": "Embarcadero waterfront run",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor", "view"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7990, "lng": -122.3975,
+      "description": "Oracle Park → Ferry Building → Pier 39 → Aquatic Park and back: ≈ 8–10 km, flat, with Bay Bridge views. Best before 8am.",
+      "verified": false
+    },
+    {
+      "id": "crissy-field-run",
+      "name": "Crissy Field to the Golden Gate Bridge",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor", "view"],
+      "neighbourhoodId": "marina-presidio",
+      "lat": 37.8039, "lng": -122.4640,
+      "description": "Marina Green → Crissy Field → Warming Hut → bridge: ≈ 7 km out and back on a flat bayfront path. Add the bridge deck for ≈ 11 km.",
+      "verified": false
+    },
+    {
+      "id": "aquatic-park-swim",
+      "name": "Aquatic Park cove swim",
+      "category": "gym-pool",
+      "tags": ["outdoor", "heritage"],
+      "neighbourhoodId": "north-beach",
+      "lat": 37.8073, "lng": -122.4215,
+      "description": "Sheltered open-water cove used by the historic Dolphin and South End rowing clubs. Water is cold (around 12–16°C), so wear a wetsuit unless you're acclimatised.",
+      "loyaltyNotes": "Club day-use access for non-members has varied; check before going.",
+      "verified": false
+    },
+    {
+      "id": "ferry-building-market",
+      "name": "Ferry Plaza Farmers Market",
+      "category": "activity",
+      "tags": ["local-traditional", "outdoor", "shopping", "breakfast"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.7953, "lng": -122.3940,
+      "description": "Saturday morning is the main event, with smaller Tuesday and Thursday markets. Stone fruit, citrus, oysters and breakfast stalls.",
+      "priceLevel": 2,
+      "hours": "Saturday mornings (main market); Tue / Thu smaller — check",
+      "verified": false
+    },
+    {
+      "id": "sfmoma",
+      "name": "SFMOMA",
+      "category": "activity",
+      "tags": ["museum", "culture"],
+      "neighbourhoodId": "soma",
+      "lat": 37.7857, "lng": -122.4011,
+      "description": "Seven floors of modern and contemporary art, including the Fisher Collection. Ground-floor galleries have been free; check current policy.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "coit-tower-filbert-steps",
+      "name": "Filbert Steps & Coit Tower",
+      "category": "activity",
+      "tags": ["outdoor", "view", "heritage"],
+      "neighbourhoodId": "north-beach",
+      "lat": 37.8024, "lng": -122.4058,
+      "description": "Climb the garden-lined Filbert Steps from Levi's Plaza to Coit Tower's WPA murals and city views. Watch for the wild parrots.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "city-lights",
+      "name": "City Lights Booksellers",
+      "category": "activity",
+      "tags": ["culture", "heritage", "shopping"],
+      "neighbourhoodId": "north-beach",
+      "lat": 37.7976, "lng": -122.4066,
+      "description": "The Beat-era bookshop and publisher. Browse the poetry room upstairs, then take an espresso on Columbus Avenue.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "alcatraz",
+      "name": "Alcatraz Island",
+      "category": "activity",
+      "tags": ["heritage", "culture", "reservation-needed"],
+      "neighbourhoodId": "embarcadero",
+      "lat": 37.8076, "lng": -122.4053,
+      "description": "Ferries from Pier 33. The cellhouse audio tour is excellent. Book weeks ahead through the official concessioner only.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "presidio-tunnel-tops",
+      "name": "Presidio Tunnel Tops",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "marina-presidio",
+      "lat": 37.8020, "lng": -122.4560,
+      "description": "Park built over the highway tunnels, with bridge views, trails and weekend food trucks. Combine with the Crissy Field run.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "golden-gate-bridge-walk",
+      "name": "Golden Gate Bridge walk",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "marina-presidio",
+      "lat": 37.8078, "lng": -122.4750,
+      "description": "Walk the east sidewalk from the Welcome Center toward the north tower and back (≈ 1 h). Bring a jacket, because it is windy and often fogged in.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "dolores-park",
+      "name": "Mission Dolores Park & murals",
+      "category": "activity",
+      "tags": ["outdoor", "view", "culture"],
+      "neighbourhoodId": "mission",
+      "lat": 37.7596, "lng": -122.4269,
+      "description": "Skyline view from the upper corner. Then walk to Balmy and Clarion Alleys for the Mission murals.",
+      "priceLevel": 1,
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      {
+        "id": "day-arrival",
+        "title": "Arrive & reset in SoMa",
+        "kind": "arrival",
+        "priority": "core",
+        "summary": "BART or car from SFO, check in to the Home Base, then a walk and an easy dinner.",
+        "slots": {
+          "afternoon": [
+            { "text": "Check in at your Home Base; ask about an elite upgrade and late checkout (per your program's terms)", "homeBase": true },
+            { "text": "Pour-over to fight the jet lag", "ref": "sightglass" }
+          ],
+          "evening": [
+            { "text": "Early, light Thai dinner", "ref": "kin-khao" },
+            { "text": "Or keep it simple with a hotel gym stretch and an early night", "ref": "ic-sf-gym" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-ferry-building",
+        "title": "Waterfront run, Ferry Building, North Beach",
+        "kind": "standard",
+        "priority": "core",
+        "order": 10,
+        "slots": {
+          "morning": [
+            { "text": "Embarcadero run", "ref": "embarcadero-run" },
+            { "text": "Coffee at the Ferry Building", "ref": "blue-bottle-ferry" },
+            { "text": "Market browse (best on Saturday)", "ref": "ferry-building-market" }
+          ],
+          "afternoon": [
+            { "text": "Oysters with a Bay Bridge view", "ref": "hog-island-oyster" },
+            { "text": "Filbert Steps up to Coit Tower", "ref": "coit-tower-filbert-steps" },
+            { "text": "Browse the Beat-era bookshop", "ref": "city-lights" }
+          ],
+          "evening": [
+            { "text": "Chinatown dinner", "ref": "mister-jius" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-mission",
+        "title": "Mission coffee, murals and tacos",
+        "kind": "standard",
+        "priority": "core",
+        "order": 20,
+        "slots": {
+          "morning": [
+            { "text": "Morning bun and coffee", "ref": "tartine-bakery" },
+            { "text": "Dolores Park view and mural alleys", "ref": "dolores-park" }
+          ],
+          "afternoon": [
+            { "text": "Taco lunch", "ref": "la-taqueria" },
+            { "text": "Espresso on Valencia", "ref": "ritual-valencia" }
+          ],
+          "evening": [
+            { "text": "Master Sommelier list in Dogpatch", "ref": "ungrafted" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-presidio",
+        "title": "Crissy Field, the bridge and the Presidio",
+        "kind": "standard",
+        "priority": "core",
+        "order": 30,
+        "slots": {
+          "morning": [
+            { "text": "Crissy Field run to the bridge", "ref": "crissy-field-run" },
+            { "text": "Walk out onto the bridge", "ref": "golden-gate-bridge-walk" }
+          ],
+          "afternoon": [
+            { "text": "Tunnel Tops and Presidio trails", "ref": "presidio-tunnel-tops" }
+          ],
+          "evening": [
+            { "text": "Californian small plates on Fillmore", "ref": "state-bird-provisions" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-hayes-valley",
+        "title": "SFMOMA and Hayes Valley",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 40,
+        "slots": {
+          "morning": [
+            { "text": "Hotel gym session", "ref": "ic-sf-gym" },
+            { "text": "SFMOMA when it opens", "ref": "sfmoma" }
+          ],
+          "afternoon": [
+            { "text": "Long lunch with roast chicken and oysters", "ref": "zuni-cafe" }
+          ],
+          "evening": [
+            { "text": "Grower Champagne aperitif", "ref": "the-riddler" },
+            { "text": "Dinner", "ref": "rich-table" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-polk-street",
+        "title": "Polk Street and Russian Hill",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 50,
+        "slots": {
+          "morning": [
+            { "text": "Coffee on Polk", "ref": "saint-frank" },
+            { "text": "Walk Russian Hill and down to Aquatic Park" }
+          ],
+          "afternoon": [
+            { "text": "Counter seafood lunch (queue early)", "ref": "swan-oyster-depot" },
+            { "text": "Rest and recover at your hotel", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "Japanese-Californian tasting menu", "ref": "nisei" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-alcatraz",
+        "title": "Alcatraz and the waterfront",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 60,
+        "slots": {
+          "morning": [
+            { "text": "Early ferry from Pier 33 (book ahead)", "ref": "alcatraz" }
+          ],
+          "afternoon": [
+            { "text": "Wine flight in the Ferry Building", "ref": "ferry-plaza-wine-merchant" }
+          ],
+          "evening": [
+            { "text": "Wood-fired dinner on Divisadero", "ref": "nopa" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-cold-water",
+        "title": "Cold-water swim and a slow day",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 70,
+        "slots": {
+          "morning": [
+            { "text": "Cove swim (wetsuit)", "ref": "aquatic-park-swim" }
+          ],
+          "afternoon": [
+            { "text": "Roastery visit", "ref": "four-barrel" },
+            { "text": "Pool or spa time; consider an FHR night for the splurge", "ref": "st-regis-sf" }
+          ],
+          "evening": [
+            { "text": "Natural wine and small plates", "ref": "birba" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-repeat-favourites",
+        "title": "Repeat favourites",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 80,
+        "summary": "A buffer day for weather, fog or a second visit to whatever you liked best.",
+        "slots": {
+          "morning": [
+            { "text": "Second run of the week on the waterfront", "ref": "embarcadero-run" }
+          ],
+          "afternoon": [
+            { "text": "Revisit the market or a museum", "ref": "ferry-building-market" }
+          ],
+          "evening": [
+            { "text": "Thai or Chinatown dinner you missed", "ref": "kin-khao" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-departure",
+        "title": "Depart from SFO",
+        "kind": "departure",
+        "priority": "core",
+        "slots": {
+          "morning": [
+            { "text": "Last flat white", "ref": "sightglass" }
+          ],
+          "afternoon": [
+            { "text": "Late checkout, then BART or a car to SFO (allow ≈ 45 min)", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "oneworld departure lounge in the International Terminal before the flight: Cathay Pacific (G gates) or British Airways (A gates). See the Flights tab" }
+          ]
+        },
+        "verified": false
+      }
+    ]
+  },
+  "tips": [
+    { "id": "tip-transport", "title": "Getting around", "body": "BART runs from SFO to Powell Street in ≈ 30 min. Muni buses, streetcars and cable cars take contactless cards or Clipper in Apple/Google Wallet. Rideshare and robotaxis cover the hills; most central neighbourhoods are walkable.", "verified": false },
+    { "id": "tip-weather", "title": "Dress in layers", "body": "Summer is often foggy and cool (around 15°C), while September and October are the warmest months. Carry a jacket everywhere, especially at the bridge and on the waterfront.", "verified": false },
+    { "id": "tip-tipping", "title": "Tipping and surcharges", "body": "Tip 18–22% at sit-down restaurants. Many SF menus add a health-mandate or service surcharge; read the bill before tipping on top. Cards and tap-to-pay work almost everywhere.", "verified": false },
+    { "id": "tip-lounges", "title": "SFO lounge logistics", "body": "oneworld international flights leave from the International Terminal (A and G gates). The Amex Centurion Lounge is in another terminal, so check the airside walk and timing before relying on it. See the Flights tab.", "verified": false },
+    { "id": "tip-ihg", "title": "IHG rate checks", "body": "Convention weeks at Moscone push SoMa rates up sharply. Compare Best Flexible, member and corporate rates in the IHG app; Diamond benefits apply to eligible rates only.", "verified": false }
+  ]
+}

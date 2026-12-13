@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NS, formatHash, loadChecked, loadHomeBase, loadNotes, loadSelection, memoryStore, parseHash, readJson,
+  NS, loadChecked, loadHomeBase, loadNotes, loadSelection, memoryStore, readJson,
   saveChecked, saveHomeBase, saveNotes, saveSelection, writeJson, type KV,
 } from '../src/lib/storage'
 
@@ -29,13 +29,25 @@ describe('storage helpers', () => {
     expect(() => writeJson('x', 1, throwing)).not.toThrow()
     expect(readJson('x', 'fb', undefined)).toBe('fb')
   })
-  it('selection: validates trip length', () => {
+  it('selection: round-trips From/To/days and drops invalid fields', () => {
     const s = memoryStore()
     expect(loadSelection(s)).toBeUndefined()
-    saveSelection({ slug: 'singapore', days: 7 }, s)
-    expect(loadSelection(s)).toEqual({ slug: 'singapore', days: 7 })
-    writeJson('selection', { slug: 'singapore', days: 4 }, s)
-    expect(loadSelection(s)).toBeUndefined()
+    saveSelection({ from: 'HKG', to: 'singapore', days: 7 }, s)
+    expect(loadSelection(s)).toEqual({ from: 'HKG', to: 'singapore', days: 7 })
+    writeJson('selection', { from: 'hkg!', to: 'singapore', days: 4 }, s)
+    expect(loadSelection(s)).toEqual({ to: 'singapore' })
+  })
+  it('selection: reads the legacy { slug, days } shape', () => {
+    const s = memoryStore()
+    writeJson('selection', { slug: 'sydney', days: 10 }, s)
+    expect(loadSelection(s)).toEqual({ to: 'sydney', days: 10 })
+  })
+  it('selection: guards corrupted storage', () => {
+    const s = memoryStore()
+    for (const raw of ['{nope', 'null', '[1,2]', '"singapore"', '42', '{"to":7,"from":["HKG"],"days":"7"}']) {
+      s.setItem(NS + 'selection', raw)
+      expect(loadSelection(s)).toBeUndefined()
+    }
   })
   it('home base is per destination', () => {
     const s = memoryStore()
@@ -58,13 +70,5 @@ describe('storage helpers', () => {
     expect(loadNotes('singapore', s)).toBe('')
     saveNotes('singapore', 'QF1 ref ABC123', s)
     expect(loadNotes('singapore', s)).toBe('QF1 ref ABC123')
-  })
-  it('parses and formats the URL hash', () => {
-    expect(parseHash('#/singapore/7')).toEqual({ slug: 'singapore', days: 7 })
-    expect(parseHash('#/singapore/4')).toEqual({ slug: 'singapore' })
-    expect(parseHash('')).toEqual({})
-    expect(parseHash('#/Bad Slug/5')).toEqual({ days: 5 })
-    expect(formatHash({ slug: 'singapore', days: 10 })).toBe('#/singapore/10')
-    expect(parseHash(formatHash({ slug: 'kyoto', days: 3 }))).toEqual({ slug: 'kyoto', days: 3 })
   })
 })

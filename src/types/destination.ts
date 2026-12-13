@@ -90,7 +90,7 @@ export interface Origin {
 export interface Flights {
   /** Destination airport IATA code, e.g. "SIN". */
   destinationAirport: string
-  /** Keyed by origin IATA code (e.g. HKG, SYD). */
+  /** Keyed by origin IATA hub code (HKG, SIN, JFK, SFO, SYD); never the destination airport itself. */
   origins: Record<string, Origin>
   /** Lounges at the destination airport, shared by every origin (arrival and return departure). */
   arrivalLounges: Lounge[]

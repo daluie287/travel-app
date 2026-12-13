@@ -56,23 +56,35 @@ export const keys = {
   notes: (slug: string) => `notes:${slug}`,
 }
 
-export interface Selection {
-  slug: string
-  days: TripLength
-}
-
 export function isTripLength(n: unknown): n is TripLength {
   return typeof n === 'number' && (TRIP_LENGTHS as readonly number[]).includes(n)
 }
 
-export function loadSelection(store?: KV): Selection | undefined {
-  const s = readJson<Partial<Selection> | null>(keys.selection(), null, store ?? defaultStore())
-  if (s && typeof s.slug === 'string' && isTripLength(s.days)) return { slug: s.slug, days: s.days }
-  return undefined
+/** Persisted From → To selection. Every field is optional; callers normalise (see src/lib/trip.ts). */
+export interface StoredTrip {
+  from?: string
+  to?: string
+  days?: TripLength
 }
 
-export function saveSelection(sel: Selection, store?: KV): void {
-  writeJson(keys.selection(), sel, store ?? defaultStore())
+/**
+ * Load the saved trip, tolerating corrupted values and the v1 `{ slug, days }` shape.
+ * Returns undefined when nothing usable is stored.
+ */
+export function loadSelection(store?: KV): StoredTrip | undefined {
+  const s = readJson<unknown>(keys.selection(), null, store ?? defaultStore())
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return undefined
+  const r = s as Record<string, unknown>
+  const out: StoredTrip = {}
+  const to = typeof r.to === 'string' ? r.to : r.slug
+  if (typeof to === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(to)) out.to = to
+  if (typeof r.from === 'string' && /^([A-Z]{3}|ALL)$/.test(r.from)) out.from = r.from
+  if (isTripLength(r.days)) out.days = r.days
+  return Object.keys(out).length ? out : undefined
+}
+
+export function saveSelection(sel: { from: string; to: string; days: TripLength }, store?: KV): void {
+  writeJson(keys.selection(), { from: sel.from, to: sel.to, days: sel.days }, store ?? defaultStore())
 }
 
 export function loadHomeBase(slug: string, store?: KV): string | undefined {
@@ -102,20 +114,6 @@ export function loadNotes(slug: string, store?: KV): string {
 
 export function saveNotes(slug: string, text: string, store?: KV): boolean {
   return writeJson(keys.notes(slug), text, store ?? defaultStore())
-}
-
-/** Parse "#/singapore/7" (or "singapore/7") into a selection. */
-export function parseHash(hash: string): Partial<Selection> {
-  const parts = hash.replace(/^#?\/?/, '').split('/').filter(Boolean)
-  const out: Partial<Selection> = {}
-  if (parts[0] && /^[a-z0-9-]+$/.test(parts[0])) out.slug = parts[0]
-  const n = Number(parts[1])
-  if (isTripLength(n)) out.days = n
-  return out
-}
-
-export function formatHash(sel: Selection): string {
-  return `#/${sel.slug}/${sel.days}`
 }
 
 /** In-memory KV for tests. */

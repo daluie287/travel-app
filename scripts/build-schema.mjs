@@ -122,6 +122,7 @@ const schema = {
           origins: {
             type: 'object',
             minProperties: 1,
+            description: 'Keyed by origin IATA hub code (e.g. HKG, SIN, JFK, SFO, SYD). Must not include the destination airport (checked in validate-core).',
             propertyNames: { pattern: '^[A-Z]{3}$' },
             additionalProperties: { $ref: '#/$defs/origin' },
           },

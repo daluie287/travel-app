@@ -1,0 +1,1363 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "sydney",
+  "name": "Sydney",
+  "country": "Australia",
+  "timezone": "Australia/Sydney",
+  "currency": "AUD",
+  "summary": "A one-week, repeat-visit-friendly pack for a city you half live in: oneworld Emerald flying into SYD from the four other hubs (HKG, SIN, JFK, SFO), an IHG Diamond Ambassador Home Base on Macquarie Street, harbour and ocean-pool mornings, Surry Hills and Potts Point specialty coffee, clean-eating tasting menus and a short list of sommelier-grade wine bars. DRAFT seed data: every item needs verification.",
+  "recommendedDays": 7,
+  "verified": false,
+  "sources": [],
+  "map": {
+    "center": { "lat": -33.8780, "lng": 151.2300 },
+    "zoom": 13,
+    "bounds": { "south": -33.930, "west": 151.180, "north": -33.845, "east": 151.290 },
+    "neighbourhoods": [
+      { "id": "cbd-circular-quay", "name": "CBD & Circular Quay", "center": { "lat": -33.8650, "lng": 151.2105 }, "blurb": "Harbour-front core: ferries, the Opera House, the Botanic Garden and the Domain. Best base for early harbour runs and quick hops to everywhere.", "verified": false },
+      { "id": "the-rocks", "name": "The Rocks", "center": { "lat": -33.8590, "lng": 151.2080 }, "blurb": "Sandstone colonial lanes under the Harbour Bridge; heritage pubs, weekend markets and the bridge walk.", "verified": false },
+      { "id": "surry-hills", "name": "Surry Hills", "center": { "lat": -33.8850, "lng": 151.2110 }, "blurb": "Terrace-house grid with the city's densest cluster of specialty coffee, wood-fired cooking and casual Thai.", "verified": false },
+      { "id": "darlinghurst-potts-point", "name": "Darlinghurst & Potts Point", "center": { "lat": -33.8735, "lng": 151.2225 }, "blurb": "Leafy Macleay Street, art deco flats, small wine bars and neighbourhood restaurants; easy walk down to Woolloomooloo and the pool.", "verified": false },
+      { "id": "paddington", "name": "Paddington", "center": { "lat": -33.8850, "lng": 151.2290 }, "blurb": "Oxford Street galleries, Saturday markets and back-street pubs; next door to Centennial Park.", "verified": false },
+      { "id": "double-bay", "name": "Double Bay", "center": { "lat": -33.8775, "lng": 151.2420 }, "blurb": "Quiet harbourside village with boutiques and a calm beach; a gentle base for a slower week.", "verified": false },
+      { "id": "chippendale-redfern", "name": "Chippendale & Redfern", "center": { "lat": -33.8885, "lng": 151.1985 }, "blurb": "Warehouse dining, galleries and Carriageworks' Saturday farmers market.", "verified": false },
+      { "id": "bondi", "name": "Bondi", "center": { "lat": -33.8910, "lng": 151.2745 }, "blurb": "Ocean pool laps, the coastal walk south and a casual cafe strip on Hall Street and North Bondi.", "verified": false },
+      { "id": "coogee", "name": "Coogee", "center": { "lat": -33.9205, "lng": 151.2575 }, "blurb": "End point of the coastal walk; ocean baths and a more local beach than Bondi.", "verified": false }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "SYD",
+    "notes": "Draft. Flight numbers, aircraft and schedules change seasonally; confirm on the airline sites before booking. oneworld Emerald gives First / Emerald lounge access when departing on a oneworld flight.",
+    "origins": {
+      "HKG": {
+        "label": "From Hong Kong",
+        "routes": [
+          {
+            "id": "hkg-syd-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "SYD"
+            ],
+            "flightNumbers": [
+              "CX 101",
+              "CX 111",
+              "CX 161"
+            ],
+            "cabin": "business",
+            "duration": "≈ 9h",
+            "frequency": "Multiple daily",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Overnight departures land early morning; A350 Business on most rotations.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "hkg-syd-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "HKG",
+              "SYD"
+            ],
+            "flightNumbers": [
+              "QF 128"
+            ],
+            "cabin": "business",
+            "duration": "≈ 9h",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "Evening departure, arrives Sydney early morning. A330 Business suites.",
+            "rank": 2,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hkg-qantas-lounge",
+              "name": "Qantas Hong Kong Lounge",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 15",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Platinum / Emerald or Business ticket.",
+              "notes": "Smaller; useful if CX lounges are busy.",
+              "verified": false
+            }
+          ],
+          "transit": [],
+          "arrival": [
+            {
+              "id": "hkg-the-arrival",
+              "name": "Cathay Pacific The Arrival",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Arrivals hall (landside)",
+              "operator": "Cathay Pacific",
+              "accessBasis": "first",
+              "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.",
+              "notes": "Return leg only: showers after an overnight flight.",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "SIN": {
+        "label": "From Singapore",
+        "routes": [
+          {
+            "id": "sin-syd-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SIN",
+              "SYD"
+            ],
+            "flightNumbers": [
+              "QF 2",
+              "QF 82"
+            ],
+            "cabin": "business",
+            "duration": "≈ 7h 45m",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "QF2 is the London through-flight; QF82 is the evening overnighter.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sin-syd-ba",
+            "carriers": [
+              "BA"
+            ],
+            "path": [
+              "SIN",
+              "SYD"
+            ],
+            "flightNumbers": [
+              "BA 15"
+            ],
+            "cabin": "business",
+            "duration": "≈ 7h 50m",
+            "frequency": "Daily",
+            "awardNotes": "Avios Business redemptions possible; carrier charges apply.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Club Suite on most rotations.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "sin-hkg-syd-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SIN",
+              "HKG",
+              "SYD"
+            ],
+            "cabin": "business",
+            "duration": "≈ 15h incl. connection",
+            "awardNotes": "Per-sector Classic Reward pricing.",
+            "statusEarnNote": "Two sectors of Status Credits.",
+            "notes": "Only worth it to add a Hong Kong stop.",
+            "rank": 4,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sin-qf-first",
+              "name": "Qantas Singapore Lounge (First section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).",
+              "notes": "Return-leg pick before QF1/QF81-type departures.",
+              "verified": false
+            },
+            {
+              "id": "sin-qf-business",
+              "name": "Qantas Singapore Lounge (Business section)",
+              "airport": "SIN",
+              "terminal": "T1",
+              "location": "Level 3, after immigration",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "verified": false
+            },
+            {
+              "id": "sin-ba-lounge",
+              "name": "British Airways Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T1",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).",
+              "verified": false
+            },
+            {
+              "id": "sin-cx-lounge",
+              "name": "Cathay Pacific Lounge Singapore",
+              "airport": "SIN",
+              "terminal": "T4",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Emerald or Business on a CX departure.",
+              "notes": "T4 is separate; the default lounge for CX back to HKG.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "JFK": {
+        "label": "From New York (JFK)",
+        "routes": [
+          {
+            "id": "jfk-akl-syd-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "JFK",
+              "AKL",
+              "SYD"
+            ],
+            "cabin": "business",
+            "duration": "≈ 22h incl. stop",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "QF New York service via Auckland; the AKL stop is short.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "jfk-lax-syd-aa-qf",
+            "carriers": [
+              "AA",
+              "QF"
+            ],
+            "path": [
+              "JFK",
+              "LAX",
+              "SYD"
+            ],
+            "cabin": "business",
+            "duration": "≈ 23h incl. connection",
+            "awardNotes": "Book as one ticket; AA transcon then QF from LAX.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Use the Qantas First Lounge at LAX between flights.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "jfk-dfw-syd-aa-qf",
+            "carriers": [
+              "AA",
+              "QF"
+            ],
+            "path": [
+              "JFK",
+              "DFW",
+              "SYD"
+            ],
+            "cabin": "business",
+            "duration": "≈ 23h incl. connection",
+            "awardNotes": "QF DFW–SYD Classic Rewards are competitive.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Flagship Lounge at DFW Terminal D for the connection.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "jfk-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "Draft: oneworld Emerald access, including on transcon or domestic-only itineraries, depends on current AA and Qantas rules. Check before relying on it.",
+              "notes": "Flagship First Dining next door is for Flagship First / ConciergeKey only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-ba-lounge",
+              "name": "British Airways lounges, JFK Terminal 8",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure. The Concorde Room is BA First-ticket only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-cx-lounge",
+              "name": "Cathay Pacific Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Draft: confirm the current location after the T8 move. The natural pick before the evening CX flight to Hong Kong.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "akl-qf-lounge",
+              "name": "Qantas International Lounge Auckland",
+              "airport": "AKL",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Transit stop on the QF Sydney–New York service.",
+              "verified": false
+            },
+            {
+              "id": "lax-qf-first",
+              "name": "Qantas First Lounge Los Angeles",
+              "airport": "LAX",
+              "terminal": "Tom Bradley International Terminal",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Connection point for QF to Sydney.",
+              "verified": false
+            },
+            {
+              "id": "dfw-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge Dallas/Fort Worth",
+              "airport": "DFW",
+              "terminal": "Terminal D",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "SFO": {
+        "label": "From San Francisco",
+        "routes": [
+          {
+            "id": "sfo-syd-qf",
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SFO",
+              "SYD"
+            ],
+            "flightNumbers": [
+              "QF 74"
+            ],
+            "cabin": "business",
+            "duration": "≈ 15h",
+            "frequency": "Daily",
+            "awardNotes": "Qantas Classic Reward seats release around 353 days out; Points Plus Pay as fallback.",
+            "statusEarnNote": "Full Status Credits on QF metal; counts toward Lifetime Platinum.",
+            "notes": "Late-evening departure, lands Sydney early morning two days later on the calendar.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sfo-lax-syd-aa-qf",
+            "carriers": [
+              "AA",
+              "QF"
+            ],
+            "path": [
+              "SFO",
+              "LAX",
+              "SYD"
+            ],
+            "cabin": "business",
+            "duration": "≈ 18h incl. connection",
+            "awardNotes": "More QF award space out of LAX than SFO.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Qantas First Lounge at LAX for the connection.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sfo-cx-lounge",
+              "name": "Cathay Pacific Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "G gates",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Default lounge before CX to Hong Kong.",
+              "verified": false
+            },
+            {
+              "id": "sfo-ba-lounge",
+              "name": "British Airways Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "A gates",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Often the designated oneworld lounge for Qantas departures. Confirm which lounge QF uses this season.",
+              "verified": false
+            },
+            {
+              "id": "sfo-aa-admirals",
+              "name": "American Airlines Admirals Club San Francisco",
+              "airport": "SFO",
+              "terminal": "Harvey Milk Terminal 1",
+              "operator": "American Airlines",
+              "accessBasis": "other",
+              "accessNote": "Draft: Emerald access on a domestic-only AA itinerary depends on your programme and ticket. Check current AA and Qantas rules before relying on it.",
+              "notes": "Relevant for the AA transcon to JFK.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "lax-qf-first",
+              "name": "Qantas First Lounge Los Angeles",
+              "airport": "LAX",
+              "terminal": "Tom Bradley International Terminal",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Connection point for QF to Sydney.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      }
+    },
+    "arrivalLounges": [
+      {
+        "id": "syd-qf-first",
+        "name": "Qantas International First Lounge",
+        "airport": "SYD",
+        "terminal": "T1",
+        "location": "Level 4 after security",
+        "operator": "Qantas",
+        "accessBasis": "emerald",
+        "accessNote": "Platinum / oneworld Emerald on a oneworld departure.",
+        "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.",
+        "verified": false
+      },
+      {
+        "id": "syd-qf-business",
+        "name": "Qantas International Business Lounge",
+        "airport": "SYD",
+        "terminal": "T1",
+        "location": "Level 4 after security",
+        "operator": "Qantas",
+        "accessBasis": "business",
+        "accessNote": "Business ticket or oneworld Sapphire/Emerald.",
+        "verified": false
+      },
+      {
+        "id": "syd-qf-arrivals",
+        "name": "Qantas International Arrivals Lounge",
+        "airport": "SYD",
+        "terminal": "T1",
+        "location": "Arrivals level",
+        "operator": "Qantas",
+        "accessBasis": "first",
+        "accessNote": "Return leg only; eligibility rules change, check before relying on it.",
+        "notes": "Draft: confirm this still operates.",
+        "verified": false
+      }
+    ],
+    "amexFallback": [
+      {
+        "id": "syd-amex-lounge",
+        "name": "American Express Lounge Sydney",
+        "airport": "SYD",
+        "terminal": "T1",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum card holder.",
+        "verified": false
+      },
+      {
+        "id": "hkg-amex-centurion",
+        "name": "The Centurion Lounge Hong Kong",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 60",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.",
+        "notes": "Fallback if CX lounges are at capacity.",
+        "verified": false
+      },
+      {
+        "id": "hkg-pp-plaza-premium",
+        "name": "Plaza Premium Lounge (Priority Pass)",
+        "airport": "HKG",
+        "terminal": "T1",
+        "operator": "Plaza Premium",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum.",
+        "verified": false
+      },
+      {
+        "id": "sin-pp-plaza-premium",
+        "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)",
+        "airport": "SIN",
+        "terminal": "T1 / T3",
+        "operator": "Plaza Premium / SATS",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.",
+        "verified": false
+      },
+      {
+        "id": "jfk-amex-centurion",
+        "name": "The Centurion Lounge New York JFK",
+        "airport": "JFK",
+        "terminal": "T4",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "oneworld flies from T8, so this only helps if you have time to switch terminals before security.",
+        "verified": false
+      },
+      {
+        "id": "jfk-pp-lounges",
+        "name": "Priority Pass lounges JFK",
+        "airport": "JFK",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges and terminals change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "sfo-amex-centurion",
+        "name": "The Centurion Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "T3",
+        "location": "Near gate F",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "Check the airside walk to International G before relying on it.",
+        "verified": false
+      },
+      {
+        "id": "sfo-pp-lounges",
+        "name": "Priority Pass lounges SFO",
+        "airport": "SFO",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "lax-amex-centurion",
+        "name": "The Centurion Lounge Los Angeles",
+        "airport": "LAX",
+        "terminal": "Tom Bradley International Terminal",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "verified": false
+      }
+    ]
+  },
+  "hotels": [
+    {
+      "id": "ic-sydney",
+      "name": "InterContinental Sydney",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8628, "lng": 151.2128,
+      "address": "117 Macquarie Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade (harbour-view rooms or suites possible) per IHG terms", "Welcome amenity / breakfast choice per IHG Diamond terms", "Late checkout subject to availability", "Club InterContinental access depends on room booked — check"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Default Home Base: heritage Treasury Building on Macquarie Street, steps from the Botanic Garden run loop, the Opera House and the ferries.",
+      "googleMapsQuery": "InterContinental Sydney Macquarie Street",
+      "verified": false
+    },
+    {
+      "id": "ic-double-bay",
+      "name": "InterContinental Sydney Double Bay",
+      "brand": "InterContinental",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "double-bay",
+      "lat": -33.8772, "lng": 151.2427,
+      "address": "33 Cross Street, Double Bay",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Rooftop pool and harbour glimpses; slower village base, 10 min by car or ferry-and-walk to the city.",
+      "googleMapsQuery": "InterContinental Sydney Double Bay",
+      "verified": false
+    },
+    {
+      "id": "kimpton-margot",
+      "name": "Kimpton Margot Sydney",
+      "brand": "Kimpton",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8737, "lng": 151.2078,
+      "address": "339 Pitt Street",
+      "priceLevel": 3,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Art deco former Sydney Water building with an indoor pool; the best IHG option for walking to Surry Hills and Chinatown.",
+      "googleMapsQuery": "Kimpton Margot Sydney",
+      "verified": false
+    },
+    {
+      "id": "crowne-plaza-coogee",
+      "name": "Crowne Plaza Sydney Coogee Beach",
+      "brand": "Crowne Plaza",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "coogee",
+      "lat": -33.9208, "lng": 151.2568,
+      "address": "242 Arden Street, Coogee",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade (ocean-view rooms possible) per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Beachfront value option for a swim-and-run few days; 25–35 min to the CBD by car, longer by bus.",
+      "googleMapsQuery": "Crowne Plaza Sydney Coogee Beach",
+      "verified": false
+    },
+    {
+      "id": "holiday-inn-old-sydney",
+      "name": "Holiday Inn Old Sydney",
+      "brand": "Holiday Inn",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "the-rocks",
+      "lat": -33.8597, "lng": 151.2085,
+      "address": "55 George Street, The Rocks",
+      "priceLevel": 2,
+      "diamondPerks": ["Space-available upgrade per IHG terms", "Welcome amenity per IHG Diamond terms", "Late checkout subject to availability"],
+      "corporateRateCheck": "Deloitte",
+      "notes": "Draft: confirm brand and status. Budget-friendly Rocks location with a rooftop pool facing the bridge.",
+      "verified": false
+    },
+    {
+      "id": "park-hyatt-sydney",
+      "name": "Park Hyatt Sydney",
+      "brand": "Park Hyatt",
+      "program": "amex-fhr",
+      "neighbourhoodId": "the-rocks",
+      "lat": -33.8556, "lng": 151.2097,
+      "address": "7 Hickson Road, The Rocks",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Noon check-in when available", "Property experience credit (typically US$100)"],
+      "notes": "Opera House views from the waterline; splurge night or celebration. Compare the FHR rate against Hyatt-direct offers.",
+      "verified": false
+    },
+    {
+      "id": "capella-sydney",
+      "name": "Capella Sydney",
+      "brand": "Capella",
+      "program": "amex-fhr",
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8634, "lng": 151.2094,
+      "address": "35 Bridge Street",
+      "priceLevel": 4,
+      "amexBenefits": ["Daily breakfast for two", "Room upgrade on arrival when available", "Guaranteed 4pm late checkout", "Property experience credit"],
+      "notes": "Sandstone Department of Education building; excellent indoor pool and spa. Walking distance to everything in the CBD.",
+      "verified": false
+    },
+    {
+      "id": "shangri-la-sydney",
+      "name": "Shangri-La Sydney",
+      "brand": "Shangri-La",
+      "program": "amex-thc",
+      "neighbourhoodId": "the-rocks",
+      "lat": -33.8612, "lng": 151.2063,
+      "address": "176 Cumberland Street, The Rocks",
+      "priceLevel": 3,
+      "amexBenefits": ["Hotel credit for eligible spend (typically US$100)", "Room upgrade on arrival when available", "Benefits on stays of two nights or more per Amex terms"],
+      "notes": "Draft: confirm FHR vs THC listing. High-floor harbour views; good value when the THC credit stacks with a sale rate.",
+      "verified": false
+    },
+    {
+      "id": "ace-hotel-sydney",
+      "name": "Ace Hotel Sydney",
+      "brand": "Ace Hotel",
+      "program": "independent",
+      "neighbourhoodId": "surry-hills",
+      "lat": -33.8838, "lng": 151.2095,
+      "address": "47 Wentworth Avenue",
+      "priceLevel": 2,
+      "notes": "Surry Hills base in a converted brickworks; walk to Single O, Reuben Hills and Firedoor. Useful when IHG rates spike.",
+      "verified": false
+    }
+  ],
+  "defaultHomeBaseId": "ic-sydney",
+  "places": [
+    {
+      "id": "ester",
+      "name": "Ester",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "new-michelin", "reservation-needed"],
+      "neighbourhoodId": "chippendale-redfern",
+      "lat": -33.8868, "lng": 151.1985,
+      "description": "Wood-fired, produce-led cooking in a Chippendale warehouse. Listed in recent guides — verify any star or hat before relying on it.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Wood-roasted vegetables and leaves", "Raw fish / crudo plates", "Grilled whole fish to share"] },
+      "sommelierNotes": "Strong Australian minimal-intervention list alongside classic Burgundy and Jura; ask the floor what is open by the glass.",
+      "verified": false
+    },
+    {
+      "id": "saint-peter",
+      "name": "Saint Peter",
+      "category": "restaurant",
+      "tags": ["michelin-1star", "reservation-needed"],
+      "neighbourhoodId": "paddington",
+      "lat": -33.8858, "lng": 151.2305,
+      "description": "Josh Niland's nose-to-tail fish tasting menu, now inside the Grand National in Paddington. Draft: confirm location, format and any guide status.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Whole-fish cookery, mostly dairy-light", "Raw and cured courses", "Ask for a lighter, no-fry progression"] },
+      "verified": false
+    },
+    {
+      "id": "firedoor",
+      "name": "Firedoor",
+      "category": "restaurant",
+      "tags": ["reservation-needed"],
+      "neighbourhoodId": "surry-hills",
+      "lat": -33.8818, "lng": 151.2090,
+      "description": "Everything cooked over wood fires; book the counter to watch. Draft: confirm current menu format.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Wood-grilled seafood and vegetables", "Lean aged cuts, skip the butter sides"] },
+      "verified": false
+    },
+    {
+      "id": "bennelong",
+      "name": "Bennelong",
+      "category": "restaurant",
+      "tags": ["view", "reservation-needed"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8572, "lng": 151.2153,
+      "description": "Peter Gilmore's Australian-produce menu inside the Opera House sails. The counter suits a solo dinner before or after a show.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Seafood-led courses", "Seasonal vegetables from small growers"] },
+      "verified": false
+    },
+    {
+      "id": "golden-century",
+      "name": "Golden Century",
+      "category": "restaurant",
+      "tags": ["local-traditional", "late-night", "walk-in"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8791, "lng": 151.2042,
+      "description": "Chinatown Cantonese seafood institution; tanks at the door and a late kitchen. The arrival-night or post-flight standby.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Steamed live fish with ginger and shallot", "Blanched Chinese greens, oyster sauce on the side", "Clear soups"] },
+      "verified": false
+    },
+    {
+      "id": "chaco-bar",
+      "name": "Chaco Bar",
+      "category": "restaurant",
+      "tags": ["local-traditional", "walk-in"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8781, "lng": 151.2162,
+      "description": "Small Darlinghurst yakitori and ramen bar; casual, good value, line early. Draft: confirm address and hours.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Chicken and vegetable skewers, salt not tare", "Pickles and cold tofu"] },
+      "verified": false
+    },
+    {
+      "id": "cho-cho-san",
+      "name": "Cho Cho San",
+      "category": "restaurant",
+      "tags": ["reservation-needed"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8714, "lng": 151.2254,
+      "description": "Bright, minimal Japanese izakaya-style room on Macleay Street; a reliable neighbourhood dinner.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Sashimi and raw plates", "Grilled fish", "Green salads and pickles"] },
+      "verified": false
+    },
+    {
+      "id": "spice-i-am",
+      "name": "Spice I Am",
+      "category": "restaurant",
+      "tags": ["local-traditional", "family-run", "walk-in"],
+      "neighbourhoodId": "surry-hills",
+      "lat": -33.8806, "lng": 151.2109,
+      "description": "Long-running Wentworth Avenue Thai canteen; fierce, cheap and quick. BYO-friendly in the past — check.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Larb and som tum, ask for less sugar", "Steamed fish with lime and chilli", "Stir-fried greens"] },
+      "verified": false
+    },
+    {
+      "id": "bills-darlinghurst",
+      "name": "bills Darlinghurst",
+      "category": "restaurant",
+      "tags": ["breakfast", "walk-in"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8778, "lng": 151.2195,
+      "description": "The original Liverpool Street bills: communal table, sunny Sydney breakfast. Still a good jet-lag first stop.",
+      "priceLevel": 2,
+      "cleanEating": { "highlights": ["Avocado and greens on rye", "Bircher or fruit with yoghurt", "Poached eggs and greens"] },
+      "verified": false
+    },
+    {
+      "id": "icebergs-dining",
+      "name": "Icebergs Dining Room and Bar",
+      "category": "restaurant",
+      "tags": ["view", "reservation-needed"],
+      "neighbourhoodId": "bondi",
+      "lat": -33.8947, "lng": 151.2743,
+      "description": "Mediterranean-leaning room hanging over the Bondi ocean pool; lunch is the time for the view.",
+      "priceLevel": 4,
+      "cleanEating": { "highlights": ["Crudo and raw seafood", "Grilled fish with leaves", "Simple vegetable contorni"] },
+      "sommelierNotes": "Deep Italian and Australian list; Etna and Piedmont by the bottle are the value zone.",
+      "verified": false
+    },
+    {
+      "id": "love-tilly-devine",
+      "name": "Love, Tilly Devine",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "old-world", "by-the-glass", "late-night"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8764, "lng": 151.2171,
+      "description": "Narrow laneway bar off Crane Lane with a long, carefully built list and good small plates.",
+      "priceLevel": 3,
+      "sommelierNotes": "List runs from grower Champagne and aged Riesling to Jura and Loire chenin; the staff will pull a mature bottle or something off-list if asked. Passes the sommelier bar.",
+      "verified": false
+    },
+    {
+      "id": "10-william-st",
+      "name": "10 William St",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "by-the-glass"],
+      "neighbourhoodId": "paddington",
+      "lat": -33.8843, "lng": 151.2262,
+      "description": "Tiny Paddington wine bar with Italian-leaning plates; walk-in early or book upstairs.",
+      "priceLevel": 3,
+      "cleanEating": { "highlights": ["Raw seafood and crudo", "Bitter-leaf salads"] },
+      "sommelierNotes": "Low-intervention Italian and Australian bottles; rotating glass pours worth asking about. Better for discovery than for classics.",
+      "verified": false
+    },
+    {
+      "id": "dear-sainte-eloise",
+      "name": "Dear Sainte Éloise",
+      "category": "wine-bar",
+      "tags": ["natural-wine", "old-world", "by-the-glass"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8724, "lng": 151.2247,
+      "description": "Potts Point wine bar with a bound list and a calm room; good for a long glass after dinner on Macleay Street.",
+      "priceLevel": 3,
+      "sommelierNotes": "Very deep French and Australian list with plenty of back vintages; ask for Coravin or open-bottle options. Draft: confirm list depth.",
+      "verified": false
+    },
+    {
+      "id": "bentley-bar",
+      "name": "Bentley Restaurant + Bar",
+      "category": "wine-bar",
+      "tags": ["old-world", "by-the-glass", "cocktails"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8645, "lng": 151.2103,
+      "description": "CBD bar and dining room with one of the city's more serious cellars; bar seats work for a glass and a snack near the Home Base.",
+      "priceLevel": 4,
+      "sommelierNotes": "Classic-leaning list (Burgundy, Champagne, top Australian Chardonnay and Shiraz) with a broad by-the-glass offer. Draft: confirm current format.",
+      "verified": false
+    },
+    {
+      "id": "single-o-surry-hills",
+      "name": "Single O Surry Hills",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "breakfast"],
+      "neighbourhoodId": "surry-hills",
+      "lat": -33.8822, "lng": 151.2100,
+      "description": "Pioneer Surry Hills roaster; batch brew on tap and a solid breakfast.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "reuben-hills",
+      "name": "Reuben Hills",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "breakfast"],
+      "neighbourhoodId": "surry-hills",
+      "lat": -33.8836, "lng": 151.2107,
+      "description": "Albion Street warehouse cafe roasting single origins; Latin-leaning breakfast menu.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "mecca-king-st",
+      "name": "Mecca Coffee King Street",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "walk-in"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8686, "lng": 151.2058,
+      "description": "Reliable CBD espresso bar from a long-standing Sydney roaster. Draft: confirm branch.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "edition-coffee",
+      "name": "Edition Coffee Roasters",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "roastery", "breakfast"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8762, "lng": 151.2205,
+      "description": "Nordic-Japanese roaster and kitchen; light roasts and a clean breakfast menu. Draft: confirm Darlinghurst location.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "room-ten",
+      "name": "Room Ten",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "walk-in"],
+      "neighbourhoodId": "darlinghurst-potts-point",
+      "lat": -33.8712, "lng": 151.2243,
+      "description": "Hole-in-the-wall Potts Point espresso bar off Llankelly Place; locals' first stop.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "porch-and-parlour",
+      "name": "Porch and Parlour",
+      "category": "coffee",
+      "tags": ["specialty-coffee", "breakfast"],
+      "neighbourhoodId": "bondi",
+      "lat": -33.8886, "lng": 151.2810,
+      "description": "North Bondi cafe; post-swim coffee and a green, wholesome breakfast.",
+      "priceLevel": 2,
+      "verified": false
+    },
+    {
+      "id": "harbour-run-loop",
+      "name": "Botanic Garden & Mrs Macquarie's Chair run",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor", "view"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8641, "lng": 151.2170,
+      "description": "≈ 5 km loop from Macquarie Street: Opera House forecourt, the garden's harbour edge, Mrs Macquarie's Chair and back via the Domain. Garden gates open early; check hours.",
+      "verified": false
+    },
+    {
+      "id": "andrew-boy-charlton-pool",
+      "name": "Andrew (Boy) Charlton Pool",
+      "category": "gym-pool",
+      "tags": ["pool", "outdoor", "view"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8661, "lng": 151.2208,
+      "description": "Heated 50 m outdoor saltwater pool above Woolloomooloo Bay; ten minutes' walk from the Home Base. Seasonal hours — check.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "icebergs-pool",
+      "name": "Bondi Icebergs Pool",
+      "category": "gym-pool",
+      "tags": ["pool", "outdoor", "view"],
+      "neighbourhoodId": "bondi",
+      "lat": -33.8950, "lng": 151.2746,
+      "description": "50 m ocean pool at the south end of Bondi; waves wash over the edge on big days. Closed for cleaning on one weekday.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "centennial-park",
+      "name": "Centennial Park Grand Drive",
+      "category": "gym-pool",
+      "tags": ["run-route", "outdoor"],
+      "neighbourhoodId": "paddington",
+      "lat": -33.8975, "lng": 151.2335,
+      "description": "≈ 3.6 km Grand Drive loop with a soft-surface track alongside; busy with runners and cyclists at dawn.",
+      "verified": false
+    },
+    {
+      "id": "opera-house",
+      "name": "Sydney Opera House",
+      "category": "activity",
+      "tags": ["culture", "heritage", "view"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8568, "lng": 151.2153,
+      "description": "Even on a repeat visit, an architecture tour or a performance in the Joan Sutherland or Concert Hall is worth it.",
+      "priceLevel": 3,
+      "verified": false
+    },
+    {
+      "id": "art-gallery-nsw",
+      "name": "Art Gallery of New South Wales (Sydney Modern)",
+      "category": "activity",
+      "tags": ["museum", "culture", "view"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8688, "lng": 151.2173,
+      "description": "Original building plus the SANAA-designed Sydney Modern wing; free general entry and a harbour-view terrace. Check late-opening night.",
+      "verified": false
+    },
+    {
+      "id": "manly-ferry",
+      "name": "Manly Ferry from Circular Quay",
+      "category": "activity",
+      "tags": ["outdoor", "view"],
+      "neighbourhoodId": "cbd-circular-quay",
+      "lat": -33.8612, "lng": 151.2112,
+      "description": "Thirty-minute harbour crossing past the heads; tap on with a contactless card. Walk Manly to Shelly Beach and ferry back.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "bondi-coogee-walk",
+      "name": "Bondi to Coogee Coastal Walk",
+      "category": "activity",
+      "tags": ["outdoor", "run-route", "view"],
+      "neighbourhoodId": "bondi",
+      "lat": -33.8957, "lng": 151.2752,
+      "description": "≈ 6 km clifftop path past Tamarama, Bronte and Clovelly; swim at Bronte or Clovelly and finish at Wylie's Baths in Coogee.",
+      "verified": false
+    },
+    {
+      "id": "the-rocks-heritage",
+      "name": "The Rocks lanes & weekend market",
+      "category": "activity",
+      "tags": ["heritage", "shopping", "walk-in"],
+      "neighbourhoodId": "the-rocks",
+      "lat": -33.8592, "lng": 151.2086,
+      "description": "Sandstone lanes, Susannah Place and the weekend market on George Street; pair with a pub lunch under the bridge.",
+      "verified": false
+    },
+    {
+      "id": "harbour-bridge-walk",
+      "name": "Harbour Bridge walk & Pylon Lookout",
+      "category": "activity",
+      "tags": ["outdoor", "view", "heritage"],
+      "neighbourhoodId": "the-rocks",
+      "lat": -33.8548, "lng": 151.2104,
+      "description": "Free walk across the eastern footpath; the Pylon Lookout is a cheap alternative to BridgeClimb with almost the same view.",
+      "priceLevel": 1,
+      "verified": false
+    },
+    {
+      "id": "carriageworks-market",
+      "name": "Carriageworks Farmers Market",
+      "category": "activity",
+      "tags": ["local-traditional", "breakfast", "shopping"],
+      "neighbourhoodId": "chippendale-redfern",
+      "lat": -33.8935, "lng": 151.1925,
+      "description": "Saturday-morning growers' market in the old Eveleigh rail sheds; breakfast from the stalls and seasonal produce.",
+      "priceLevel": 1,
+      "cleanEating": { "highlights": ["Fresh oysters and seafood stalls", "Seasonal fruit and leaves", "Sourdough and cold-pressed juices"] },
+      "hours": "Saturday mornings only",
+      "verified": false
+    }
+  ],
+  "itinerary": {
+    "blocks": [
+      {
+        "id": "day-arrival",
+        "title": "Land, shower, reset by the harbour",
+        "kind": "arrival",
+        "priority": "core",
+        "summary": "Early-morning long-haul arrival: arrivals lounge, drop bags, walk off the flight and an easy dinner.",
+        "slots": {
+          "morning": [
+            { "text": "Qantas international arrivals lounge for a shower if arriving on QF (see Flights tab)" },
+            { "text": "Drop bags at your Home Base; ask about early check-in, an elite upgrade and late checkout (per your program's terms)", "homeBase": true }
+          ],
+          "afternoon": [
+            { "text": "Flat white in the CBD", "ref": "mecca-king-st" },
+            { "text": "Slow loop through the Botanic Garden to stay awake", "ref": "harbour-run-loop" }
+          ],
+          "evening": [
+            { "text": "Steamed fish and greens in Chinatown", "ref": "golden-century" },
+            { "text": "One glass at the bar, then early night", "ref": "bentley-bar" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-harbour",
+        "title": "Harbour, gallery and the Opera House",
+        "kind": "standard",
+        "priority": "core",
+        "order": 10,
+        "slots": {
+          "morning": [
+            { "text": "Harbour run loop from the hotel", "ref": "harbour-run-loop" },
+            { "text": "Coffee on King Street", "ref": "mecca-king-st" }
+          ],
+          "afternoon": [
+            { "text": "Sydney Modern and the original gallery", "ref": "art-gallery-nsw" },
+            { "text": "Architecture tour", "ref": "opera-house" }
+          ],
+          "evening": [
+            { "text": "Dinner under the sails", "ref": "bennelong" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-surry-hills",
+        "title": "Surry Hills coffee crawl, Chippendale dinner",
+        "kind": "standard",
+        "priority": "core",
+        "order": 20,
+        "slots": {
+          "morning": [
+            { "text": "Laps in the 50 m outdoor pool", "ref": "andrew-boy-charlton-pool" },
+            { "text": "Batch brew and breakfast", "ref": "single-o-surry-hills" }
+          ],
+          "afternoon": [
+            { "text": "Single-origin pour-over", "ref": "reuben-hills" },
+            { "text": "Rest or work from your hotel", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "Wood-fired dinner", "ref": "ester" },
+            { "text": "Nightcap in the laneway", "ref": "love-tilly-devine" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-bondi-coogee",
+        "title": "Ocean pool and the coastal walk",
+        "kind": "standard",
+        "priority": "core",
+        "order": 30,
+        "slots": {
+          "morning": [
+            { "text": "Swim at the ocean pool", "ref": "icebergs-pool" },
+            { "text": "Post-swim coffee in North Bondi", "ref": "porch-and-parlour" }
+          ],
+          "afternoon": [
+            { "text": "Walk south to Coogee with swims at Bronte or Clovelly", "ref": "bondi-coogee-walk" },
+            { "text": "Taxi back to your hotel to reset", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "Simple Thai on Wentworth Avenue", "ref": "spice-i-am" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-paddington",
+        "title": "Centennial Park and Paddington",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 40,
+        "slots": {
+          "morning": [
+            { "text": "Grand Drive run", "ref": "centennial-park" },
+            { "text": "Light-roast coffee and breakfast", "ref": "edition-coffee" }
+          ],
+          "afternoon": [
+            { "text": "Oxford Street galleries and the Five Ways back streets" }
+          ],
+          "evening": [
+            { "text": "Fish tasting menu", "ref": "saint-peter" },
+            { "text": "Glass around the corner", "ref": "10-william-st" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-manly-rocks",
+        "title": "Manly ferry and The Rocks",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 50,
+        "slots": {
+          "morning": [
+            { "text": "Early ferry across the harbour; walk to Shelly Beach", "ref": "manly-ferry" }
+          ],
+          "afternoon": [
+            { "text": "Sandstone lanes and the market", "ref": "the-rocks-heritage" },
+            { "text": "Walk the bridge or climb the pylon", "ref": "harbour-bridge-walk" }
+          ],
+          "evening": [
+            { "text": "Counter seats at the wood fire", "ref": "firedoor" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-potts-point",
+        "title": "Potts Point slow day",
+        "kind": "standard",
+        "priority": "recommended",
+        "order": 60,
+        "slots": {
+          "morning": [
+            { "text": "Espresso on the lane", "ref": "room-ten" },
+            { "text": "Late breakfast at the communal table", "ref": "bills-darlinghurst" }
+          ],
+          "afternoon": [
+            { "text": "Walk down the McElhone Stairs and swim", "ref": "andrew-boy-charlton-pool" }
+          ],
+          "evening": [
+            { "text": "Japanese on Macleay Street", "ref": "cho-cho-san" },
+            { "text": "Back-vintage glass to finish", "ref": "dear-sainte-eloise" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-market-saturday",
+        "title": "Saturday market morning",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 70,
+        "summary": "Best on a Saturday; swap with another day otherwise.",
+        "slots": {
+          "morning": [
+            { "text": "Breakfast and produce at the farmers market", "ref": "carriageworks-market" }
+          ],
+          "afternoon": [
+            { "text": "Coffee and a wander back through Surry Hills", "ref": "reuben-hills" },
+            { "text": "Pool or spa at your hotel", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "Yakitori and a beer", "ref": "chaco-bar" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-double-bay",
+        "title": "Harbourside village day",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 80,
+        "slots": {
+          "morning": [
+            { "text": "Harbour run loop", "ref": "harbour-run-loop" }
+          ],
+          "afternoon": [
+            { "text": "Village lunch in Double Bay; rooftop pool if staying here", "ref": "ic-double-bay" }
+          ],
+          "evening": [
+            { "text": "Sunset dinner over the ocean pool", "ref": "icebergs-dining" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-splurge",
+        "title": "Splurge night on Amex benefits",
+        "kind": "standard",
+        "priority": "optional",
+        "order": 90,
+        "summary": "Optional one-night switch to an FHR property for the breakfast, credit and 4pm checkout.",
+        "slots": {
+          "morning": [
+            { "text": "Ocean swim before the move", "ref": "icebergs-pool" }
+          ],
+          "afternoon": [
+            { "text": "Check in early and use the experience credit at the spa", "ref": "capella-sydney" }
+          ],
+          "evening": [
+            { "text": "Cellar list at the bar", "ref": "bentley-bar" }
+          ]
+        },
+        "verified": false
+      },
+      {
+        "id": "day-departure",
+        "title": "Last swim, then SYD",
+        "kind": "departure",
+        "priority": "core",
+        "slots": {
+          "morning": [
+            { "text": "Final laps", "ref": "andrew-boy-charlton-pool" },
+            { "text": "Last flat white", "ref": "single-o-surry-hills" }
+          ],
+          "afternoon": [
+            { "text": "Late checkout, then 25–30 min to the international terminal", "homeBase": true }
+          ],
+          "evening": [
+            { "text": "Qantas Sydney International First Lounge before the flight (see Flights tab)" }
+          ]
+        },
+        "verified": false
+      }
+    ]
+  },
+  "tips": [
+    { "id": "tip-transport", "title": "Getting around", "body": "Trains, buses, light rail and ferries all accept contactless cards with daily and weekly caps; no Opal card needed. The airport stations add a gate fee, so a rideshare often costs about the same for two.", "verified": false },
+    { "id": "tip-payments", "title": "Surcharges, not tips", "body": "Tipping is optional; round up for great service. Expect card surcharges and 10–15% weekend or public-holiday surcharges at many restaurants.", "verified": false },
+    { "id": "tip-bookings", "title": "Book the top tables early", "body": "Most serious restaurants release tables 30–60 days out at a fixed time; counters and bar seats are often held for walk-ins.", "verified": false },
+    { "id": "tip-sun-surf", "title": "Sun and surf", "body": "UV is high even in winter. Swim between the flags on patrolled beaches; ocean pools are the safer morning option.", "verified": false },
+    { "id": "tip-lounges", "title": "Lounges at SYD", "body": "International (T1) and domestic (T3) are separate terminals; allow time for the transfer. Emerald gets First lounge access on oneworld international departures; the Amex lounge is the fallback on non-oneworld days.", "verified": false }
+  ]
+}

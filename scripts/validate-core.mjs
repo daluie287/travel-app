@@ -48,6 +48,8 @@ export function referentialErrors(pack) {
 
   const allLounges = []
   for (const [code, origin] of Object.entries(pack.flights.origins)) {
+    if (code === pack.flights.destinationAirport)
+      errors.push(`flights.origins.${code} is the destination airport itself (From and To must differ)`)
     origin.routes.forEach((r, i) => {
       const where = `flights.origins.${code}.routes[${i}]`
       addId(r.id, where)

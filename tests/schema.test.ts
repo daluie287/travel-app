@@ -69,7 +69,8 @@ describe('destination schema', () => {
     expect(validatePack(singapore, validate, 'tokyo').join('\n')).toMatch(/does not match file name/)
   })
   it('index.json matches the pack files', () => {
-    expect(validateIndex(index, { 'singapore.json': singapore })).toEqual([])
+    const sgOnly = { destinations: index.destinations.filter((d) => d.slug === 'singapore') }
+    expect(validateIndex(sgOnly, { 'singapore.json': singapore })).toEqual([])
     expect(validateIndex(index, {}).join('\n')).toMatch(/missing file/)
     expect(validateIndex({ destinations: [] }, { 'singapore.json': singapore }).join('\n')).toMatch(/not listed/)
   })

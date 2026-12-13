@@ -6,7 +6,7 @@
   "country": "Singapore",
   "timezone": "Asia/Singapore",
   "currency": "SGD",
-  "summary": "A one-week starter pack built around oneworld Emerald flying from HKG or SYD, an IHG Diamond Ambassador Home Base on the river, hawker classics, specialty coffee and a short list of serious wine bars. DRAFT seed data: every item needs verification.",
+  "summary": "A one-week starter pack built around oneworld Emerald flying from any of the five hubs (HKG, SYD, JFK, SFO), an IHG Diamond Ambassador Home Base on the river, hawker classics, specialty coffee and a short list of serious wine bars. DRAFT seed data: every item needs verification.",
   "recommendedDays": 7,
   "verified": false,
   "sources": [],
@@ -29,16 +29,25 @@
   },
   "flights": {
     "destinationAirport": "SIN",
-    "notes": "Draft. Flight numbers and schedules change seasonally; confirm on qantas.com / cathaypacific.com before booking. oneworld Emerald gives First lounge access when departing on any oneworld flight.",
+    "notes": "Draft. Flight numbers, aircraft and schedules change seasonally; confirm on the airline sites before booking. oneworld Emerald gives First / Emerald lounge access when departing on a oneworld flight.",
     "origins": {
       "HKG": {
         "label": "From Hong Kong",
         "routes": [
           {
             "id": "hkg-sin-cx",
-            "carriers": ["CX"],
-            "path": ["HKG", "SIN"],
-            "flightNumbers": ["CX 691", "CX 715", "CX 759"],
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "SIN"
+            ],
+            "flightNumbers": [
+              "CX 691",
+              "CX 715",
+              "CX 759"
+            ],
             "cabin": "business",
             "duration": "≈ 3h 55m",
             "frequency": "Multiple daily",
@@ -50,8 +59,13 @@
           },
           {
             "id": "hkg-sin-cx-a350",
-            "carriers": ["CX"],
-            "path": ["HKG", "SIN"],
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "HKG",
+              "SIN"
+            ],
             "cabin": "premium-economy",
             "duration": "≈ 3h 55m",
             "awardNotes": "Cheaper cash fares; upgrade with Asia Miles or Qantas Points where offered.",
@@ -61,8 +75,14 @@
           },
           {
             "id": "hkg-nrt-sin-jl",
-            "carriers": ["JL"],
-            "path": ["HKG", "NRT", "SIN"],
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "HKG",
+              "NRT",
+              "SIN"
+            ],
             "cabin": "business",
             "duration": "≈ 12h incl. connection",
             "awardNotes": "Only worth it as a Tokyo stopover; JAL Business Classic Rewards via Qantas can open up when CX is full.",
@@ -74,14 +94,315 @@
         ],
         "lounges": {
           "departure": [
-            { "id": "hkg-the-wing-first", "name": "Cathay Pacific The Wing, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 2", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.", "verified": false },
-            { "id": "hkg-the-pier-first", "name": "Cathay Pacific The Pier, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 63", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Calmer than The Wing; good dining room and day suites.", "verified": false },
-            { "id": "hkg-qantas-lounge", "name": "Qantas Hong Kong Lounge", "airport": "HKG", "terminal": "T1", "location": "Near gate 15", "operator": "Qantas", "accessBasis": "business", "accessNote": "Platinum / Emerald or Business ticket.", "notes": "Smaller; useful if CX lounges are busy.", "verified": false }
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hkg-qantas-lounge",
+              "name": "Qantas Hong Kong Lounge",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 15",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Platinum / Emerald or Business ticket.",
+              "notes": "Smaller; useful if CX lounges are busy.",
+              "verified": false
+            }
           ],
           "transit": [],
           "arrival": [
-            { "id": "hkg-the-arrival", "name": "Cathay Pacific The Arrival", "airport": "HKG", "terminal": "T1", "location": "Arrivals hall (landside)", "operator": "Cathay Pacific", "accessBasis": "first", "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.", "notes": "Return leg only: showers after an overnight flight.", "verified": false }
+            {
+              "id": "hkg-the-arrival",
+              "name": "Cathay Pacific The Arrival",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Arrivals hall (landside)",
+              "operator": "Cathay Pacific",
+              "accessBasis": "first",
+              "accessNote": "Typically First/Business ticket holders and top-tier members arriving on CX. Check current rules.",
+              "notes": "Return leg only: showers after an overnight flight.",
+              "verified": false
+            }
           ]
+        }
+      },
+      "JFK": {
+        "label": "From New York (JFK)",
+        "routes": [
+          {
+            "id": "jfk-hkg-sin-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "JFK",
+              "HKG",
+              "SIN"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. connection",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Two sectors of Status Credits.",
+            "notes": "No oneworld nonstop; connect at HKG.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "jfk-hnd-sin-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "JFK",
+              "HND",
+              "SIN"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "rank": 2,
+            "verified": false
+          },
+          {
+            "id": "jfk-lhr-sin-ba",
+            "carriers": [
+              "BA"
+            ],
+            "path": [
+              "JFK",
+              "LHR",
+              "SIN"
+            ],
+            "cabin": "business",
+            "duration": "≈ 21h incl. connection",
+            "awardNotes": "Avios pricing; carrier charges apply.",
+            "statusEarnNote": "Earns Qantas Points and Status Credits when credited to Qantas Frequent Flyer; check the partner earn table for your fare class.",
+            "notes": "Overnight to London, then BA to Singapore. Galleries First at T5 for the connection.",
+            "rank": 3,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "jfk-aa-flagship-lounge",
+              "name": "American Airlines Flagship Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "American Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "Draft: oneworld Emerald access, including on transcon or domestic-only itineraries, depends on current AA and Qantas rules. Check before relying on it.",
+              "notes": "Flagship First Dining next door is for Flagship First / ConciergeKey only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-ba-lounge",
+              "name": "British Airways lounges, JFK Terminal 8",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure. The Concorde Room is BA First-ticket only.",
+              "verified": false
+            },
+            {
+              "id": "jfk-cx-lounge",
+              "name": "Cathay Pacific Lounge New York",
+              "airport": "JFK",
+              "terminal": "T8",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Draft: confirm the current location after the T8 move. The natural pick before the evening CX flight to Hong Kong.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            },
+            {
+              "id": "lhr-ba-first",
+              "name": "British Airways Galleries First",
+              "airport": "LHR",
+              "terminal": "T5",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
+        }
+      },
+      "SFO": {
+        "label": "From San Francisco",
+        "routes": [
+          {
+            "id": "sfo-hkg-sin-cx",
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SFO",
+              "HKG",
+              "SIN"
+            ],
+            "cabin": "business",
+            "duration": "≈ 20h incl. connection",
+            "awardNotes": "Compare Asia Miles and Qantas Classic Reward pricing; CX releases more partner Business seats close to departure.",
+            "statusEarnNote": "Two sectors of Status Credits.",
+            "notes": "No oneworld nonstop; connect at HKG.",
+            "rank": 1,
+            "verified": false
+          },
+          {
+            "id": "sfo-hnd-sin-jl",
+            "carriers": [
+              "JL"
+            ],
+            "path": [
+              "SFO",
+              "HND",
+              "SIN"
+            ],
+            "cabin": "business",
+            "duration": "≈ 20h incl. connection",
+            "awardNotes": "JAL Business Classic Rewards via Qantas or Asia Miles often open when CX is full.",
+            "statusEarnNote": "Earns Status Credits on both sectors.",
+            "rank": 2,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [
+            {
+              "id": "sfo-cx-lounge",
+              "name": "Cathay Pacific Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "G gates",
+              "operator": "Cathay Pacific",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Emerald / Sapphire on a CX departure.",
+              "notes": "Default lounge before CX to Hong Kong.",
+              "verified": false
+            },
+            {
+              "id": "sfo-ba-lounge",
+              "name": "British Airways Lounge San Francisco",
+              "airport": "SFO",
+              "terminal": "International Terminal",
+              "location": "A gates",
+              "operator": "British Airways",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "notes": "Often the designated oneworld lounge for Qantas departures. Confirm which lounge QF uses this season.",
+              "verified": false
+            },
+            {
+              "id": "sfo-aa-admirals",
+              "name": "American Airlines Admirals Club San Francisco",
+              "airport": "SFO",
+              "terminal": "Harvey Milk Terminal 1",
+              "operator": "American Airlines",
+              "accessBasis": "other",
+              "accessNote": "Draft: Emerald access on a domestic-only AA itinerary depends on your programme and ticket. Check current AA and Qantas rules before relying on it.",
+              "notes": "Relevant for the AA transcon to JFK.",
+              "verified": false
+            }
+          ],
+          "transit": [
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            },
+            {
+              "id": "hnd-jl-first",
+              "name": "JAL First Class Lounge Haneda",
+              "airport": "HND",
+              "terminal": "T3",
+              "operator": "Japan Airlines",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a same-day oneworld departure.",
+              "verified": false
+            }
+          ],
+          "arrival": []
         }
       },
       "SYD": {
@@ -89,9 +410,17 @@
         "routes": [
           {
             "id": "syd-sin-qf",
-            "carriers": ["QF"],
-            "path": ["SYD", "SIN"],
-            "flightNumbers": ["QF 1", "QF 81"],
+            "carriers": [
+              "QF"
+            ],
+            "path": [
+              "SYD",
+              "SIN"
+            ],
+            "flightNumbers": [
+              "QF 1",
+              "QF 81"
+            ],
             "cabin": "business",
             "duration": "≈ 8h 10m",
             "frequency": "Daily",
@@ -103,9 +432,16 @@
           },
           {
             "id": "syd-sin-ba",
-            "carriers": ["BA"],
-            "path": ["SYD", "SIN"],
-            "flightNumbers": ["BA 16"],
+            "carriers": [
+              "BA"
+            ],
+            "path": [
+              "SYD",
+              "SIN"
+            ],
+            "flightNumbers": [
+              "BA 16"
+            ],
             "cabin": "business",
             "duration": "≈ 8h 15m",
             "frequency": "Daily",
@@ -117,8 +453,14 @@
           },
           {
             "id": "syd-hkg-sin-cx",
-            "carriers": ["CX"],
-            "path": ["SYD", "HKG", "SIN"],
+            "carriers": [
+              "CX"
+            ],
+            "path": [
+              "SYD",
+              "HKG",
+              "SIN"
+            ],
             "cabin": "business",
             "duration": "≈ 14h incl. connection",
             "awardNotes": "Useful if combining with a Hong Kong stop; Classic Reward pricing is per sector.",
@@ -130,30 +472,202 @@
         ],
         "lounges": {
           "departure": [
-            { "id": "syd-qf-first", "name": "Qantas International First Lounge", "airport": "SYD", "terminal": "T1", "location": "Level 4 after security", "operator": "Qantas", "accessBasis": "emerald", "accessNote": "Platinum / oneworld Emerald on a oneworld departure.", "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.", "verified": false },
-            { "id": "syd-qf-business", "name": "Qantas International Business Lounge", "airport": "SYD", "terminal": "T1", "location": "Level 4 after security", "operator": "Qantas", "accessBasis": "business", "accessNote": "Business ticket or oneworld Sapphire/Emerald.", "verified": false }
+            {
+              "id": "syd-qf-first",
+              "name": "Qantas International First Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "emerald",
+              "accessNote": "Platinum / oneworld Emerald on a oneworld departure.",
+              "notes": "Neil Perry–style à la carte dining; spa treatments are often first-come.",
+              "verified": false
+            },
+            {
+              "id": "syd-qf-business",
+              "name": "Qantas International Business Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Level 4 after security",
+              "operator": "Qantas",
+              "accessBasis": "business",
+              "accessNote": "Business ticket or oneworld Sapphire/Emerald.",
+              "verified": false
+            }
           ],
           "transit": [
-            { "id": "hkg-the-wing-first", "name": "Cathay Pacific The Wing, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 2", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.", "verified": false },
-            { "id": "hkg-the-pier-first", "name": "Cathay Pacific The Pier, First", "airport": "HKG", "terminal": "T1", "location": "Near gate 63", "operator": "Cathay Pacific", "accessBasis": "emerald", "accessNote": "oneworld Emerald on a oneworld departure.", "notes": "Calmer than The Wing; good dining room and day suites.", "verified": false }
+            {
+              "id": "hkg-the-wing-first",
+              "name": "Cathay Pacific The Wing, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 2",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Cabanas with baths; the quickest First lounge for gates 1–20.",
+              "verified": false
+            },
+            {
+              "id": "hkg-the-pier-first",
+              "name": "Cathay Pacific The Pier, First",
+              "airport": "HKG",
+              "terminal": "T1",
+              "location": "Near gate 63",
+              "operator": "Cathay Pacific",
+              "accessBasis": "emerald",
+              "accessNote": "oneworld Emerald on a oneworld departure.",
+              "notes": "Calmer than The Wing; good dining room and day suites.",
+              "verified": false
+            }
           ],
           "arrival": [
-            { "id": "syd-qf-arrivals", "name": "Qantas International Arrivals Lounge", "airport": "SYD", "terminal": "T1", "location": "Arrivals level", "operator": "Qantas", "accessBasis": "first", "accessNote": "Return leg only; eligibility rules change, check before relying on it.", "notes": "Draft: confirm this still operates.", "verified": false }
+            {
+              "id": "syd-qf-arrivals",
+              "name": "Qantas International Arrivals Lounge",
+              "airport": "SYD",
+              "terminal": "T1",
+              "location": "Arrivals level",
+              "operator": "Qantas",
+              "accessBasis": "first",
+              "accessNote": "Return leg only; eligibility rules change, check before relying on it.",
+              "notes": "Draft: confirm this still operates.",
+              "verified": false
+            }
           ]
         }
       }
     },
     "arrivalLounges": [
-      { "id": "sin-qf-first", "name": "Qantas Singapore Lounge (First section)", "airport": "SIN", "terminal": "T1", "location": "Level 3, after immigration", "operator": "Qantas", "accessBasis": "emerald", "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).", "notes": "Return-leg pick before QF1/QF81-type departures.", "verified": false },
-      { "id": "sin-qf-business", "name": "Qantas Singapore Lounge (Business section)", "airport": "SIN", "terminal": "T1", "location": "Level 3, after immigration", "operator": "Qantas", "accessBasis": "business", "verified": false },
-      { "id": "sin-ba-lounge", "name": "British Airways Lounge Singapore", "airport": "SIN", "terminal": "T1", "operator": "British Airways", "accessBasis": "emerald", "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).", "verified": false },
-      { "id": "sin-cx-lounge", "name": "Cathay Pacific Lounge Singapore", "airport": "SIN", "terminal": "T4", "operator": "Cathay Pacific", "accessBasis": "business", "accessNote": "Emerald or Business on a CX departure.", "notes": "T4 is separate; the default lounge for CX back to HKG.", "verified": false }
+      {
+        "id": "sin-qf-first",
+        "name": "Qantas Singapore Lounge (First section)",
+        "airport": "SIN",
+        "terminal": "T1",
+        "location": "Level 3, after immigration",
+        "operator": "Qantas",
+        "accessBasis": "emerald",
+        "accessNote": "Platinum / oneworld Emerald on a oneworld departure (return leg).",
+        "notes": "Return-leg pick before QF1/QF81-type departures.",
+        "verified": false
+      },
+      {
+        "id": "sin-qf-business",
+        "name": "Qantas Singapore Lounge (Business section)",
+        "airport": "SIN",
+        "terminal": "T1",
+        "location": "Level 3, after immigration",
+        "operator": "Qantas",
+        "accessBasis": "business",
+        "verified": false
+      },
+      {
+        "id": "sin-ba-lounge",
+        "name": "British Airways Lounge Singapore",
+        "airport": "SIN",
+        "terminal": "T1",
+        "operator": "British Airways",
+        "accessBasis": "emerald",
+        "accessNote": "oneworld Emerald (Concorde Room access is BA-ticket specific).",
+        "verified": false
+      },
+      {
+        "id": "sin-cx-lounge",
+        "name": "Cathay Pacific Lounge Singapore",
+        "airport": "SIN",
+        "terminal": "T4",
+        "operator": "Cathay Pacific",
+        "accessBasis": "business",
+        "accessNote": "Emerald or Business on a CX departure.",
+        "notes": "T4 is separate; the default lounge for CX back to HKG.",
+        "verified": false
+      }
     ],
     "amexFallback": [
-      { "id": "hkg-amex-centurion", "name": "The Centurion Lounge Hong Kong", "airport": "HKG", "terminal": "T1", "location": "Near gate 60", "operator": "American Express", "accessBasis": "centurion", "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.", "notes": "Fallback if CX lounges are at capacity.", "verified": false },
-      { "id": "syd-amex-lounge", "name": "American Express Lounge Sydney", "airport": "SYD", "terminal": "T1", "operator": "American Express", "accessBasis": "centurion", "accessNote": "Amex Platinum card holder.", "verified": false },
-      { "id": "sin-pp-plaza-premium", "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)", "airport": "SIN", "terminal": "T1 / T3", "operator": "Plaza Premium / SATS", "accessBasis": "priority-pass", "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.", "verified": false },
-      { "id": "hkg-pp-plaza-premium", "name": "Plaza Premium Lounge (Priority Pass)", "airport": "HKG", "terminal": "T1", "operator": "Plaza Premium", "accessBasis": "priority-pass", "accessNote": "Priority Pass via Amex Platinum.", "verified": false }
+      {
+        "id": "sin-pp-plaza-premium",
+        "name": "Plaza Premium / SATS Premier Lounge (Priority Pass)",
+        "airport": "SIN",
+        "terminal": "T1 / T3",
+        "operator": "Plaza Premium / SATS",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Check app for participating lounges and time limits.",
+        "verified": false
+      },
+      {
+        "id": "hkg-amex-centurion",
+        "name": "The Centurion Lounge Hong Kong",
+        "airport": "HKG",
+        "terminal": "T1",
+        "location": "Near gate 60",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + boarding pass.",
+        "notes": "Fallback if CX lounges are at capacity.",
+        "verified": false
+      },
+      {
+        "id": "hkg-pp-plaza-premium",
+        "name": "Plaza Premium Lounge (Priority Pass)",
+        "airport": "HKG",
+        "terminal": "T1",
+        "operator": "Plaza Premium",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum.",
+        "verified": false
+      },
+      {
+        "id": "jfk-amex-centurion",
+        "name": "The Centurion Lounge New York JFK",
+        "airport": "JFK",
+        "terminal": "T4",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "oneworld flies from T8, so this only helps if you have time to switch terminals before security.",
+        "verified": false
+      },
+      {
+        "id": "jfk-pp-lounges",
+        "name": "Priority Pass lounges JFK",
+        "airport": "JFK",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges and terminals change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "sfo-amex-centurion",
+        "name": "The Centurion Lounge San Francisco",
+        "airport": "SFO",
+        "terminal": "T3",
+        "location": "Near gate F",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum (Centurion) card holder + same-day boarding pass.",
+        "notes": "Check the airside walk to International G before relying on it.",
+        "verified": false
+      },
+      {
+        "id": "sfo-pp-lounges",
+        "name": "Priority Pass lounges SFO",
+        "airport": "SFO",
+        "operator": "Various",
+        "accessBasis": "priority-pass",
+        "accessNote": "Priority Pass via Amex Platinum. Participating lounges change; check the app.",
+        "verified": false
+      },
+      {
+        "id": "syd-amex-lounge",
+        "name": "American Express Lounge Sydney",
+        "airport": "SYD",
+        "terminal": "T1",
+        "operator": "American Express",
+        "accessBasis": "centurion",
+        "accessNote": "Amex Platinum card holder.",
+        "verified": false
+      }
     ]
   },
   "hotels": [

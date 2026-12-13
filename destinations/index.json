@@ -1,5 +1,9 @@
 {
   "destinations": [
-    { "slug": "singapore", "name": "Singapore", "country": "Singapore", "file": "singapore.json" }
+    { "slug": "hong-kong", "name": "Hong Kong", "country": "Hong Kong SAR", "file": "hong-kong.json" },
+    { "slug": "singapore", "name": "Singapore", "country": "Singapore", "file": "singapore.json" },
+    { "slug": "new-york", "name": "New York", "country": "United States", "file": "new-york.json" },
+    { "slug": "san-francisco", "name": "San Francisco", "country": "United States", "file": "san-francisco.json" },
+    { "slug": "sydney", "name": "Sydney", "country": "Australia", "file": "sydney.json" }
   ]
 }

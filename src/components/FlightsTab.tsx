@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import type { DestinationPack, Lounge, Route } from '../types/destination'
 import { ACCESS_LABEL, CABIN_LABEL } from '../lib/labels'
-import { readJson, writeJson } from '../lib/storage'
-import { Card, Chip, ChipRow, SectionTitle, Tag, VerifiedPill } from './ui'
+import { ANY_ORIGIN, activeOrigins } from '../lib/trip'
+import { Card, SectionTitle, Tag, VerifiedPill } from './ui'
 
 const ACCESS_ORDER = { first: 0, emerald: 1, business: 2, other: 3, centurion: 4, 'priority-pass': 5 } as const
 
@@ -10,15 +9,19 @@ function sortedRoutes(routes: Route[]) {
   return [...routes].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))
 }
 
-/** e.g. "Fly CX/QF from HKG · SYD" — top-ranked carrier per origin. */
-export function carriersSummary(pack: DestinationPack): string {
-  const origins = Object.keys(pack.flights.origins)
+/**
+ * e.g. "Fly CX/QF from HKG to SIN": carriers of the top two routes for the effective origin.
+ * With "Any origin": top carrier per origin, "from any hub".
+ */
+export function carriersSummary(pack: DestinationPack, origin: string): string {
+  const origins = activeOrigins(pack, origin)
   const carriers: string[] = []
   for (const code of origins) {
-    const top = sortedRoutes(pack.flights.origins[code].routes)[0]
-    if (top) for (const c of top.carriers) if (!carriers.includes(c)) carriers.push(c)
+    const routes = sortedRoutes(pack.flights.origins[code].routes).slice(0, origin === ANY_ORIGIN ? 1 : 2)
+    for (const r of routes) for (const c of r.carriers) if (!carriers.includes(c)) carriers.push(c)
   }
-  return `Fly ${carriers.join('/') || 'oneworld'} from ${origins.join(' · ')} to ${pack.flights.destinationAirport}`
+  const from = origin === ANY_ORIGIN ? 'any hub' : origin
+  return `Fly ${carriers.join('/') || 'oneworld'} from ${from} to ${pack.flights.destinationAirport}`
 }
 
 function RouteCard({ route }: { route: Route }) {
@@ -105,17 +108,12 @@ function uniqueById(ls: Lounge[]): Lounge[] {
   return ls.filter((l) => (seen.has(l.id) ? false : (seen.add(l.id), true)))
 }
 
-export function FlightsTab({ pack }: { pack: DestinationPack }) {
-  const codes = Object.keys(pack.flights.origins)
-  const [origin, setOriginState] = useState<string>(() => {
-    const o = readJson<string>('origin', codes[0] ?? 'ALL')
-    return o === 'ALL' || codes.includes(o) ? o : (codes[0] ?? 'ALL')
-  })
-  const setOrigin = (o: string) => {
-    setOriginState(o)
-    writeJson('origin', o)
-  }
-  const active = origin === 'ALL' ? codes : codes.filter((c) => c === origin)
+/**
+ * `origin` is the effective origin from the trip sentence (one source of truth, see src/lib/trip.ts):
+ * an IATA code the pack has, or ANY_ORIGIN for every origin.
+ */
+export function FlightsTab({ pack, origin, requestedOrigin }: { pack: DestinationPack; origin: string; requestedOrigin: string }) {
+  const active = activeOrigins(pack, origin)
   const dest = pack.flights.destinationAirport
 
   const departure = uniqueById(active.flatMap((c) => pack.flights.origins[c].lounges.departure))
@@ -126,16 +124,17 @@ export function FlightsTab({ pack }: { pack: DestinationPack }) {
 
   return (
     <div>
-      <ChipRow label="Origin">
-        {codes.map((c) => (
-          <Chip key={c} active={origin === c} onClick={() => setOrigin(c)}>
-            {c}
-          </Chip>
-        ))}
-        <Chip active={origin === 'ALL'} onClick={() => setOrigin('ALL')}>
-          All
-        </Chip>
-      </ChipRow>
+      <p className="text-sm text-ink-2">
+        <span className="font-display text-lg text-ink">
+          {origin === ANY_ORIGIN ? `Every hub → ${dest}` : `${origin} → ${dest}`}
+        </span>
+        <span className="text-muted"> · change From / To in the sentence above</span>
+      </p>
+      {requestedOrigin !== origin && (
+        <p className="mt-1 text-sm text-warn">
+          No {requestedOrigin} routes in this pack yet; showing {origin === ANY_ORIGIN ? 'every origin' : `from ${origin}`}.
+        </p>
+      )}
 
       <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section>
