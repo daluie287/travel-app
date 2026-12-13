@@ -35,20 +35,41 @@ export const offlineStore = {
   },
 }
 
-/** Checks Cache Storage for a Workbox precache that holds index.html. */
-export async function checkPrecache(): Promise<boolean> {
-  if (typeof caches === 'undefined') return false
-  try {
-    const names = await caches.keys()
-    for (const name of names.filter((n) => n.includes('precache'))) {
-      const cache = await caches.open(name)
-      const reqs = await cache.keys()
-      if (reqs.some((r) => /index\.html(\?|$)/.test(r.url))) return true
-    }
-  } catch {
-    /* ignore */
+/** URLs this page actually needs: its shell plus its own same-origin scripts and stylesheets. */
+function requiredAssets(scope: string): string[] {
+  const urls = new Set<string>([new URL('index.html', scope).href])
+  if (typeof document !== 'undefined') {
+    document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>('script[src], link[rel="stylesheet"][href]').forEach((el) => {
+      const u = new URL('src' in el && el.src ? el.src : (el as HTMLLinkElement).href, document.baseURI)
+      if (u.origin === location.origin && u.href.startsWith(scope)) urls.add(u.origin + u.pathname)
+    })
   }
-  return false
+  return [...urls]
+}
+
+/**
+ * True only when this app's own service worker is active for its scope AND its Workbox precache
+ * (named after that scope) holds the shell and every asset the current page loaded.
+ * Precaches of other apps on the same origin (e.g. other GitHub Pages projects) don't count.
+ */
+export async function checkPrecache(): Promise<boolean> {
+  if (typeof caches === 'undefined' || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false
+  try {
+    const reg = await navigator.serviceWorker.getRegistration(new URL('./', document.baseURI).href)
+    if (!reg?.active || reg.active.state !== 'activated') return false
+    const appScope = new URL('./', document.baseURI).href
+    if (reg.scope !== appScope) return false
+    const name = (await caches.keys()).find((n) => n.includes('precache') && n.endsWith(reg.scope))
+    if (!name) return false
+    const cache = await caches.open(name)
+    const cached = new Set((await cache.keys()).map((r) => {
+      const u = new URL(r.url)
+      return u.origin + u.pathname
+    }))
+    return requiredAssets(reg.scope).every((u) => cached.has(u))
+  } catch {
+    return false
+  }
 }
 
 async function refreshCached() {
@@ -70,7 +91,8 @@ export function initPwa() {
         onRegisteredSW: (_url, reg) => {
           void refreshCached()
           // Re-check once the SW finishes installing (precache populated).
-          reg?.installing?.addEventListener('statechange', () => void refreshCached())
+          const sw = reg?.installing ?? reg?.waiting
+          sw?.addEventListener('statechange', () => void refreshCached())
           navigator.serviceWorker.ready.then(() => refreshCached())
         },
         onRegisterError: () => set({ cached: false }),

@@ -21,7 +21,7 @@ export const TIER_RANK: Record<PriorityTier, number> = { core: 0, recommended: 1
 
 export interface PlannedDay {
   day: number
-  /** Stable key for persistence: block id or `flex-<n>`. */
+  /** Stable key for persistence: block id or `flex:<n>` (colon is forbidden in ids, so no collisions). */
   key: string
   block?: ItineraryBlock
   flex: boolean
@@ -60,7 +60,7 @@ export function selectItinerary(blocks: ItineraryBlock[], days: number): Planned
   let flexN = 0
   while (result.length < days - (departure ? 1 : 0)) {
     flexN++
-    result.push({ key: `flex-${flexN}`, flex: true, title: 'Free day / flex' })
+    result.push({ key: `flex:${flexN}`, flex: true, title: 'Free day / flex' })
   }
   if (departure) result.push({ key: departure.block.id, block: departure.block, flex: false, title: departure.block.title })
 

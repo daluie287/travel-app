@@ -1,4 +1,5 @@
 import type { Hotel, LatLng, Place, PlaceCategory, PlaceTag } from '../types/destination'
+import { PLACE_CATEGORIES } from '../types/destination'
 import { haversineKm } from './geo'
 
 /** Restaurant sub-chips shown under the Restaurants chip. */
@@ -15,6 +16,18 @@ export interface PlaceFilter {
 }
 
 export const EMPTY_FILTER: PlaceFilter = { categories: [], restaurantTags: [], cleanEating: false }
+
+/** Runtime-validate a persisted filter; invalid fields fall back to EMPTY_FILTER values. */
+export function sanitizeFilter(raw: unknown): PlaceFilter {
+  const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {}
+  const pick = <T extends string>(v: unknown, allowed: readonly T[]): T[] =>
+    Array.isArray(v) ? [...new Set(v.filter((x): x is T => (allowed as readonly unknown[]).includes(x)))] : []
+  return {
+    categories: pick(r.categories, PLACE_CATEGORIES),
+    restaurantTags: pick(r.restaurantTags, RESTAURANT_SUBTAGS),
+    cleanEating: r.cleanEating === true,
+  }
+}
 
 export function matchesFilter(place: Place, f: PlaceFilter): boolean {
   if (f.categories.length && !f.categories.includes(place.category)) return false

@@ -655,7 +655,7 @@
         "summary": "Land, check in to the Home Base, light dinner nearby.",
         "slots": {
           "afternoon": [
-            { "text": "Check in; ask about Diamond upgrade and late checkout", "ref": "ic-robertson-quay" },
+            { "text": "Check in at your Home Base; ask about an elite upgrade and late checkout (per your program's terms)", "homeBase": true },
             { "text": "Coffee and a riverside walk", "ref": "common-man" }
           ],
           "evening": [
@@ -745,7 +745,7 @@
         "order": 60,
         "summary": "Recovery day: gym, pool, coffee, one great dinner.",
         "slots": {
-          "morning": [{ "text": "Hotel gym and pool", "ref": "ic-rq-gym" }, { "text": "Breakfast", "ref": "common-man" }],
+          "morning": [{ "text": "Hotel gym and pool", "homeBase": true }, { "text": "Breakfast", "ref": "common-man" }],
           "afternoon": [{ "text": "Laps at the 50m pool", "ref": "delta-pool" }],
           "evening": [{ "text": "Vegetable-led tasting menu", "ref": "euphoria" }, { "text": "Old World glass", "ref": "burgundy-bar-draft" }]
         },
@@ -784,7 +784,7 @@
         "priority": "optional",
         "order": 90,
         "slots": {
-          "morning": [{ "text": "Early swim", "ref": "ic-rq-gym" }],
+          "morning": [{ "text": "Early swim at the hotel", "homeBase": true }],
           "afternoon": [{ "text": "CBD meetings; lunch at the hawker centre", "ref": "chinatown-complex" }],
           "evening": [{ "text": "Drinks at the bay", "ref": "fullerton-bay" }]
         },

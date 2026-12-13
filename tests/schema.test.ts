@@ -73,6 +73,18 @@ describe('destination schema', () => {
     expect(validateIndex(index, {}).join('\n')).toMatch(/missing file/)
     expect(validateIndex({ destinations: [] }, { 'singapore.json': singapore }).join('\n')).toMatch(/not listed/)
   })
+  it('rejects an empty index, empty slots and invalid time zones', () => {
+    expect(validateIndex({ destinations: [] }, {}).join('\n')).toMatch(/at least one destination/)
+    const a = clone(singapore)
+    ;(a.itinerary.blocks[0] as { slots: Record<string, unknown[]> }).slots = { morning: [] }
+    expect(validatePack(a, validate).join('\n')).toMatch(/must NOT have fewer than 1 items|fewer than 1/)
+    const b = clone(singapore)
+    b.timezone = 'Asia/Singapore junk'
+    expect(validatePack(b, validate).length).toBeGreaterThan(0)
+    const c = clone(singapore)
+    c.timezone = 'Asia/Nowhere'
+    expect(referentialErrors(c).join('\n')).toMatch(/not a valid IANA time zone/)
+  })
   it('isPackFile skips schema, index and templates', () => {
     expect(isPackFile('singapore.json')).toBe(true)
     expect(isPackFile('schema.json')).toBe(false)

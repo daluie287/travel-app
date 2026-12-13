@@ -82,3 +82,16 @@ describe('helpers', () => {
     expect(filterPlaces(pack.places, { ...EMPTY_FILTER, categories: ['restaurant'], cleanEating: true }).length).toBeGreaterThan(0)
   })
 })
+
+import { sanitizeFilter } from '../src/lib/filters'
+describe('sanitizeFilter', () => {
+  it('discards malformed persisted values', () => {
+    expect(sanitizeFilter({ categories: null })).toEqual({ categories: [], restaurantTags: [], cleanEating: false })
+    expect(sanitizeFilter('x')).toEqual({ categories: [], restaurantTags: [], cleanEating: false })
+    expect(sanitizeFilter({ categories: ['coffee', 'nope', 3], restaurantTags: ['new-michelin', 'x'], cleanEating: 'yes' })).toEqual({
+      categories: ['coffee'],
+      restaurantTags: ['new-michelin'],
+      cleanEating: false,
+    })
+  })
+})

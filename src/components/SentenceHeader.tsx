@@ -47,7 +47,7 @@ function InlineSelect<T extends string | number>({
   )
 }
 
-export function OfflineBadge() {
+export function OfflineBadge({ compact = false }: { compact?: boolean }) {
   const s = useSyncExternalStore(offlineStore.subscribe, offlineStore.get, offlineStore.get)
   let cls = 'border-line bg-paper-2 text-muted'
   let dot = 'bg-muted'
@@ -66,9 +66,9 @@ export function OfflineBadge() {
     dot = 'bg-warn'
   }
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${cls}`} role="status">
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${cls}`} role="status" title={text}>
       <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-      {text}
+      {compact ? <span className="sr-only sm:not-sr-only">{text}</span> : text}
     </span>
   )
 }
@@ -104,12 +104,18 @@ export function SentenceHeader({
       <div className="mx-auto max-w-6xl px-4 lg:px-8">
         {compact ? (
           <div className="flex min-h-12 items-center justify-between gap-3 py-2">
-            <p className="font-display truncate text-lg">
-              <InlineSelect compact label="Destination" value={pack.slug} options={destOptions} onChange={onChangeSlug} render={pack.name} />
-              <span className="text-muted"> · </span>
-              <InlineSelect compact label="Trip length" value={days} options={dayOptions} onChange={onChangeDays} render={`${days} days`} />
-            </p>
-            <OfflineBadge />
+            <div className="font-display flex min-w-0 items-baseline gap-1.5 text-lg">
+              <span className="min-w-0 truncate">
+                <InlineSelect compact label="Destination" value={pack.slug} options={destOptions} onChange={onChangeSlug} render={pack.name} />
+              </span>
+              <span className="shrink-0 text-muted">·</span>
+              <span className="shrink-0">
+                <InlineSelect compact label="Trip length" value={days} options={dayOptions} onChange={onChangeDays} render={`${days} days`} />
+              </span>
+            </div>
+            <span className="shrink-0">
+              <OfflineBadge compact />
+            </span>
           </div>
         ) : (
           <div className="pb-4 pt-5 lg:pb-6 lg:pt-10">

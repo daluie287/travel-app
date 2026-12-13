@@ -39,7 +39,7 @@ describe('selectItinerary', () => {
   it('10 days: pads with flex days before departure', () => {
     const plan = selectItinerary(blocks, 10)
     expect(plan.map((d) => d.key)).toEqual([
-      'arrive', 'opt-a', 'core-a', 'rec-a', 'core-b', 'rec-b', 'opt-b', 'flex-1', 'flex-2', 'depart',
+      'arrive', 'opt-a', 'core-a', 'rec-a', 'core-b', 'rec-b', 'opt-b', 'flex:1', 'flex:2', 'depart',
     ])
     expect(plan.map((d) => d.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     expect(plan[7]).toMatchObject({ flex: true, title: 'Free day / flex' })
@@ -59,8 +59,8 @@ describe('selectItinerary', () => {
     expect(ids(2, bl)).toEqual(['x', 'y'])
   })
   it('works with no arrival/departure blocks and with an empty pack', () => {
-    expect(ids(3, [b('only', 'standard', 'core')])).toEqual(['only', 'flex-1', 'flex-2'])
-    expect(ids(3, [])).toEqual(['flex-1', 'flex-2', 'flex-3'])
+    expect(ids(3, [b('only', 'standard', 'core')])).toEqual(['only', 'flex:1', 'flex:2'])
+    expect(ids(3, [])).toEqual(['flex:1', 'flex:2', 'flex:3'])
   })
   it('1-day trips skip departure', () => {
     expect(ids(1)).toEqual(['arrive'])

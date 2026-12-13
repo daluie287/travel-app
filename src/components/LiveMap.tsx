@@ -11,6 +11,9 @@ import { hasCleanEating } from '../lib/filters'
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
+/** A loading cycle with no successful tile after this long falls back to the schematic. */
+const STALL_MS = 12000
+
 export interface LiveMapProps {
   places: { item: Place; km: number }[]
   homeBase: Hotel
@@ -25,7 +28,7 @@ export interface LiveMapProps {
 /**
  * Leaflet map using circleMarkers + a divIcon for the Home Base, so no default marker images
  * are needed (avoids the classic Vite/Leaflet icon path problem). Tile errors are handled:
- * after repeated failures with no successful tile, we call onTilesFailed() and the parent
+ * after repeated failures (or a stall) with no successful tile in the current loading cycle, we call onTilesFailed() and the parent
  * swaps to the offline schematic.
  */
 export default function LiveMap({ places, homeBase, center, zoom, selectedId, highlightClean, onSelect, onTilesFailed }: LiveMapProps) {
@@ -40,25 +43,42 @@ export default function LiveMap({ places, homeBase, center, zoom, selectedId, hi
     // No initial view: the layers effect below fits the pins first, so no tiles are requested
     // for a throwaway view (avoids aborted tile requests).
     const map = L.map(el.current, { zoomControl: true, attributionControl: true })
+    // Counters are per loading cycle (one pan/zoom = one cycle), so a cached tile from earlier
+    // doesn't disable the fallback when later viewports fail (e.g. patchy in-flight Wi-Fi).
     let loaded = 0
     let errors = 0
     let failed = false
+    let stall: number | undefined
     const tiles = L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19, className: 'atlas-tiles' })
+    const fail = () => {
+      if (failed) return
+      failed = true
+      window.clearTimeout(stall)
+      tiles.remove() // stop requesting more tiles
+      cb.current.onTilesFailed()
+    }
+    tiles.on('loading', () => {
+      loaded = 0
+      errors = 0
+      window.clearTimeout(stall)
+      // A cycle that produces no tile at all within the timeout is treated as stalled.
+      stall = window.setTimeout(() => {
+        if (loaded === 0) fail()
+      }, STALL_MS)
+    })
+    tiles.on('load', () => window.clearTimeout(stall))
     tiles.on('tileload', () => {
       loaded++
     })
     tiles.on('tileerror', () => {
       errors++
-      if (!failed && loaded === 0 && errors >= 3) {
-        failed = true
-        tiles.remove() // stop requesting more tiles
-        cb.current.onTilesFailed()
-      }
+      if (loaded === 0 && errors >= 3) fail()
     })
     tiles.addTo(map)
     layerRef.current = L.layerGroup().addTo(map)
     mapRef.current = map
     return () => {
+      window.clearTimeout(stall)
       map.remove()
       mapRef.current = null
     }

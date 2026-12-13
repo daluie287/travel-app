@@ -187,6 +187,8 @@ export interface SlotItem {
   text: string
   /** Optional reference to a place id or hotel id in this pack. */
   ref?: string
+  /** true = link to the traveller's selected Home Base instead of a fixed hotel. */
+  homeBase?: boolean
 }
 
 export interface ItineraryBlock extends Verifiable {
@@ -210,6 +212,7 @@ export const TRIP_LENGTHS = [3, 5, 7, 10] as const
 export type TripLength = (typeof TRIP_LENGTHS)[number]
 
 export interface DestinationPack extends Verifiable {
+  $schema?: string
   schemaVersion: 1
   slug: string
   name: string

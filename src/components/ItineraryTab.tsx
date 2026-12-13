@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { DestinationPack } from '../types/destination'
+import type { DestinationPack, Hotel } from '../types/destination'
 import { itemKey, selectItinerary, slotEntries } from '../lib/itinerary'
 import { TIER_LABEL } from '../lib/labels'
 import { loadChecked, loadNotes, saveChecked, saveNotes } from '../lib/storage'
@@ -10,20 +10,43 @@ const SLOT_LABEL = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Eveni
 export function ItineraryTab({
   pack,
   days,
+  homeBase,
   onOpen,
   onGoToMap,
 }: {
   pack: DestinationPack
   days: number
+  homeBase: Hotel
   onOpen: (id: string) => void
   onGoToMap: () => void
 }) {
   const plan = useMemo(() => selectItinerary(pack.itinerary.blocks, days), [pack, days])
   const [checked, setChecked] = useState(() => loadChecked(pack.slug, days))
   const [notes, setNotes] = useState(() => loadNotes(pack.slug))
+  const [saveFailed, setSaveFailed] = useState(false)
   const saveTimer = useRef<number | undefined>(undefined)
+  // Latest unsaved text (null = nothing pending), so we can flush on unmount / pagehide / hide.
+  const pending = useRef<string | null>(null)
+  const flushRef = useRef(() => {})
+  flushRef.current = () => {
+    window.clearTimeout(saveTimer.current)
+    if (pending.current === null) return
+    const ok = saveNotes(pack.slug, pending.current)
+    if (ok) pending.current = null
+    setSaveFailed(!ok)
+  }
 
-  useEffect(() => () => window.clearTimeout(saveTimer.current), [])
+  useEffect(() => {
+    const flush = () => flushRef.current()
+    const onVis = () => document.visibilityState === 'hidden' && flush()
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVis)
+      flush()
+    }
+  }, [])
 
   const names = useMemo(() => {
     const m = new Map<string, string>()
@@ -88,7 +111,16 @@ export function ItineraryTab({
                               />
                               <span className={`text-[15px] leading-snug ${checked[key] ? 'text-muted line-through' : ''}`}>{it.text}</span>
                             </label>
-                            {it.ref && names.has(it.ref) && (
+                            {it.homeBase && (
+                              <button
+                                type="button"
+                                onClick={() => onOpen(homeBase.id)}
+                                className="min-h-11 max-w-[45%] shrink-0 truncate rounded-lg px-2 text-right text-sm text-accent underline decoration-accent/40 underline-offset-2"
+                              >
+                                {homeBase.name}
+                              </button>
+                            )}
+                            {!it.homeBase && it.ref && names.has(it.ref) && (
                               <button
                                 type="button"
                                 onClick={() => onOpen(it.ref!)}
@@ -108,16 +140,22 @@ export function ItineraryTab({
         ))}
       </ol>
 
-      <SectionTitle kicker="Saved on this device">Trip notes</SectionTitle>
+      <SectionTitle kicker={saveFailed ? 'Not saved — storage unavailable or full' : 'Saved on this device'}>Trip notes</SectionTitle>
+      {saveFailed && (
+        <p role="alert" className="mb-2 text-sm text-warn">
+          Your notes couldn't be saved on this device. Copy them somewhere safe before closing the app.
+        </p>
+      )}
       <textarea
         value={notes}
         onChange={(e) => {
           const v = e.target.value
           setNotes(v)
+          pending.current = v
           window.clearTimeout(saveTimer.current)
-          saveTimer.current = window.setTimeout(() => saveNotes(pack.slug, v), 250)
+          saveTimer.current = window.setTimeout(() => flushRef.current(), 250)
         }}
-        onBlur={() => saveNotes(pack.slug, notes)}
+        onBlur={() => flushRef.current()}
         rows={6}
         placeholder="Booking refs, restaurant confirmations, who you're meeting…"
         aria-label="Trip notes"

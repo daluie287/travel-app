@@ -82,6 +82,8 @@ export function referentialErrors(pack) {
     }
   }
 
+  if (!isValidTimeZone(pack.timezone)) errors.push(`timezone "${pack.timezone}" is not a valid IANA time zone`)
+
   const b = pack.map.bounds
   if (b.south >= b.north) errors.push('map.bounds south must be < north')
   if (b.west >= b.east) errors.push('map.bounds west must be < east')
@@ -110,6 +112,7 @@ export function referentialErrors(pack) {
     addId(blk.id, `itinerary.blocks[${i}]`)
     for (const [slot, items] of Object.entries(blk.slots)) {
       items.forEach((it, j) => {
+        if (it.homeBase && it.ref) errors.push(`itinerary.blocks[${i}] (${blk.id}).slots.${slot}[${j}] must not set both homeBase and ref`)
         if (it.ref && !refIds.has(it.ref))
           errors.push(`itinerary.blocks[${i}] (${blk.id}).slots.${slot}[${j}] references unknown place/hotel "${it.ref}"`)
       })
@@ -134,6 +137,16 @@ export function referentialErrors(pack) {
   return errors
 }
 
+function isValidTimeZone(tz) {
+  if (typeof tz !== 'string' || !tz.includes('/')) return false
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** Validate one pack. `fileSlug` (file name without .json) is optional. Returns readable error strings. */
 export function validatePack(pack, validateFn, fileSlug) {
   const ok = validateFn(pack)
@@ -147,6 +160,7 @@ export function validatePack(pack, validateFn, fileSlug) {
 export function validateIndex(index, packs) {
   const errors = []
   if (!index || !Array.isArray(index.destinations)) return ['index.json must be { "destinations": [...] }']
+  if (index.destinations.length === 0) errors.push('index.json must list at least one destination')
   const listed = new Set()
   index.destinations.forEach((e, i) => {
     for (const k of ['slug', 'name', 'country', 'file']) {

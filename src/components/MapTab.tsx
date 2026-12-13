@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState, useSyncExternalStore } from 'react'
 import type { DestinationPack, Hotel, PlaceCategory } from '../types/destination'
 import { PLACE_CATEGORIES } from '../types/destination'
-import { EMPTY_FILTER, RESTAURANT_SUBTAGS, filterPlaces, hasCleanEating, sortByDistance, toggle, type PlaceFilter } from '../lib/filters'
+import { EMPTY_FILTER, RESTAURANT_SUBTAGS, filterPlaces, hasCleanEating, sanitizeFilter, sortByDistance, toggle, type PlaceFilter } from '../lib/filters'
 import { formatDistance, formatWalk, walkMinutes } from '../lib/geo'
 import { CATEGORY_COLOR, CATEGORY_LABEL, CATEGORY_SINGULAR, TAG_LABEL } from '../lib/labels'
 import { offlineStore } from '../lib/pwa'
@@ -24,7 +24,7 @@ export function MapTab({
   onOpen: (id: string) => void
   selectedId: string | null
 }) {
-  const [filter, setFilterState] = useState<PlaceFilter>(() => ({ ...EMPTY_FILTER, ...readJson<Partial<PlaceFilter>>('map-filter', {}) }))
+  const [filter, setFilterState] = useState<PlaceFilter>(() => sanitizeFilter(readJson<unknown>('map-filter', EMPTY_FILTER)))
   const setFilter = (f: PlaceFilter) => {
     setFilterState(f)
     writeJson('map-filter', f)

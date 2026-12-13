@@ -37,7 +37,7 @@ const schema = {
     slug: id,
     name: text,
     country: text,
-    timezone: { type: 'string', pattern: '^[A-Za-z_]+/[A-Za-z_]+' },
+    timezone: { type: 'string', pattern: '^[A-Za-z_]+(/[A-Za-z0-9_+-]+)+$', description: 'IANA zone; also checked with Intl in validate-core' },
     currency: { type: 'string', pattern: '^[A-Z]{3}$' },
     summary: text,
     recommendedDays: { $ref: '#/$defs/tripLength' },
@@ -183,8 +183,11 @@ const schema = {
       },
       ['id', 'name', 'category', 'tags', 'neighbourhoodId', 'lat', 'lng', 'description'],
     ),
-    slotItem: plain({ text, ref: id }, ['text']),
-    slot: { type: 'array', items: { $ref: '#/$defs/slotItem' } },
+    slotItem: plain(
+      { text, ref: id, homeBase: { type: 'boolean', description: 'true = links to the traveller\'s selected Home Base (use instead of a hotel ref)' } },
+      ['text'],
+    ),
+    slot: { type: 'array', minItems: 1, items: { $ref: '#/$defs/slotItem' } },
     block: obj(
       {
         id,

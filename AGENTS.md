@@ -124,3 +124,13 @@ public/                  favicon + icons (copied as-is, precached)
 - Mobile first: touch targets ≥ 44px, safe-area insets, 16px inputs (prevents iOS zoom).
 - Do not add network dependencies (CDNs, web fonts, APIs). Fonts are system stacks (Iowan Old Style on iOS).
 - Don't push or add git remotes unless David asks.
+
+## Known follow-ups
+From the Codex review (`docs/codex-review-v1.md`), not yet fixed:
+- **#8** Duplicate lounge ids within one group pass validation; cross-group reuse should use structural (not key-order) equality.
+- **#9** Departure/transit lounge airports aren't checked against origin/intermediate route airports.
+- **#11** Itinerary slot items can't carry their own verification metadata (`SlotItem` should extend `Verifiable`).
+- **#14** Itinerary checkboxes are keyed by position; give slot items stable ids.
+- **#16** Schematic map scale bar and drag maths ignore SVG letterboxing when aspect ratios differ.
+
+Itinerary note: use `"homeBase": true` (not a hotel `ref`) on slot items that mean "your hotel", so they follow the selected Home Base.

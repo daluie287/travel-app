@@ -4,7 +4,7 @@
   "slug": "replace-me",
   "name": "City name",
   "country": "Country",
-  "timezone": "Region/City",
+  "timezone": "Etc/UTC",
   "currency": "XXX",
   "summary": "One or two sentences on why to go and how this pack is angled (loyalty, food, wine, coffee).",
   "recommendedDays": 5,
@@ -113,7 +113,7 @@
     "blocks": [
       { "id": "day-arrival", "title": "Arrive", "kind": "arrival", "priority": "core", "slots": { "evening": [{ "text": "Dinner", "ref": "example-restaurant" }] }, "verified": false },
       { "id": "day-one", "title": "Core day", "kind": "standard", "priority": "core", "order": 10, "slots": { "morning": [{ "text": "Something" }], "evening": [{ "text": "Wine", "ref": "example-wine-bar" }] }, "verified": false },
-      { "id": "day-departure", "title": "Depart", "kind": "departure", "priority": "core", "slots": { "morning": [{ "text": "Late checkout", "ref": "example-ihg-hotel" }] }, "verified": false }
+      { "id": "day-departure", "title": "Depart", "kind": "departure", "priority": "core", "slots": { "morning": [{ "text": "Late checkout", "homeBase": true }] }, "verified": false }
     ]
   },
   "tips": [

@@ -17,8 +17,9 @@ const NEARBY_KM = 2.5
 function initialSelection(): { slug: string; days: TripLength } {
   const fromHash = parseHash(window.location.hash)
   const stored = loadSelection()
-  const slug = [fromHash.slug, stored?.slug, defaultSlug].find((s) => s && getPack(s))!
-  const pack = getPack(slug)!
+  const slug = [fromHash.slug, stored?.slug, defaultSlug].find((s) => s && getPack(s))
+  const pack = slug ? getPack(slug) : undefined
+  if (!slug || !pack) return { slug: '', days: 3 }
   const days = fromHash.days ?? (stored?.slug === slug ? stored.days : undefined) ?? pack.recommendedDays
   return { slug, days }
 }
@@ -28,6 +29,18 @@ function isTab(v: unknown): v is TabId {
 }
 
 export default function App() {
+  if (destinations.length === 0) {
+    return (
+      <main className="mx-auto max-w-xl p-8">
+        <h1 className="font-display text-2xl">No destinations available</h1>
+        <p className="mt-2 text-ink-2">This build contains no destination packs. Add one to destinations/ and rebuild.</p>
+      </main>
+    )
+  }
+  return <Atlas />
+}
+
+function Atlas() {
   const [sel, setSel] = useState(initialSelection)
   const pack = getPack(sel.slug)!
   const [tab, setTabState] = useState<TabId>(() => {
@@ -90,7 +103,16 @@ export default function App() {
 
   return (
     <div className="min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
+      <a
+        href="#main"
+        onClick={(e) => {
+          // Keep the shareable #/slug/days hash: focus main without navigating.
+          e.preventDefault()
+          const m = document.getElementById('main')
+          m?.focus()
+          m?.scrollIntoView()
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
         Skip to plan
       </a>
       <SentenceHeader
@@ -103,11 +125,12 @@ export default function App() {
       />
       <div className="mx-auto flex max-w-6xl gap-8 px-4 pt-5 lg:px-8 lg:pt-8">
         <TabBar variant="side" active={tab} onChange={setTab} />
-        <main id="main" className="bottom-safe-nav min-w-0 flex-1 lg:pb-16">
-          {tab === 'flights' && <FlightsTab pack={pack} />}
-          {tab === 'hotels' && <HotelsTab pack={pack} homeBaseId={homeBaseId} onSetHomeBase={setHomeBase} onOpen={setDetailId} />}
-          {tab === 'map' && <MapTab pack={pack} homeBase={homeBase} onOpen={setDetailId} selectedId={detailId} />}
-          {tab === 'itinerary' && <ItineraryTab key={`${pack.slug}:${sel.days}`} pack={pack} days={sel.days} onOpen={setDetailId} onGoToMap={() => setTab('map')} />}
+        <main id="main" tabIndex={-1} className="bottom-safe-nav min-w-0 flex-1 lg:pb-16">
+          {/* Destination-dependent tabs are keyed by slug so their local state resets on pack change. */}
+          {tab === 'flights' && <FlightsTab key={pack.slug} pack={pack} />}
+          {tab === 'hotels' && <HotelsTab key={pack.slug} pack={pack} homeBaseId={homeBaseId} onSetHomeBase={setHomeBase} onOpen={setDetailId} />}
+          {tab === 'map' && <MapTab key={pack.slug} pack={pack} homeBase={homeBase} onOpen={setDetailId} selectedId={detailId} />}
+          {tab === 'itinerary' && <ItineraryTab key={`${pack.slug}:${sel.days}`} pack={pack} days={sel.days} homeBase={homeBase} onOpen={setDetailId} onGoToMap={() => setTab('map')} />}
           <footer className="mt-12 border-t border-line pt-4 text-xs leading-relaxed text-muted">
             {pack.name} pack · {pack.verified ? 'verified' : 'draft data — verify before relying on it'}. Loyalty benefits are summarised
             generally; always check current program terms.

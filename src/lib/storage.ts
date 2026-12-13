@@ -30,12 +30,14 @@ export function readJson<T>(key: string, fallback: T, store: KV | undefined = de
   }
 }
 
-export function writeJson(key: string, value: unknown, store: KV | undefined = defaultStore()): void {
-  if (!store) return
+/** Returns false when the value could not be persisted (no storage, quota, private mode). */
+export function writeJson(key: string, value: unknown, store: KV | undefined = defaultStore()): boolean {
+  if (!store) return false
   try {
     store.setItem(NS + key, JSON.stringify(value))
+    return true
   } catch {
-    /* quota or private mode: ignore */
+    return false
   }
 }
 
@@ -98,8 +100,8 @@ export function loadNotes(slug: string, store?: KV): string {
   return typeof v === 'string' ? v : ''
 }
 
-export function saveNotes(slug: string, text: string, store?: KV): void {
-  writeJson(keys.notes(slug), text, store ?? defaultStore())
+export function saveNotes(slug: string, text: string, store?: KV): boolean {
+  return writeJson(keys.notes(slug), text, store ?? defaultStore())
 }
 
 /** Parse "#/singapore/7" (or "singapore/7") into a selection. */
