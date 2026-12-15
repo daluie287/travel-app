@@ -419,6 +419,25 @@
             }
           ]
         }
+      },
+      "CDG": {
+        "label": "From Paris (CDG)",
+        "routes": [
+          {
+            "id": "cdg-hkg-cx260",
+            "carriers": ["CX"],
+            "path": ["CDG", "HKG"],
+            "flightNumbers": ["CX 260"],
+            "notes": "David's flight: Tue 22 Dec 2026, departs CDG Terminal 2A at 11:35. Supplied by David; schedule, aircraft, cabin and block time not independently checked. See the CDG airport guide for check-in, lounges and getting there.",
+            "rank": 1,
+            "verified": false
+          }
+        ],
+        "lounges": {
+          "departure": [],
+          "transit": [],
+          "arrival": []
+        }
       }
     },
     "arrivalLounges": [

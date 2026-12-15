@@ -15,3 +15,5 @@ npm run build && npm run preview # production build with service worker
 - For conventions and how to add a destination, see [AGENTS.md](./AGENTS.md).
 
 The five hub packs (Hong Kong, Singapore, New York, San Francisco, Sydney) are **draft seed data**. Every item is marked `verified: false` until someone checks it.
+
+There are 6 destinations. The sixth, **Paris**, is airport-focused: a CDG Terminal 2A departure guide built around Cathay Pacific CX260 to Hong Kong, covering lounges, getting to CDG, the terminal layout, security tips, a leave-by estimate and airport hotels. Open it with `#/cdg/hong-kong/7`. Paris items checked against official sources on 15 Dec 2026 are marked verified; everything else is marked unverified with a note saying what is unconfirmed. Only CX260 CDG → HKG is loaded as a Paris route, so other Paris pairs show "No verified route yet".

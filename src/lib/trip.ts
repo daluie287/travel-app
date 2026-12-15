@@ -147,3 +147,29 @@ export function activeOrigins(pack: DestinationPack, origin: string): string[] {
   const codes = Object.keys(pack.flights.origins)
   return origin === ANY_ORIGIN ? codes : codes.filter((c) => c === origin)
 }
+
+/**
+ * True when the trip has no route to show: a specific origin the pack has no routes from (e.g. CDG → Singapore,
+ * HKG → Paris), or "Any origin" for a pack with no origins at all (Paris). The Flights tab then says
+ * "No verified route yet" instead of substituting routes from another origin. Never true for the 20 hub pairs.
+ */
+export function noVerifiedRoute(pack: DestinationPack, from: string): boolean {
+  if (from === ANY_ORIGIN) return Object.values(pack.flights.origins).every((o) => o.routes.length === 0)
+  return !pack.flights.origins[from]?.routes.length
+}
+
+/**
+ * The pack whose airport guide to show: the origin city's pack if it has one (departing CDG), otherwise the
+ * destination pack if it has one (going to Paris). Undefined for every trip among the five hubs.
+ */
+export function airportGuidePackFor(
+  hubs: Hub[],
+  trip: Trip,
+  getPack: (slug: string) => DestinationPack | undefined,
+): DestinationPack | undefined {
+  const fromSlug = byCode(hubs, trip.from)?.slug
+  const fromPack = fromSlug ? getPack(fromSlug) : undefined
+  if (fromPack?.airportGuide) return fromPack
+  const toPack = getPack(trip.to)
+  return toPack?.airportGuide ? toPack : undefined
+}

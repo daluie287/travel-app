@@ -128,7 +128,33 @@ export function referentialErrors(pack) {
 
   const checkVerified = (item, where) => {
     if (item.verified && !item.verifiedAt) errors.push(`${where} is verified but has no verifiedAt date`)
+    if (item.verified && !item.sources?.length) errors.push(`${where} is verified but has no sources`)
   }
+
+  // Optional airport guide (airport-focused packs such as Paris CDG).
+  const guide = pack.airportGuide
+  if (guide) {
+    if (guide.airport !== pack.flights.destinationAirport)
+      errors.push(`airportGuide.airport ${guide.airport} is not the pack's airport ${pack.flights.destinationAirport}`)
+    checkVerified(guide, 'airportGuide')
+    const guideItem = (it, where) => {
+      addId(it.id, where)
+      checkVerified(it, where)
+      if (!it.verified && !it.note) errors.push(`${where} (${it.id}) is unverified but has no note saying what is unconfirmed`)
+    }
+    ;(guide.corrections ?? []).forEach((it, i) => guideItem(it, `airportGuide.corrections[${i}]`))
+    ;(guide.lounges ?? []).forEach((l, i) => {
+      const where = `airportGuide.lounges[${i}]`
+      addId(l.id, where)
+      checkVerified(l, where)
+      if (l.airport !== guide.airport) errors.push(`${where} airport ${l.airport} is not the guide airport ${guide.airport}`)
+    })
+    guide.sections.forEach((sec, i) => {
+      addId(sec.id, `airportGuide.sections[${i}]`)
+      sec.items.forEach((it, j) => guideItem(it, `airportGuide.sections[${i}].items[${j}]`))
+    })
+  }
+  pack.hotels.forEach((h) => h.rateQuote && checkVerified(h.rateQuote, `${h.id}.rateQuote`))
   checkVerified(pack, '(pack)')
   ;[...pack.hotels, ...pack.places, ...pack.map.neighbourhoods, ...pack.itinerary.blocks, ...pack.tips].forEach((x) =>
     checkVerified(x, x.id),

@@ -4,6 +4,7 @@
     { "slug": "singapore", "name": "Singapore", "country": "Singapore", "file": "singapore.json" },
     { "slug": "new-york", "name": "New York", "country": "United States", "file": "new-york.json" },
     { "slug": "san-francisco", "name": "San Francisco", "country": "United States", "file": "san-francisco.json" },
-    { "slug": "sydney", "name": "Sydney", "country": "Australia", "file": "sydney.json" }
+    { "slug": "sydney", "name": "Sydney", "country": "Australia", "file": "sydney.json" },
+    { "slug": "paris", "name": "Paris", "country": "France", "file": "paris.json" }
   ]
 }

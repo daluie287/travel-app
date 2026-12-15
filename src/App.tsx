@@ -2,11 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Hotel, Place } from './types/destination'
 import { destinations, getPack } from './lib/packs'
 import { loadHomeBase, loadSelection, saveHomeBase, saveSelection, readJson, writeJson } from './lib/storage'
-import { ANY_ORIGIN, effectiveOrigin, formatTripHash, hubsFromPacks, initialTrip, normalizeTrip, parseTripHash, swapTrip, withFrom, withTo, type Trip } from './lib/trip'
+import {
+  ANY_ORIGIN, airportGuidePackFor, effectiveOrigin, formatTripHash, hubsFromPacks, initialTrip, noVerifiedRoute, normalizeTrip, parseTripHash,
+  swapTrip, withFrom, withTo, type Trip,
+} from './lib/trip'
 import { haversineKm } from './lib/geo'
 import { SentenceHeader } from './components/SentenceHeader'
 import { TabBar, type TabId } from './components/TabBar'
-import { FlightsTab, carriersSummary } from './components/FlightsTab'
+import { FlightsTab, carriersSummary, noRouteSummary } from './components/FlightsTab'
 import { HotelsTab } from './components/HotelsTab'
 import { MapTab } from './components/MapTab'
 import { ItineraryTab } from './components/ItineraryTab'
@@ -38,6 +41,9 @@ function Atlas() {
   const [sel, setSel] = useState<Trip>(() => initialTrip(hubs, parseTripHash(hubs, window.location.hash), loadSelection()))
   const pack = getPack(sel.to)!
   const origin = effectiveOrigin(pack, sel.from)
+  // Paris pairs other than CDG → HKG have no route: say so rather than substituting another origin's routes.
+  const noRoute = noVerifiedRoute(pack, sel.from)
+  const guidePack = airportGuidePackFor(hubs, sel, getPack)
   const [tab, setTabState] = useState<TabId>(() => {
     const t = readJson<unknown>('tab', 'flights')
     return isTab(t) ? t : 'flights'
@@ -84,7 +90,7 @@ function Atlas() {
 
   const nearbyCount = pack.places.filter((p) => haversineKm(homeBase, p) <= NEARBY_KM).length
   const summary = [
-    carriersSummary(pack, origin),
+    noRoute ? noRouteSummary(pack, sel.from) : carriersSummary(pack, origin),
     `Stay ${homeBase.name} (Home Base)`,
     `${nearbyCount} pick${nearbyCount === 1 ? '' : 's'} nearby`,
   ]
@@ -123,7 +129,7 @@ function Atlas() {
         <TabBar variant="side" active={tab} onChange={setTab} />
         <main id="main" tabIndex={-1} className="bottom-safe-nav min-w-0 flex-1 lg:pb-16">
           {/* Destination-dependent tabs are keyed by slug so their local state resets on pack change. */}
-          {tab === 'flights' && <FlightsTab key={pack.slug} pack={pack} origin={origin} requestedOrigin={sel.from} />}
+          {tab === 'flights' && <FlightsTab key={pack.slug} pack={pack} origin={origin} requestedOrigin={sel.from} noRoute={noRoute} guidePack={guidePack} />}
           {tab === 'hotels' && <HotelsTab key={pack.slug} pack={pack} homeBaseId={homeBaseId} onSetHomeBase={setHomeBase} onOpen={setDetailId} />}
           {tab === 'map' && <MapTab key={pack.slug} pack={pack} homeBase={homeBase} onOpen={setDetailId} selectedId={detailId} />}
           {tab === 'itinerary' && <ItineraryTab key={`${pack.slug}:${sel.days}`} pack={pack} days={sel.days} homeBase={homeBase} onOpen={setDetailId} onGoToMap={() => setTab('map')} />}

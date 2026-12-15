@@ -5,7 +5,9 @@ This guide is for coding agents (Claude Code, Codex, etc.) and for humans such a
 Travel Atlas is David's personal, mobile-first, **fully offline** travel planner. The top of the page is one sentence:
 "Going from **[Hong Kong ▾]** ⇄ to **[Singapore ▾]** for **[7 days ▾]**". The whole loyalty-aware plan renders below it, covering flights and lounges, hotels, map and local picks, and the itinerary.
 
-Five core hubs are both origins and destinations: Hong Kong (HKG), Singapore (SIN), New York (JFK), San Francisco (SFO) and Sydney (SYD). Every pack has `flights.origins` for the other four, so all 20 ordered From → To pairs are covered (`tests/coverage.test.ts` enforces this).
+Five core hubs are both origins and destinations: Hong Kong (HKG), Singapore (SIN), New York (JFK), San Francisco (SFO) and Sydney (SYD). Every hub pack has `flights.origins` for the other four, so all 20 ordered From → To pairs are covered (`tests/coverage.test.ts` enforces this; `tests/paris.test.ts` checks that all 20 still resolve with no fallback).
+
+There are 6 destinations in total. The sixth is **Paris (CDG)**, an airport-focused pack added by hand beyond the five hubs (more are added only when needed). It is built around departing CDG Terminal 2A on Cathay Pacific CX260 to Hong Kong (Tue 22 Dec 2026, 11:35). See "Airport-focused packs" below.
 
 ## Who it's for (drives product decisions)
 - Qantas Platinum (= oneworld **Emerald**), IHG One Rewards **Diamond Ambassador**, Amex Platinum (Centurion lounges, Priority Pass, FHR / The Hotel Collection).
@@ -35,6 +37,7 @@ destinations/            Data. Bundled at build time via import.meta.glob (offli
   index.json             { destinations: [{ slug, name, country, file }] }, order = picker order
   hong-kong.json, singapore.json, new-york.json, san-francisco.json, sydney.json
                          Draft hub packs (all items verified:false)
+  paris.json             Airport-focused CDG pack with an airportGuide (some items verified 2026-12-15)
   _template.json         Starting point for new packs (not loaded, not validated as a pack)
 scripts/
   validate-core.mjs      Pure validation logic (Ajv + referential checks), shared with tests
@@ -44,7 +47,7 @@ scripts/
 src/
   types/destination.ts   TS mirror of the schema (keep in sync)
   lib/                   Pure, tested logic: trip (From/To), geo, itinerary, filters, storage, packs, labels, pwa
-  components/            UI: SentenceHeader, TabBar, FlightsTab, HotelsTab, MapTab, LiveMap,
+  components/            UI: SentenceHeader, TabBar, FlightsTab, AirportGuide, HotelsTab, MapTab, LiveMap,
                          SchematicMap, ItineraryTab, DetailSheet, ui
 tests/                   Vitest suites
 public/                  favicon + icons (copied as-is, precached)
@@ -54,7 +57,9 @@ public/                  favicon + icons (copied as-is, precached)
 - **Selection (From → To)**: logic lives in `src/lib/trip.ts`. A trip is `{ from, to, days }`: `from` is an origin IATA code or `ALL` ("Any origin"), `to` is a pack slug. Hubs are derived from the packs (each pack's `destinationAirport` is its hub code).
   - On load the app reads the URL hash `#/<from>/<to>/<days>` (e.g. `#/hkg/singapore/7`), then localStorage, then defaults to HKG → Singapore for 7 days. Legacy `#/singapore/7` hashes still work: they assume From = HKG, or SYD when the destination is Hong Kong. Every change is written back to both. Trip lengths are 3, 5, 7 or 10.
   - From never equals To: picking the destination's city as From (or the origin's city as To) swaps them. The ⇄ button swaps From and To; with "Any origin" the destination becomes the origin and the home hub (HKG, or SYD for Hong Kong) becomes the destination.
-  - The Flights & Lounges tab uses the same origin (no separate selector). If a pack lacks the selected origin, it falls back to HKG, then to the pack's first origin, and says so.
+  - Paris is a hub too (code CDG, picker label "Paris (CDG)", last in the list), so `#/cdg/hong-kong/7` is Paris → Hong Kong. There is no `PAR` code.
+  - The Flights & Lounges tab uses the same origin (no separate selector). If the pack has no route from the selected origin (`noVerifiedRoute` in `src/lib/trip.ts`), the tab and the header summary say "No verified X → Y route yet" and show **no substitute routes**. Today that only happens for Paris pairs other than CDG → HKG; it never happens for the 20 hub pairs. (`effectiveOrigin` still guards unknown codes by falling back to HKG, then the pack's first origin.)
+  - **Airport guide**: when From or To is a pack with an `airportGuide` (today only Paris), the Flights tab shows that guide above the routes (`airportGuidePackFor`, origin pack first). It contains corrections, check-in, a leave-by ESTIMATE table, departure lounges, getting there, terminal layout, security and the pack's airport hotels.
 - **Home Base**: stored per destination in localStorage. It defaults to `defaultHomeBaseId`. All distances are measured from it.
 - **Distances**: straight-line haversine. The walk estimate is `km × 1.3 ÷ 4.8 km/h`, rounded up and labelled "≈ walk".
 - **Itinerary selection** (`src/lib/itinerary.ts`, deterministic):
@@ -77,12 +82,13 @@ public/                  favicon + icons (copied as-is, precached)
    - Add `neighbourhoods` with `id`, `name`, `center` and `blurb`.
 4. Fill in `flights`:
    - `destinationAirport`.
-   - `origins.<IATA>` for each of the other hubs (HKG, SIN, JFK, SFO, SYD; never the destination's own airport). Each origin has `routes` (path starts at the origin and ends at the destination) and `lounges.departure|transit|arrival` (`arrival` = lounges at the origin airport when you fly home, e.g. The Arrival at HKG).
+   - `origins.<IATA>` for each of the other hubs (HKG, SIN, JFK, SFO, SYD; never the destination's own airport). Each origin has `routes` (path starts at the origin and ends at the destination) and `lounges.departure|transit|arrival` (`arrival` = lounges at the origin airport when you fly home, e.g. The Arrival at HKG). Never invent a route to fill a gap: `origins` may be `{}` for an airport-focused pack, and a route's `cabin` and `duration` are optional (omit them when unchecked).
    - `arrivalLounges`: lounges at the destination airport.
    - `amexFallback`: only `centurion` or `priority-pass` entries.
    - The same lounge may appear in several groups if the objects are identical.
 5. Fill in `hotels`:
-   - `program` is one of `ihg-diamond-ambassador | amex-fhr | amex-thc | independent`.
+   - `program` is one of `ihg-diamond-ambassador | amex-fhr | amex-thc | independent | other-chain` (`other-chain` = a chain hotel with no IHG/Amex benefit, e.g. Marriott, Hilton, Accor).
+   - Optional `rateQuote: { amount, label, note?, verified }` for a quoted rate, with when it was quoted in `label` (e.g. "quoted 15 Dec for 21–22 Dec").
    - Add `diamondPerks` for IHG and `amexBenefits` for FHR/THC.
    - Set `corporateRateCheck: "Deloitte"` on IHG properties to show the rate-check reminder.
    - Set `defaultHomeBaseId`.
@@ -94,12 +100,21 @@ public/                  favicon + icons (copied as-is, precached)
    - Give each standard block a `priority` and an `order`.
    - `slots.morning|afternoon|evening` items are `{ text, ref? }`. `ref` must be a place id or a hotel id.
 8. Add `tips`.
-9. Add `{ slug, name, country, file }` to `destinations/index.json`. Its order sets the From and To picker order. The default trip is HKG → Singapore (`DEFAULT_FROM` / `DEFAULT_TO` in `src/lib/trip.ts`); if Singapore is missing the first entry is used. A new pack automatically becomes a From hub too, so add an `origins` entry for it to the other packs.
+9. Add `{ slug, name, country, file }` to `destinations/index.json`. Its order sets the From and To picker order. The default trip is HKG → Singapore (`DEFAULT_FROM` / `DEFAULT_TO` in `src/lib/trip.ts`); if Singapore is missing the first entry is used. A new pack automatically becomes a From hub too: add an `origins` entry for it to the other packs **only for routes you actually have** (Paris has one: `CDG` in `hong-kong.json`). Pairs without a route show "No verified route yet".
 10. Run `npm run validate:destinations`, fix everything it reports, then run `npm test && npm run build`.
 
+## Airport-focused packs (Paris CDG)
+- `destinations/paris.json` is the example. It has hotels (airport hotels only) but `places: []`, `itinerary.blocks: []`, `tips: []`, `flights.origins: {}`, `arrivalLounges: []` and `amexFallback: []`. The Map and Itinerary tabs show a short empty-state note for it.
+- Its optional `airportGuide` block holds `airport`, `title`, `summary`, `corrections[]`, `lounges[]` (departure lounges only), `leaveBy` and `sections[]`. Each section has a `kind` (`check-in | lounges | getting-there | terminal | security | hotels`), a `title` and `items[]` of `{ id, title, body, note?, verified, verifiedAt?, sources? }`. The lounges section also renders `airportGuide.lounges`, and the hotels section renders the pack's `hotels`.
+- `leaveBy` is always an estimate: the schema forces `verified: false` and the UI labels it ESTIMATE. List its inputs.
+- **No arrival lounges for Paris.** Don't add any to `paris.json` or to `origins.CDG.lounges.arrival` in other packs. CDG departure lounges live only in the guide, so `hong-kong.json` → `origins.CDG.lounges` is empty.
+- Only real routes: CX260 CDG → HKG (`hong-kong.json`, carrier CX, flight from David, `verified: false`). Don't invent other routes to or from Paris.
+- Data comes only from the research notes (`travel-app-research/CDG_FACTS.md`, 15 Dec 2026). Don't hardcode personal addresses; use area wording ("Left Bank / Montparnasse area"). Map pins in the Paris pack are approximate area placements, and the neighbourhood blurbs say so.
+
 ## Verified-field conventions
-- The pack and **every item** (neighbourhoods, routes, lounges, hotels, places, blocks, tips) carry `verified: boolean`, plus optional `verifiedAt` (`YYYY-MM-DD`) and `sources` (URLs).
-- Set `verified: true` only after checking against current primary sources. When you do, **`verifiedAt` is required** (the validator enforces this). Add the URLs to `sources`.
+- The pack and **every item** (neighbourhoods, routes, lounges, hotels, places, blocks, tips, guide items, rate quotes) carry `verified: boolean`, plus optional `verifiedAt` (`YYYY-MM-DD`) and `sources` (URLs).
+- Set `verified: true` only after checking against current primary sources (the airline, airport, transport operator or hotel's own site). When you do, **`verifiedAt` and at least one `sources` URL are required** (the validator enforces both). Secondary sites, search-excerpt-only official pages, estimates and anything supplied without a source stay `verified: false`.
+- In an `airportGuide`, every unverified item (and correction) must have a `note` that says what is unconfirmed (enforced). Unverified lounges and hotels say it in `notes`.
 - The UI shows a subtle "Draft — unverified" pill, or "Verified 13 Dec 2026".
 - Don't state Michelin status, lounge access rules or loyalty benefits as fact in draft data. Phrase IHG and Amex perks generally ("per IHG terms").
 
@@ -110,13 +125,14 @@ public/                  favicon + icons (copied as-is, precached)
   - coordinates fall inside the bounds;
   - route paths start at the origin and end at the destination, and no origin equals the destination airport;
   - the Amex fallback contains only Centurion or Priority Pass lounges;
-  - verified items have `verifiedAt`;
+  - verified items have `verifiedAt` and at least one source;
+  - airport guides: guide airport = pack airport, guide lounge airports match, ids are unique across the pack, and unverified guide items have a `note`;
   - there is at most one arrival block and one departure block;
   - slugs match file names, and `index.json` matches the files on disk.
 - To change the schema:
   1. Edit `scripts/build-schema.mjs` and run it.
   2. Update `src/types/destination.ts`.
-  3. Update `_template.json` and the existing packs.
+  3. Update `_template.json` and the existing packs. (`airportGuide` and `rateQuote` are optional and not in the template; copy them from `paris.json`.)
   4. Run the tests.
 
 ## Deploying to GitHub Pages

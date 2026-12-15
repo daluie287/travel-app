@@ -9,6 +9,7 @@ const PROGRAM_TONE: Record<Hotel['program'], string> = {
   'amex-fhr': 'border-accent bg-accent text-paper',
   'amex-thc': 'border-accent/50 bg-accent-soft text-accent-ink',
   independent: 'border-line bg-paper-2 text-ink-2',
+  'other-chain': 'border-line bg-paper-2 text-ink-2',
 }
 
 function HotelCard({
@@ -48,6 +49,16 @@ function HotelCard({
         {hotel.priceLevel ? ` · ${priceLabel(hotel.priceLevel)}` : ''}
         {hotel.address ? ` · ${hotel.address}` : ''}
       </div>
+      {hotel.rateQuote && (
+        <p className="mt-1 text-sm text-ink-2">
+          <span className="font-semibold tabular-nums text-ink">{hotel.rateQuote.amount}</span>
+          <span className="text-muted">
+            {' '}
+            · {hotel.rateQuote.label}
+            {hotel.rateQuote.verified ? '' : ' · not rechecked'}
+          </span>
+        </p>
+      )}
       {hotel.diamondPerks?.length ? (
         <div className="mt-3">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">Diamond Ambassador perks</div>

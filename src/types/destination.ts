@@ -48,9 +48,10 @@ export interface Route extends Verifiable {
   /** IATA airport codes in order, origin first and destination last. */
   path: string[]
   flightNumbers?: string[]
-  cabin: Cabin
-  /** Human-readable typical block time, e.g. "3h 50m" or "≈ 11h incl. connection". */
-  duration: string
+  /** Omit when not known (never guess). */
+  cabin?: Cabin
+  /** Human-readable typical block time, e.g. "3h 50m" or "≈ 11h incl. connection". Omit when unchecked. */
+  duration?: string
   frequency?: string
   awardNotes?: string
   statusEarnNote?: string
@@ -90,7 +91,10 @@ export interface Origin {
 export interface Flights {
   /** Destination airport IATA code, e.g. "SIN". */
   destinationAirport: string
-  /** Keyed by origin IATA hub code (HKG, SIN, JFK, SFO, SYD); never the destination airport itself. */
+  /**
+   * Keyed by origin IATA hub code (HKG, SIN, JFK, SFO, SYD); never the destination airport itself.
+   * May be empty for airport-focused packs with no verified inbound route (Paris).
+   */
   origins: Record<string, Origin>
   /** Lounges at the destination airport, shared by every origin (arrival and return departure). */
   arrivalLounges: Lounge[]
@@ -99,7 +103,8 @@ export interface Flights {
   notes?: string
 }
 
-export const HOTEL_PROGRAMS = ['ihg-diamond-ambassador', 'amex-fhr', 'amex-thc', 'independent'] as const
+/** `other-chain` = a chain hotel with no IHG or Amex benefit (e.g. Marriott, Hilton, Accor). */
+export const HOTEL_PROGRAMS = ['ihg-diamond-ambassador', 'amex-fhr', 'amex-thc', 'independent', 'other-chain'] as const
 export type HotelProgram = (typeof HOTEL_PROGRAMS)[number]
 
 export interface Hotel extends Verifiable {
@@ -118,9 +123,19 @@ export interface Hotel extends Verifiable {
   amexBenefits?: string[]
   /** If set, show a "<value> corporate rate check" reminder, e.g. "Deloitte". */
   corporateRateCheck?: string
+  /** A quoted nightly rate with when/for which dates it was quoted. */
+  rateQuote?: RateQuote
   notes?: string
   googleMapsQuery?: string
   placeId?: string
+}
+
+export interface RateQuote extends Verifiable {
+  /** e.g. "€131". */
+  amount: string
+  /** e.g. "quoted 15 Dec for 21–22 Dec". */
+  label: string
+  note?: string
 }
 
 export const PLACE_CATEGORIES = ['restaurant', 'wine-bar', 'coffee', 'gym-pool', 'activity'] as const
@@ -208,6 +223,46 @@ export interface Tip extends Verifiable {
   body: string
 }
 
+/** One fact in an airport guide. When `verified` is false, `note` says what is unconfirmed. */
+export interface GuideItem extends Verifiable {
+  id: string
+  title: string
+  body: string
+  note?: string
+}
+
+export const GUIDE_SECTION_KINDS = ['check-in', 'lounges', 'getting-there', 'terminal', 'security', 'hotels'] as const
+export type GuideSectionKind = (typeof GUIDE_SECTION_KINDS)[number]
+
+export interface GuideSection {
+  id: string
+  kind: GuideSectionKind
+  title: string
+  items: GuideItem[]
+}
+
+/** Suggested leave-by times. Always an estimate (verified is always false). */
+export interface LeaveBy extends Verifiable {
+  verified: false
+  title: string
+  flight: string
+  inputs: string[]
+  rows: { mode: string; leaveBy: string; arriveBy?: string; basis: string }[]
+  note?: string
+}
+
+/** Optional departure-airport guide for airport-focused packs (Paris CDG). */
+export interface AirportGuide extends Verifiable {
+  airport: string
+  title: string
+  summary: string
+  corrections?: GuideItem[]
+  /** Departure lounges at this airport (never arrival lounges). */
+  lounges?: Lounge[]
+  leaveBy?: LeaveBy
+  sections: GuideSection[]
+}
+
 export const TRIP_LENGTHS = [3, 5, 7, 10] as const
 export type TripLength = (typeof TRIP_LENGTHS)[number]
 
@@ -228,6 +283,7 @@ export interface DestinationPack extends Verifiable {
   places: Place[]
   itinerary: { blocks: ItineraryBlock[] }
   tips: Tip[]
+  airportGuide?: AirportGuide
 }
 
 export interface DestinationIndexEntry {

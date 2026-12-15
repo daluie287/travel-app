@@ -49,6 +49,7 @@ const schema = {
     places: { type: 'array', items: { $ref: '#/$defs/place' } },
     itinerary: plain({ blocks: { type: 'array', items: { $ref: '#/$defs/block' } } }, ['blocks']),
     tips: { type: 'array', items: { $ref: '#/$defs/tip' } },
+    airportGuide: { $ref: '#/$defs/airportGuide' },
   },
   $defs: {
     tripLength: { enum: [3, 5, 7, 10] },
@@ -79,15 +80,15 @@ const schema = {
         carriers: { type: 'array', minItems: 1, items: iata },
         path: { type: 'array', minItems: 2, items: airport },
         flightNumbers: { type: 'array', items: { type: 'string', pattern: '^[A-Z0-9]{2}\\s?\\d{1,4}$' } },
-        cabin: { enum: ['first', 'business', 'premium-economy', 'economy'] },
-        duration: text,
+        cabin: { enum: ['first', 'business', 'premium-economy', 'economy'], description: 'Optional: omit when not known (never guess)' },
+        duration: { ...text, description: 'Optional: omit when the block time has not been checked' },
         frequency: text,
         awardNotes: text,
         statusEarnNote: text,
         notes: text,
         rank: { type: 'integer', minimum: 0 },
       },
-      ['id', 'carriers', 'path', 'cabin', 'duration'],
+      ['id', 'carriers', 'path'],
     ),
     lounge: obj(
       {
@@ -121,8 +122,7 @@ const schema = {
           destinationAirport: airport,
           origins: {
             type: 'object',
-            minProperties: 1,
-            description: 'Keyed by origin IATA hub code (e.g. HKG, SIN, JFK, SFO, SYD). Must not include the destination airport (checked in validate-core).',
+            description: 'Keyed by origin IATA hub code (e.g. HKG, SIN, JFK, SFO, SYD). Must not include the destination airport (checked in validate-core). May be empty for airport-focused packs with no verified inbound route (e.g. Paris).',
             propertyNames: { pattern: '^[A-Z]{3}$' },
             additionalProperties: { $ref: '#/$defs/origin' },
           },
@@ -138,7 +138,7 @@ const schema = {
         id,
         name: text,
         brand: text,
-        program: { enum: ['ihg-diamond-ambassador', 'amex-fhr', 'amex-thc', 'independent'] },
+        program: { enum: ['ihg-diamond-ambassador', 'amex-fhr', 'amex-thc', 'independent', 'other-chain'] },
         neighbourhoodId: id,
         lat: { type: 'number' },
         lng: { type: 'number' },
@@ -147,11 +147,16 @@ const schema = {
         diamondPerks: { type: 'array', items: text },
         amexBenefits: { type: 'array', items: text },
         corporateRateCheck: text,
+        rateQuote: { $ref: '#/$defs/rateQuote' },
         notes: text,
         googleMapsQuery: text,
         placeId: text,
       },
       ['id', 'name', 'program', 'neighbourhoodId', 'lat', 'lng'],
+    ),
+    rateQuote: obj(
+      { amount: text, label: { ...text, description: 'When/for which dates it was quoted, e.g. "quoted 15 Dec for 21–22 Dec"' }, note: text },
+      ['amount', 'label'],
     ),
     place: obj(
       {
@@ -205,8 +210,48 @@ const schema = {
       ['id', 'title', 'kind', 'priority', 'slots'],
     ),
     tip: obj({ id, title: text, body: text }, ['id', 'title', 'body']),
+    // Optional airport guide (e.g. Paris CDG). Items left unverified must say what is unconfirmed in `note` (validate-core).
+    guideItem: obj({ id, title: text, body: text, note: { ...text, description: 'What is unconfirmed (required when verified is false)' } }, ['id', 'title', 'body']),
+    guideSection: plain(
+      {
+        id,
+        kind: { enum: ['check-in', 'lounges', 'getting-there', 'terminal', 'security', 'hotels'] },
+        title: text,
+        items: { type: 'array', items: { $ref: '#/$defs/guideItem' } },
+      },
+      ['id', 'kind', 'title', 'items'],
+    ),
+    leaveBy: obj(
+      {
+        title: text,
+        flight: text,
+        inputs: { type: 'array', minItems: 1, items: text },
+        rows: {
+          type: 'array',
+          minItems: 1,
+          items: plain({ mode: text, leaveBy: text, arriveBy: text, basis: text }, ['mode', 'leaveBy', 'basis']),
+        },
+        note: text,
+      },
+      ['title', 'flight', 'inputs', 'rows'],
+    ),
+    airportGuide: obj(
+      {
+        airport,
+        title: text,
+        summary: text,
+        corrections: { type: 'array', items: { $ref: '#/$defs/guideItem' } },
+        lounges: { $ref: '#/$defs/lounges' },
+        leaveBy: { $ref: '#/$defs/leaveBy' },
+        sections: { type: 'array', minItems: 1, items: { $ref: '#/$defs/guideSection' } },
+      },
+      ['airport', 'title', 'summary', 'sections'],
+    ),
   },
 }
+
+// A leave-by table is always an estimate: it can never be marked verified.
+schema.$defs.leaveBy.properties.verified = { const: false, description: 'Leave-by times are estimates; always false' }
 
 writeFileSync(new URL('../destinations/schema.json', import.meta.url), JSON.stringify(schema, null, 2) + '\n')
 console.log('wrote destinations/schema.json')

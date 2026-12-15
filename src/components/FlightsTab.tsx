@@ -1,7 +1,8 @@
 import type { DestinationPack, Lounge, Route } from '../types/destination'
-import { ACCESS_LABEL, CABIN_LABEL } from '../lib/labels'
+import { CABIN_LABEL } from '../lib/labels'
 import { ANY_ORIGIN, activeOrigins } from '../lib/trip'
-import { Card, SectionTitle, Tag, VerifiedPill } from './ui'
+import { AirportGuide } from './AirportGuide'
+import { Card, LoungeRow, SectionTitle, Tag, VerifiedPill } from './ui'
 
 const ACCESS_ORDER = { first: 0, emerald: 1, business: 2, other: 3, centurion: 4, 'priority-pass': 5 } as const
 
@@ -24,6 +25,12 @@ export function carriersSummary(pack: DestinationPack, origin: string): string {
   return `Fly ${carriers.join('/') || 'oneworld'} from ${from} to ${pack.flights.destinationAirport}`
 }
 
+/** e.g. "No verified CDG → SIN route yet" (or "No verified route to CDG yet" with "Any origin"). */
+export function noRouteSummary(pack: DestinationPack, requestedOrigin: string): string {
+  const dest = pack.flights.destinationAirport
+  return requestedOrigin === ANY_ORIGIN ? `No verified route to ${dest} yet` : `No verified ${requestedOrigin} → ${dest} route yet`
+}
+
 function RouteCard({ route }: { route: Route }) {
   return (
     <Card>
@@ -38,8 +45,8 @@ function RouteCard({ route }: { route: Route }) {
                 {c}
               </Tag>
             ))}
-            <Tag tone="accent">{CABIN_LABEL[route.cabin]}</Tag>
-            <span>{route.duration}</span>
+            {route.cabin && <Tag tone="accent">{CABIN_LABEL[route.cabin]}</Tag>}
+            {route.duration && <span>{route.duration}</span>}
             {route.frequency && <span className="text-muted">· {route.frequency}</span>}
           </div>
         </div>
@@ -70,24 +77,6 @@ function RouteCard({ route }: { route: Route }) {
   )
 }
 
-function LoungeRow({ l }: { l: Lounge }) {
-  const fallback = l.accessBasis === 'centurion' || l.accessBasis === 'priority-pass'
-  return (
-    <li className="flex items-start justify-between gap-3 border-b border-line/70 py-3 last:border-0">
-      <div className="min-w-0">
-        <div className="font-medium leading-snug">{l.name}</div>
-        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-          <Tag tone="ink">{l.airport}</Tag>
-          <Tag tone={fallback ? 'plain' : 'accent'}>{ACCESS_LABEL[l.accessBasis]}</Tag>
-          {[l.terminal, l.location].filter(Boolean).join(' · ')}
-        </div>
-        {(l.accessNote || l.notes) && <p className="mt-1 text-sm leading-snug text-ink-2">{[l.accessNote, l.notes].filter(Boolean).join(' ')}</p>}
-      </div>
-      <VerifiedPill item={l} />
-    </li>
-  )
-}
-
 function LoungeGroup({ title, lounges }: { title: string; lounges: Lounge[] }) {
   if (!lounges.length) return null
   const sorted = [...lounges].sort((a, b) => ACCESS_ORDER[a.accessBasis] - ACCESS_ORDER[b.accessBasis])
@@ -111,8 +100,22 @@ function uniqueById(ls: Lounge[]): Lounge[] {
 /**
  * `origin` is the effective origin from the trip sentence (one source of truth, see src/lib/trip.ts):
  * an IATA code the pack has, or ANY_ORIGIN for every origin.
+ * `noRoute` (noVerifiedRoute): show "No verified route yet" and no substitute routes.
+ * `guidePack`: a pack with an airport guide for this trip (Paris CDG), shown above the routes.
  */
-export function FlightsTab({ pack, origin, requestedOrigin }: { pack: DestinationPack; origin: string; requestedOrigin: string }) {
+export function FlightsTab({
+  pack,
+  origin,
+  requestedOrigin,
+  noRoute,
+  guidePack,
+}: {
+  pack: DestinationPack
+  origin: string
+  requestedOrigin: string
+  noRoute: boolean
+  guidePack?: DestinationPack
+}) {
   const active = activeOrigins(pack, origin)
   const dest = pack.flights.destinationAirport
 
@@ -126,57 +129,73 @@ export function FlightsTab({ pack, origin, requestedOrigin }: { pack: Destinatio
     <div>
       <p className="text-sm text-ink-2">
         <span className="font-display text-lg text-ink">
-          {origin === ANY_ORIGIN ? `Every hub → ${dest}` : `${origin} → ${dest}`}
+          {(noRoute ? requestedOrigin : origin) === ANY_ORIGIN ? `Every hub → ${dest}` : `${noRoute ? requestedOrigin : origin} → ${dest}`}
         </span>
         <span className="text-muted"> · change From / To in the sentence above</span>
       </p>
-      {requestedOrigin !== origin && (
-        <p className="mt-1 text-sm text-warn">
-          No {requestedOrigin} routes in this pack yet; showing {origin === ANY_ORIGIN ? 'every origin' : `from ${origin}`}.
-        </p>
+      {noRoute && (
+        <Card className="mt-3 border-dashed bg-paper">
+          <p className="font-medium">{noRouteSummary(pack, requestedOrigin)}</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">
+            Routes are only added once checked, so none are shown here (not even substitutes).
+            {guidePack?.airportGuide && ` The ${guidePack.airportGuide.airport} airport guide below still applies.`}
+          </p>
+        </Card>
       )}
 
-      <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section>
-          <SectionTitle kicker="oneworld Emerald">Best routes</SectionTitle>
-          {active.map((c) => (
-            <div key={c} className="mb-6">
-              {active.length > 1 && <h3 className="mb-2 font-display text-lg text-ink-2">{pack.flights.origins[c].label}</h3>}
-              <div className="space-y-3">
-                {sortedRoutes(pack.flights.origins[c].routes).map((r) => (
-                  <RouteCard key={r.id} route={r} />
-                ))}
-              </div>
-            </div>
-          ))}
-          {pack.flights.notes && <p className="text-sm leading-relaxed text-muted">{pack.flights.notes}</p>}
-        </section>
+      {guidePack && <AirportGuide pack={guidePack} />}
 
-        <section>
-          <SectionTitle kicker="Emerald first">Lounges</SectionTitle>
-          <Card>
-            <LoungeGroup title="Departure" lounges={departure} />
-            <LoungeGroup title="Transit" lounges={transit} />
-            <LoungeGroup title={`Arrival · ${dest} & return`} lounges={arrival} />
-          </Card>
-          {fallback.length > 0 && (
-            <>
-              <h3 className="mb-2 mt-6 flex items-center gap-2 font-display text-lg text-ink-2">
-                Amex Platinum fallback
-                <span className="rounded-full border border-line px-2 py-0.5 font-sans text-[11px] font-medium text-muted">Fallback only</span>
-              </h3>
-              <Card className="border-dashed bg-paper">
-                <p className="mb-1 text-sm text-muted">Use only if oneworld lounges are full, closed, or you are flying a non-oneworld carrier.</p>
-                <ul>
-                  {fallback.map((l) => (
-                    <LoungeRow key={l.id} l={l} />
+      {!noRoute && (
+        <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <section>
+            <SectionTitle kicker="oneworld Emerald">Best routes</SectionTitle>
+            {active.map((c) => (
+              <div key={c} className="mb-6">
+                {active.length > 1 && <h3 className="mb-2 font-display text-lg text-ink-2">{pack.flights.origins[c].label}</h3>}
+                <div className="space-y-3">
+                  {sortedRoutes(pack.flights.origins[c].routes).map((r) => (
+                    <RouteCard key={r.id} route={r} />
                   ))}
-                </ul>
-              </Card>
-            </>
-          )}
-        </section>
-      </div>
+                </div>
+              </div>
+            ))}
+            {pack.flights.notes && <p className="text-sm leading-relaxed text-muted">{pack.flights.notes}</p>}
+          </section>
+
+          <section>
+            <SectionTitle kicker="Emerald first">Lounges</SectionTitle>
+            <Card>
+              {departure.length === 0 && guidePack?.airportGuide && (
+                <p className="mb-3 text-sm text-ink-2">
+                  Departure lounges at {guidePack.airportGuide.airport}: see the airport guide above.
+                </p>
+              )}
+              <LoungeGroup title="Departure" lounges={departure} />
+              <LoungeGroup title="Transit" lounges={transit} />
+              <LoungeGroup title={`Arrival · ${dest} & return`} lounges={arrival} />
+              {departure.length + transit.length + arrival.length === 0 && !guidePack?.airportGuide && (
+                <p className="text-sm text-muted">No lounges listed for this trip yet.</p>
+              )}
+            </Card>
+            {fallback.length > 0 && (
+              <>
+                <h3 className="mb-2 mt-6 flex items-center gap-2 font-display text-lg text-ink-2">
+                  Amex Platinum fallback
+                  <span className="rounded-full border border-line px-2 py-0.5 font-sans text-[11px] font-medium text-muted">Fallback only</span>
+                </h3>
+                <Card className="border-dashed bg-paper">
+                  <p className="mb-1 text-sm text-muted">Use only if oneworld lounges are full, closed, or you are flying a non-oneworld carrier.</p>
+                  <ul>
+                    {fallback.map((l) => (
+                      <LoungeRow key={l.id} l={l} />
+                    ))}
+                  </ul>
+                </Card>
+              </>
+            )}
+          </section>
+        </div>
+      )}
 
       {pack.tips.length > 0 && (
         <section className="mt-8">

@@ -12,3 +12,4 @@ npm run validate:destinations && npm test && npm run build
 - Pure logic lives in `src/lib/` and is tested in `tests/`.
 - Keep the app offline-first: no CDNs, no API keys, no web fonts.
 - Seed data is draft. Never flip `verified` to true without `verifiedAt` and `sources`.
+- 6 destinations: the five hubs (HKG, SIN, JFK, SFO, SYD) plus airport-focused Paris (CDG, `airportGuide`). Never add arrival lounges or invented routes for Paris; see "Airport-focused packs" in AGENTS.md.

@@ -118,6 +118,9 @@
       "items": {
         "$ref": "#/$defs/tip"
       }
+    },
+    "airportGuide": {
+      "$ref": "#/$defs/airportGuide"
     }
   },
   "$defs": {
@@ -270,8 +273,6 @@
         "id",
         "carriers",
         "path",
-        "cabin",
-        "duration",
         "verified"
       ],
       "properties": {
@@ -309,11 +310,13 @@
             "business",
             "premium-economy",
             "economy"
-          ]
+          ],
+          "description": "Optional: omit when not known (never guess)"
         },
         "duration": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Optional: omit when the block time has not been checked"
         },
         "frequency": {
           "type": "string",
@@ -486,8 +489,7 @@
         },
         "origins": {
           "type": "object",
-          "minProperties": 1,
-          "description": "Keyed by origin IATA hub code (e.g. HKG, SIN, JFK, SFO, SYD). Must not include the destination airport (checked in validate-core).",
+          "description": "Keyed by origin IATA hub code (e.g. HKG, SIN, JFK, SFO, SYD). Must not include the destination airport (checked in validate-core). May be empty for airport-focused packs with no verified inbound route (e.g. Paris).",
           "propertyNames": {
             "pattern": "^[A-Z]{3}$"
           },
@@ -538,7 +540,8 @@
             "ihg-diamond-ambassador",
             "amex-fhr",
             "amex-thc",
-            "independent"
+            "independent",
+            "other-chain"
           ]
         },
         "neighbourhoodId": {
@@ -577,6 +580,9 @@
           "type": "string",
           "minLength": 1
         },
+        "rateQuote": {
+          "$ref": "#/$defs/rateQuote"
+        },
         "notes": {
           "type": "string",
           "minLength": 1
@@ -586,6 +592,45 @@
           "minLength": 1
         },
         "placeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "rateQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "label",
+        "verified"
+      ],
+      "properties": {
+        "amount": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When/for which dates it was quoted, e.g. \"quoted 15 Dec for 21–22 Dec\""
+        },
+        "note": {
           "type": "string",
           "minLength": 1
         },
@@ -872,6 +917,226 @@
         "body": {
           "type": "string",
           "minLength": 1
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "guideItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "body",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is unconfirmed (required when verified is false)"
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "true only once a human/agent has checked this against sources"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "guideSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case id, unique within the pack"
+        },
+        "kind": {
+          "enum": [
+            "check-in",
+            "lounges",
+            "getting-there",
+            "terminal",
+            "security",
+            "hotels"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/guideItem"
+          }
+        }
+      }
+    },
+    "leaveBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "flight",
+        "inputs",
+        "rows",
+        "verified"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flight": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "leaveBy",
+              "basis"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "leaveBy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arriveBy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "const": false,
+          "description": "Leave-by times are estimates; always false"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "airportGuide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airport",
+        "title",
+        "summary",
+        "sections",
+        "verified"
+      ],
+      "properties": {
+        "airport": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/guideItem"
+          }
+        },
+        "lounges": {
+          "$ref": "#/$defs/lounges"
+        },
+        "leaveBy": {
+          "$ref": "#/$defs/leaveBy"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/guideSection"
+          }
         },
         "verified": {
           "type": "boolean",

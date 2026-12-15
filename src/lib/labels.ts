@@ -58,6 +58,7 @@ export const PROGRAM_LABEL: Record<HotelProgram, string> = {
   'amex-fhr': 'Amex FHR',
   'amex-thc': 'Amex The Hotel Collection',
   independent: 'Independent',
+  'other-chain': 'Other chain · no IHG/Amex perks',
 }
 
 export const ACCESS_LABEL: Record<AccessBasis, string> = {

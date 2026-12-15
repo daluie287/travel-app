@@ -113,7 +113,13 @@ export function MapTab({
       <h2 className="mb-2 mt-6 font-display text-xl">
         {sorted.length} place{sorted.length === 1 ? '' : 's'} <span className="text-muted">by distance from {homeBase.name}</span>
       </h2>
-      {sorted.length === 0 && <p className="text-sm text-muted">Nothing matches these filters.</p>}
+      {sorted.length === 0 && (
+        <p className="text-sm text-muted">
+          {pack.places.length === 0
+            ? `No local picks in the ${pack.name} pack${pack.airportGuide ? ' (airport-focused; hotels are on the Hotels tab)' : ''}.`
+            : 'Nothing matches these filters.'}
+        </p>
+      )}
       <ul className="divide-y divide-line/70 overflow-hidden rounded-2xl border border-line bg-card lg:grid lg:grid-cols-2 lg:divide-y-0">
         {sorted.map(({ item: p, km }) => (
           <li key={p.id} className="lg:border-b lg:border-line/70 lg:odd:border-r">

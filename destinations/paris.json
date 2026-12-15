@@ -1,0 +1,690 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "slug": "paris",
+  "name": "Paris",
+  "country": "France",
+  "timezone": "Europe/Paris",
+  "currency": "EUR",
+  "summary": "An airport-focused pack for leaving Paris from Charles de Gaulle Terminal 2A, built around Cathay Pacific CX260 to Hong Kong. It covers lounges, getting to CDG, the terminal layout, security and airport hotels only. It is not a city guide.",
+  "recommendedDays": 3,
+  "verified": false,
+  "sources": [
+    "https://www.cathaypacific.com/cx/en_HK/destinations/airports/charles-de-gaulle-airport.html",
+    "https://www.cathaypacific.com/cx/en_HK/destinations/lounges/paris-cdg/cathay-pacific-lounge.html",
+    "https://www.qantas.com/en-gb/at-the-airport/lounges/locations/paris-partner",
+    "https://www.aa.com/web/i18n/travelInformation/airportAmenities/cdg-club.html",
+    "https://www.ratp.fr/en/titres-et-tarifs/ticket-paris-region-aeroports"
+  ],
+  "map": {
+    "center": {
+      "lat": 49.009,
+      "lng": 2.545
+    },
+    "zoom": 13,
+    "bounds": {
+      "south": 48.995,
+      "west": 2.5,
+      "north": 49.025,
+      "east": 2.585
+    },
+    "neighbourhoods": [
+      {
+        "id": "terminal-2",
+        "name": "Terminal 2",
+        "center": {
+          "lat": 49.004,
+          "lng": 2.571
+        },
+        "blurb": "CDG Terminal 2 (2A–2G) and the Aéroport CDG 2 TGV/RER station. Map pins in this pack are approximate placements, not surveyed coordinates.",
+        "verified": false
+      },
+      {
+        "id": "roissypole",
+        "name": "Terminal 3 / Roissypôle",
+        "center": {
+          "lat": 49.0125,
+          "lng": 2.56
+        },
+        "blurb": "Hotels by Terminal 3, Roissypôle and the CDGVAL stops. The free CDGVAL links them to Terminal 2. Pins are approximate.",
+        "verified": false
+      },
+      {
+        "id": "roissy-village",
+        "name": "Roissy-en-France",
+        "center": {
+          "lat": 49.005,
+          "lng": 2.515
+        },
+        "blurb": "Village west of the airport. Hotels here reach Terminal 2 by hotel shuttle (free at Holiday Inn, paid at Marriott). Pins are approximate.",
+        "verified": false
+      }
+    ]
+  },
+  "flights": {
+    "destinationAirport": "CDG",
+    "origins": {},
+    "arrivalLounges": [],
+    "amexFallback": [],
+    "notes": "No inbound routes to Paris are loaded: routes are added only once checked. The only Paris route in the app is CX260 CDG → HKG, in the Hong Kong pack."
+  },
+  "hotels": [
+    {
+      "id": "holiday-inn-paris-cdg",
+      "name": "Holiday Inn Paris CDG Airport",
+      "brand": "Holiday Inn",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "roissy-village",
+      "lat": 49.0047,
+      "lng": 2.5128,
+      "address": "61 rue Houdart, 95700 Roissy-en-France",
+      "diamondPerks": [
+        "IHG brand: Diamond Ambassador benefits apply per IHG terms"
+      ],
+      "corporateRateCheck": "Deloitte",
+      "rateQuote": {
+        "amount": "€131",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "Free shuttle to and from the CDG Terminal 2 TGV station (Level 5, platform 2), about 10 min, 07:00–22:30 daily, on request and subject to availability (tel +33 1 84 28 07 00). There is no shuttle before 07:00, so take a cab if you leave earlier.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.ihg.com/holidayinn/hotels/us/en/paris-cdg-airport/parap/hoteldetail/directions"
+      ]
+    },
+    {
+      "id": "holiday-inn-express-paris-cdg",
+      "name": "Holiday Inn Express Paris CDG Airport",
+      "brand": "Holiday Inn Express",
+      "program": "ihg-diamond-ambassador",
+      "neighbourhoodId": "roissypole",
+      "lat": 49.015,
+      "lng": 2.556,
+      "diamondPerks": [
+        "IHG brand: Diamond Ambassador benefits apply per IHG terms"
+      ],
+      "corporateRateCheck": "Deloitte",
+      "rateQuote": {
+        "amount": "€144",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "Take the free CDGVAL to the \"Parking PR\" stop, then walk about 200 m (2 min). At Terminal 2, CDGVAL is on level 4 above the TGV station. There is no free shuttle; the front desk can arrange a private one from €8 per person. Unconfirmed: breakfast included (third-party site only; not checked on the IHG page).",
+      "verified": false,
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/roissy-en-france/pardg/hoteldetail/amenities"
+      ]
+    },
+    {
+      "id": "sheraton-paris-cdg",
+      "name": "Sheraton Paris Airport Hotel",
+      "brand": "Sheraton (Marriott Bonvoy)",
+      "program": "other-chain",
+      "neighbourhoodId": "terminal-2",
+      "lat": 49.0039,
+      "lng": 2.5712,
+      "address": "Terminal 2C, BP 35051, 95716 Tremblay-en-France",
+      "rateQuote": {
+        "amount": "€365",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "Inside Terminal 2, with direct access to trains, taxis and car rental: the closest bed to 2A. Marriott Bonvoy, so no IHG points or status.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/parsi-sheraton-paris-charles-de-gaulle-airport-hotel/overview/what-to-expect/"
+      ]
+    },
+    {
+      "id": "hilton-paris-cdg",
+      "name": "Hilton Paris Charles de Gaulle Airport",
+      "brand": "Hilton",
+      "program": "other-chain",
+      "neighbourhoodId": "roissypole",
+      "lat": 49.0118,
+      "lng": 2.5585,
+      "address": "8 Rue de Rome, Tremblay-en-France",
+      "rateQuote": {
+        "amount": "€185",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "Next to Terminal 3, CDGVAL and the RER, not Terminal 2. There is no airport shuttle, so take the CDGVAL from Terminal 3–Roissypôle to Terminal 2, then walk to 2A.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.hilton.com/en/hotels/cdghitw-hilton-paris-charles-de-gaulle-airport/hotel-location/"
+      ]
+    },
+    {
+      "id": "citizenm-paris-cdg",
+      "name": "citizenM Paris Charles de Gaulle Airport",
+      "brand": "citizenM",
+      "program": "other-chain",
+      "neighbourhoodId": "roissypole",
+      "lat": 49.0112,
+      "lng": 2.5598,
+      "address": "7 Rue de Rome, Tremblay-en-France",
+      "rateQuote": {
+        "amount": "€130",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "A short walk from Terminal 3, not Terminal 2. There is no airport shuttle, so take the CDGVAL to Terminal 2 for 2A.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.citizenm.com/hotels/europe/paris/charles-de-gaulle-airport-hotel"
+      ]
+    },
+    {
+      "id": "novotel-paris-cdg",
+      "name": "Novotel Paris CDG Airport",
+      "brand": "Novotel (Accor)",
+      "program": "other-chain",
+      "neighbourhoodId": "roissypole",
+      "lat": 49.0133,
+      "lng": 2.5592,
+      "address": "Rue de Paris, Roissypôle RER station, Tremblay-en-France",
+      "rateQuote": {
+        "amount": "€197",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "To the right of Roissypôle station. Accor: from Terminal 1 or 2, take the CDGVAL (free, every 4 min, 04:00–01:00) and get off at Terminal 3. Flexible rates can be cancelled up to the day of arrival.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://all.accor.com/hotel/1014/index.en.shtml"
+      ]
+    },
+    {
+      "id": "radisson-blu-paris-cdg",
+      "name": "Radisson Blu CDG Airport Terminal Hotel, Paris",
+      "brand": "Radisson Blu",
+      "program": "other-chain",
+      "neighbourhoodId": "roissypole",
+      "lat": 49.0128,
+      "lng": 2.5618,
+      "address": "3 bis Rue de la Haye, Tremblay-en-France",
+      "rateQuote": {
+        "amount": "€235",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "Steps from Terminal 3 and directly connected to the Aéroport Charles de Gaulle 1 RER B station, not Terminal 2. Take the CDGVAL to Terminal 2 for 2A.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.radissonhotels.com/en-us/hotels/radisson-blu-paris-roissy-cdg-airport"
+      ]
+    },
+    {
+      "id": "marriott-paris-cdg",
+      "name": "Paris Marriott Charles de Gaulle Airport Hotel",
+      "brand": "Marriott Bonvoy",
+      "program": "other-chain",
+      "neighbourhoodId": "roissy-village",
+      "lat": 49.0062,
+      "lng": 2.5175,
+      "address": "Roissy-en-France",
+      "rateQuote": {
+        "amount": "€215",
+        "label": "quoted 15 Dec for 21–22 Dec",
+        "note": "Not rechecked: booking engines need dated searches.",
+        "verified": false
+      },
+      "notes": "About 2 km from CDG (Marriott). The shuttle to Terminal 2 (Level 5, above the TGV station) is on request, not free, and has 8 seats.",
+      "verified": true,
+      "verifiedAt": "2026-12-15",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/parmc-paris-marriott-charles-de-gaulle-airport-hotel/overview/what-to-expect/"
+      ]
+    }
+  ],
+  "defaultHomeBaseId": "holiday-inn-paris-cdg",
+  "places": [],
+  "itinerary": {
+    "blocks": []
+  },
+  "tips": [],
+  "airportGuide": {
+    "airport": "CDG",
+    "title": "CDG airport guide · Terminal 2A",
+    "summary": "For leaving Paris on Cathay Pacific CX260 from Terminal 2A, Zone 7. Facts gathered 15 Dec 2026. Items marked verified were confirmed on the airline, operator or hotel's own site; every other item says what is unconfirmed.",
+    "corrections": [
+      {
+        "id": "fix-lounge-0700",
+        "title": "Cathay lounge opens 07:00, not 07:30",
+        "body": "Official hours are 07:00–12:00 daily, so it opens 4h35 before an 11:35 departure. \"Around 07:30\" was wrong.",
+        "verified": true,
+        "verifiedAt": "2026-12-15",
+        "sources": [
+          "https://www.cathaypacific.com/cx/en_HK/destinations/lounges/paris-cdg/cathay-pacific-lounge.html"
+        ]
+      },
+      {
+        "id": "fix-roissybus",
+        "title": "Roissybus no longer runs",
+        "body": "Roissybus (Opéra ↔ CDG) closed on 28 Feb 2026 and hasn't run since 1 Mar 2026. Its replacement, express line 9517, needs a change at Carrefour Pleyel (M13), Saint-Denis–Pleyel (M14), La Plaine–Stade de France (RER B), Stade de France–Saint-Denis (RER D) or Argenteuil (Transilien J). It's not a good option with bags for an 11:35 departure: use RER B or a taxi.",
+        "note": "From Bonjour RATP and the Paris tourist office. The research rated these official-ish, not fully confirmed.",
+        "verified": false,
+        "sources": [
+          "https://www.bonjour-ratp.fr/aeroports/roissy-charles-de-gaulle/acces/roissybus/",
+          "https://parisjetaime.com/eng/transport/roissybus-p3688"
+        ]
+      },
+      {
+        "id": "fix-terminal-2a",
+        "title": "Cathay is in Terminal 2A now, not Terminal 1",
+        "body": "Cathay moved its CDG operations to Terminal 2A, Zone 7, on 4 Dec 2025 (from T1 Hall 2). Counters now close 60 min before departure (it was 75 min in T1).",
+        "verified": true,
+        "verifiedAt": "2026-12-15",
+        "sources": [
+          "https://www.cxagents.com/ta/fr_FR/news/2025/changement-de-terminal-a-l-aeroport-paris---charles-de-gaulle--c.html",
+          "https://www.cathaypacific.com/cx/en_HK/destinations/airports/charles-de-gaulle-airport.html"
+        ]
+      },
+      {
+        "id": "fix-t3-hotels",
+        "title": "Hilton, citizenM, Novotel and Radisson Blu are by Terminal 3",
+        "body": "These hotels are on the Terminal 3 / Roissypôle side, not Terminal 2. Allow time for the free CDGVAL to Terminal 2. Hilton and citizenM say they have no airport shuttle.",
+        "verified": true,
+        "verifiedAt": "2026-12-15",
+        "sources": [
+          "https://www.hilton.com/en/hotels/cdghitw-hilton-paris-charles-de-gaulle-airport/hotel-location/",
+          "https://www.citizenm.com/hotels/europe/paris/charles-de-gaulle-airport-hotel",
+          "https://all.accor.com/hotel/1014/index.en.shtml",
+          "https://www.radissonhotels.com/en-us/hotels/radisson-blu-paris-roissy-cdg-airport"
+        ]
+      }
+    ],
+    "lounges": [
+      {
+        "id": "cdg-cathay-pacific-lounge",
+        "name": "Cathay Pacific Lounge",
+        "airport": "CDG",
+        "terminal": "T2A/2C connector (2AC)",
+        "location": "Level 2, between 2A and 2C, after security",
+        "operator": "Cathay Pacific",
+        "accessBasis": "business",
+        "accessNote": "Cathay admits First and Business passengers, selected Cathay members and oneworld partner programme members. Qantas lists this as its CDG partner lounge (eligible Qantas passengers from 3 h before a Qantas departure).",
+        "notes": "Open 07:00–12:00 daily: it opens 4h35 before an 11:35 departure and closes 25 min after. Showers, noodle bar, buffet, Champagne, workstations and luggage storage.",
+        "verified": true,
+        "verifiedAt": "2026-12-15",
+        "sources": [
+          "https://www.cathaypacific.com/cx/en_HK/destinations/lounges/paris-cdg/cathay-pacific-lounge.html",
+          "https://www.qantas.com/en-gb/at-the-airport/lounges/locations/paris-partner",
+          "https://flights.cathaypacific.com/content/cx/en_AU/destinations/lounges/all-lounges-admittance.html"
+        ]
+      },
+      {
+        "id": "cdg-aa-admirals-club",
+        "name": "American Airlines Admirals Club",
+        "airport": "CDG",
+        "terminal": "T2A/2C connector (2AC)",
+        "location": "Connector building between 2A and 2C",
+        "operator": "American Airlines",
+        "accessBasis": "other",
+        "accessNote": "Eligibility isn't taken from aa.com; see \"oneworld Emerald access\" below.",
+        "notes": "Open 07:15–13:00 daily. Free food and drinks, self-service bar and Wi-Fi.",
+        "verified": true,
+        "verifiedAt": "2026-12-15",
+        "sources": [
+          "https://www.aa.com/web/i18n/travelInformation/airportAmenities/cdg-club.html"
+        ]
+      },
+      {
+        "id": "cdg-prime-class-lounge",
+        "name": "Prime Class lounge",
+        "airport": "CDG",
+        "terminal": "T2A/2C",
+        "location": "2A–2C boarding area, Level 2",
+        "accessBasis": "other",
+        "notes": "Unconfirmed (secondary source only): listed as open 06:10–21:30, for BA, Malaysia and Oman Air First/Business or oneworld Emerald/Sapphire, from 3 h before the flight. A possible third option.",
+        "verified": false,
+        "sources": [
+          "https://flymemaybe.com/en/airport-lounges/paris-cdg"
+        ]
+      }
+    ],
+    "leaveBy": {
+      "title": "Suggested leave-by times",
+      "flight": "CX260 · CDG T2A → HKG · Tue 22 Dec 2026 · 11:35",
+      "inputs": [
+        "Departs 11:35 (from David; schedule not independently checked)",
+        "Cathay counters open 07:35 and close 10:35 (240 / 60 min before departure, per Cathay)",
+        "Cathay Pacific Lounge opens 07:00 (Cathay)",
+        "Target: at T2A by 08:15–08:35, using the 3 h long-haul rule (secondary source)",
+        "Taxi takes 35–60 min (Paris Aéroport, search excerpt)",
+        "RER B ride from the Left Bank takes about 45–50 min (estimate)"
+      ],
+      "rows": [
+        {
+          "mode": "Taxi (fixed fare €65 from the Left Bank)",
+          "leaveBy": "07:00–07:15",
+          "arriveBy": "≈ 08:00–08:20",
+          "basis": "35–60 min drive plus 20 min buffer for pre-Christmas traffic on the A1"
+        },
+        {
+          "mode": "RER B from the Left Bank (e.g. Denfert-Rochereau)",
+          "leaveBy": "06:45–07:00",
+          "arriveBy": "≈ 08:05–08:25",
+          "basis": "~10 min to the station, ~45–50 min ride, ~10 min walk from the CDG 2 station to T2A, plus 15 min buffer"
+        }
+      ],
+      "note": "Leaving early isn't wasted: the lounge opens at 07:00 and check-in at 07:35. These times haven't been checked against live traffic or timetables.",
+      "verified": false
+    },
+    "sections": [
+      {
+        "id": "sec-check-in",
+        "kind": "check-in",
+        "title": "Check-in",
+        "items": [
+          {
+            "id": "ci-zone-7",
+            "title": "Terminal 2A, Zone 7",
+            "body": "Cathay check-in is in Terminal 2A, Zone 7. Counters open 240 min before departure and close punctually 60 min before. For an 11:35 departure that means 07:35 to 10:35.",
+            "verified": true,
+            "verifiedAt": "2026-12-15",
+            "sources": [
+              "https://www.cathaypacific.com/cx/en_HK/destinations/airports/charles-de-gaulle-airport.html"
+            ]
+          },
+          {
+            "id": "ci-kiosks",
+            "title": "Kiosks, bag drop and wrapping",
+            "body": "Cathay has self-service check-in kiosks and self-service bag drop. Use certified luggage wrapping only: non-certified wrapping may be refused at check-in.",
+            "verified": true,
+            "verifiedAt": "2026-12-15",
+            "sources": [
+              "https://www.cathaypacific.com/cx/en_HK/destinations/airports/charles-de-gaulle-airport.html"
+            ]
+          },
+          {
+            "id": "ci-cx260",
+            "title": "Your flight: CX260 CDG → HKG",
+            "body": "Tue 22 Dec 2026, departs 11:35 from Terminal 2A.",
+            "note": "Flight details supplied by David, not checked against a published schedule.",
+            "verified": false
+          }
+        ]
+      },
+      {
+        "id": "sec-lounges",
+        "kind": "lounges",
+        "title": "Lounges (airside, 2A/2C connector, Level 2)",
+        "items": [
+          {
+            "id": "lg-emerald",
+            "title": "oneworld Emerald access",
+            "body": "Cathay Pacific Lounge: a third-party lounge site lists oneworld Emerald/Sapphire entry. CX260 is a same-day oneworld departure on Cathay, so Emerald status should apply. Admirals Club: oneworld Business/First on a same-day ticket, oneworld Sapphire/Emerald on a same-day oneworld flight, Admirals Club members, or a paid day pass ($79 or 7,900 AAdvantage miles, subject to capacity).",
+            "note": "Per-lounge Emerald/Sapphire eligibility comes from secondary sites (flymemaybe.com, loungeiq.com). Cathay's own admittance page is generic and oneworld.com could not be read.",
+            "verified": false,
+            "sources": [
+              "https://flymemaybe.com/en/airport-lounges/paris-cdg",
+              "https://loungeiq.com/lounge/american-airlines-admirals-club-cdg",
+              "https://flights.cathaypacific.com/content/cx/en_AU/destinations/lounges/all-lounges-admittance.html"
+            ]
+          },
+          {
+            "id": "lg-cathay-busy",
+            "title": "Cathay lounge: reported details",
+            "body": "Reported to have reopened in Dec 2025 with 4 shower suites, just past a Ladurée outlet. It can turn people away when busy.",
+            "note": "From Executive Traveller (secondary), not from Cathay.",
+            "verified": false,
+            "sources": [
+              "https://www.executivetraveller.com/news/cathay-pacific-reopens-paris-cdg-lounge"
+            ]
+          },
+          {
+            "id": "lg-aa-showers",
+            "title": "Admirals Club showers",
+            "body": "The aa.com page lists \"Showers\" in its amenities header, but \"Not available\" appears right after it.",
+            "note": "The official page is ambiguous, so treat showers as unconfirmed.",
+            "verified": false,
+            "sources": [
+              "https://www.aa.com/web/i18n/travelInformation/airportAmenities/cdg-club.html"
+            ]
+          },
+          {
+            "id": "lg-pp-amex",
+            "title": "Priority Pass and Amex: nothing useful in 2A",
+            "body": "Terminal 2A has no Priority Pass lounge. CDG's only one is YotelAir in T2E (non-Schengen airside, 3 h max), and you generally can't transfer airside from 2A to 2E. CDG has no Amex Centurion Lounge. The Extime Lounge (2BD, Level 3) is in T2B/2D, not 2A/2C.",
+            "note": "From secondary sources (airportloungelist.com, flymemaybe.com and others). prioritypass.com could not be read.",
+            "verified": false,
+            "sources": [
+              "https://airportloungelist.com/airports/paris-charles-de-gaulle-airport-cdg/terminals/terminal-2a",
+              "https://flymemaybe.com/en/airport-lounges/paris-cdg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-getting-there",
+        "kind": "getting-there",
+        "title": "Getting to CDG Terminal 2A",
+        "items": [
+          {
+            "id": "gt-rer-ticket",
+            "title": "RER B ticket: \"Paris Région <> Aéroports\"",
+            "body": "€14 single (€7 reduced), valid for 2 h on metro, RER, suburban train and Orlyval from any Île-de-France station to CDG (prices from 1 Jan 2026).",
+            "verified": true,
+            "verifiedAt": "2026-12-15",
+            "sources": [
+              "https://www.ratp.fr/en/titres-et-tarifs/ticket-paris-region-aeroports"
+            ]
+          },
+          {
+            "id": "gt-rer-station",
+            "title": "Get off at \"Aéroport Charles de Gaulle 2 TGV\"",
+            "body": "This stop serves Terminal 2 and the TGV station. \"Aéroport Charles de Gaulle 1\" serves T1 and T3, not 2A. Check the train's destination: some RER B trains end at Mitry-Claye and don't go to CDG. Regular t+ / Metro-Train-RER tickets aren't valid to the airport stations. A Navigo monthly or annual pass (zones 1–5) covers the trip.",
+            "note": "Station, Mitry-Claye and t+ details are from secondary sources (cdgfacile.com, bougeaparis.fr). The Navigo detail is from bonjour-ratp.fr, but the page URL wasn't recorded.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/getting-there/rer-b/"
+            ]
+          },
+          {
+            "id": "gt-rer-time",
+            "title": "RER B journey time and frequency",
+            "body": "About 25 min from Gare du Nord and 35–40 min from Châtelet–Les Halles. Trains run roughly every 10 min (6–20 depending on the source), from about 04:53–05:00 to around midnight. Check live times.",
+            "note": "Times from the official Paris Aéroport page, seen only as a search excerpt. Frequency and hours conflict between secondary sources.",
+            "verified": false,
+            "sources": [
+              "https://www.parisaeroport.fr/en/passengers/transport-parking/public-transport-paris/rer-b/cdg",
+              "https://cdgfacile.com/en/getting-there/rer-b/"
+            ]
+          },
+          {
+            "id": "gt-left-bank",
+            "title": "From the Left Bank / Montparnasse area",
+            "body": "Left Bank RER B stops: Denfert-Rochereau (metro 4 and 6), Port-Royal, Luxembourg and Saint-Michel–Notre-Dame. From the Montparnasse area, take metro 4 or 6 to Denfert-Rochereau, then RER B towards CDG.",
+            "note": "Route read from a secondary line map; not checked on RATP.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/getting-there/rer-b/"
+            ]
+          },
+          {
+            "id": "gt-taxi",
+            "title": "Taxi: fixed fare",
+            "body": "€56 from the Right Bank (Rive Droite) or €65 from the Left Bank (Rive Gauche), the same day and night. Takes 35–60 min depending on traffic. The fixed fare applies within Paris only, with no meter.",
+            "note": "The official Paris Aéroport page was seen only as a search excerpt. It matches secondary sources.",
+            "verified": false,
+            "sources": [
+              "https://www.parisaeroport.fr/en/passengers/transport-parking/taxi/cdg",
+              "https://cdgfacile.com/en/getting-there/taxi/"
+            ]
+          },
+          {
+            "id": "gt-vtc",
+            "title": "Uber, Bolt and other ride-hail",
+            "body": "Must be booked in advance. Pick-up is at the terminal's drop-off/pick-up point.",
+            "note": "Official Paris Aéroport page, seen only as a search excerpt.",
+            "verified": false,
+            "sources": [
+              "https://www.parisaeroport.fr/en/passengers/transport-parking/vtc/cdg"
+            ]
+          },
+          {
+            "id": "gt-night",
+            "title": "Night buses (only if leaving very early)",
+            "body": "Noctilien N140 and N143 run Gare de l'Est/Gare du Nord ↔ CDG after the RER stops. N143 takes about 45–55 min, every ~30 min; N140 about 75–85 min, hourly. Bus-tram ticket €2.05 (€2.55 on board, contactless). Terminal 2 stop: TGV-RER station, Level 5. RATP lists Noctilien hours as 00:30–05:30.",
+            "note": "Routes, times and fares are from cdgfacile.com (secondary); only the 00:30–05:30 hours are from RATP. No direct Montparnasse–CDG night route was confirmed.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/getting-there/night-buses/",
+              "https://www.ratp.fr/visiter-paris/noctiliens"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-terminal",
+        "kind": "terminal",
+        "title": "Terminal 2A layout",
+        "items": [
+          {
+            "id": "tl-connector",
+            "title": "2A ↔ 2C connector (2AC)",
+            "body": "Terminals 2A and 2C are linked by a connecting building. The Cathay Pacific Lounge and Admirals Club are there on Level 2, airside after security.",
+            "verified": true,
+            "verifiedAt": "2026-12-15",
+            "sources": [
+              "https://www.qantas.com/en-gb/at-the-airport/lounges/locations/paris-partner",
+              "https://www.aa.com/web/i18n/travelInformation/airportAmenities/cdg-club.html",
+              "https://www.cathaypacific.com/cx/en_HK/destinations/lounges/paris-cdg/cathay-pacific-lounge.html"
+            ]
+          },
+          {
+            "id": "tl-levels",
+            "title": "Check-in areas and levels",
+            "body": "Terminal 2A has check-in areas 1–8, with Arrivals on the ground floor and Departures upstairs. Airlines there include Cathay, Qantas, American and Malaysia.",
+            "note": "From a secondary site. Its claim that 2A has gates \"A and C\" is unverified. Cathay's Zone 7 is confirmed by Cathay.",
+            "verified": false,
+            "sources": [
+              "https://paris-cdg-international-airport.com/en/paris-cdg-terminals"
+            ]
+          },
+          {
+            "id": "tl-cdgval",
+            "title": "CDGVAL (free shuttle train)",
+            "body": "Free, every ~4 min, 04:00–01:00. It links T1, T2, T3, the hotels and the RER stations. The T2 station entrance is in the main concourse of the Aéroport CDG 2 train station (Level 4), a 5–10 min walk from 2A–2F. Use the N2 shuttle for 2G.",
+            "note": "Free/04:00–01:00 is from the official page (search excerpt only) and Accor. The walk times and station location are from cdgfacile.com (secondary).",
+            "verified": false,
+            "sources": [
+              "https://www.parisaeroport.fr/en/passengers/transport-parking/shuttles-between-terminals/cdg",
+              "https://all.accor.com/hotel/1014/index.en.shtml"
+            ]
+          },
+          {
+            "id": "tl-passport",
+            "title": "Passport control",
+            "body": "CX260 to Hong Kong is non-Schengen, so there is a police/passport check. Whether it comes before or after security in 2A/2C isn't verified: follow the signs on the day.",
+            "note": "From a secondary source. The order of passport control and security wasn't verified.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/departure-guide/"
+            ]
+          },
+          {
+            "id": "tl-services",
+            "title": "Luggage storage and Wi-Fi",
+            "body": "Bagages du Monde runs luggage storage in Terminal 2, next to the CDG 2 train station (Level 4). The free Wi-Fi network is \"WIFI-AIRPORT\".",
+            "note": "From secondary sources.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/departure-guide/"
+            ]
+          },
+          {
+            "id": "tl-boarding",
+            "title": "Boarding",
+            "body": "Long-haul boarding typically starts about 45 min before departure, and gates close 10–20 min before.",
+            "note": "General guidance from a secondary source, not specific to CX260.",
+            "verified": false
+          }
+        ]
+      },
+      {
+        "id": "sec-security",
+        "kind": "security",
+        "title": "Security tips",
+        "items": [
+          {
+            "id": "sc-liquids",
+            "title": "Liquids and electronics",
+            "body": "Liquids in containers of 100 ml max, all in one clear resealable bag of 1 L max. Take electronics out of your cabin bag; you may be asked to remove your shoes. Exceptions: baby food, prescription medicines, and duty-free in a sealed bag with the receipt.",
+            "note": "Main rules from the official page, seen only as a search excerpt. The exceptions are from cdgfacile.com (secondary).",
+            "verified": false,
+            "sources": [
+              "https://www.parisaeroport.fr/en/passengers/flight-preparation/security-borders-controls",
+              "https://cdgfacile.com/en/liquids-hand-luggage/"
+            ]
+          },
+          {
+            "id": "sc-arrive",
+            "title": "Arrive 3 h before",
+            "body": "The usual advice is 3 h before a long-haul flight (90 min for medium-haul). For 11:35, be at T2A by 08:35 at the latest. Cathay counters open at 07:35.",
+            "note": "The 3-hour guidance is from a secondary source.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/departure-guide/"
+            ]
+          },
+          {
+            "id": "sc-online",
+            "title": "Check in online",
+            "body": "Check in online first. With no checked bags, go straight to security.",
+            "note": "From a secondary source.",
+            "verified": false,
+            "sources": [
+              "https://cdgfacile.com/en/departure-guide/"
+            ]
+          },
+          {
+            "id": "sc-fast-track",
+            "title": "Fast track and e-gates",
+            "body": "CDG's official fast-track/priority security for T2A wasn't verified; skip third-party paid \"fast track\" sellers. Use airline or status priority lanes if signposted. PARAFE e-gates are for eligible nationalities only.",
+            "note": "Official fast-track details and Australian PARAFE eligibility are not verified.",
+            "verified": false
+          },
+          {
+            "id": "sc-christmas",
+            "title": "Pre-Christmas peak",
+            "body": "Tuesday 22 Dec is just before Christmas, a peak period. No verified wait-time data, so allow extra time.",
+            "note": "No wait-time data was found; don't treat any queue time as fact.",
+            "verified": false
+          }
+        ]
+      },
+      {
+        "id": "sec-hotels",
+        "kind": "hotels",
+        "title": "Airport hotels",
+        "items": [
+          {
+            "id": "ht-loyalty",
+            "title": "Loyalty angle",
+            "body": "Holiday Inn and Holiday Inn Express are IHG, so Diamond Ambassador benefits apply per IHG terms. Sheraton and Marriott (Bonvoy), Hilton, Novotel (Accor), Radisson and citizenM don't earn IHG points.",
+            "note": "None of these hotels has been checked as Amex FHR or The Hotel Collection, so no Amex benefit is claimed.",
+            "verified": false
+          }
+        ]
+      }
+    ],
+    "verified": false
+  }
+}

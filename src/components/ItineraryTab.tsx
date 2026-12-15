@@ -67,78 +67,88 @@ export function ItineraryTab({
   return (
     <div>
       <SectionTitle kicker={`${days} days · ${done}/${allKeys.length} done`}>Day by day</SectionTitle>
-      <ol className="space-y-4">
-        {plan.map((d) => (
-          <li key={d.key}>
-            <Card className={d.flex ? 'border-dashed bg-paper' : ''}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Day {d.day}</div>
-                  <h3 className="font-display text-xl leading-tight">{d.title}</h3>
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
-                  {d.block && <Tag tone={d.block.priority === 'core' ? 'ink' : d.block.priority === 'recommended' ? 'accent' : 'plain'}>{TIER_LABEL[d.block.priority]}</Tag>}
-                  {d.block && <VerifiedPill item={d.block} />}
-                </div>
-              </div>
-              {d.flex && (
-                <p className="mt-2 text-sm text-ink-2">
-                  Unplanned on purpose. Pick something near your Home Base from{' '}
-                  <button type="button" className="min-h-11 font-medium text-accent underline" onClick={onGoToMap}>
-                    Map &amp; Local
-                  </button>
-                  .
-                </p>
-              )}
-              {d.block?.summary && <p className="mt-1 text-sm text-muted">{d.block.summary}</p>}
-              {d.block &&
-                slotEntries(d.block).map(([slot, items]) => (
-                  <div key={slot} className="mt-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">{SLOT_LABEL[slot]}</div>
-                    <ul className="mt-1">
-                      {items.map((it, i) => {
-                        const key = itemKey(d.key, slot, i)
-                        const id = `chk-${key}`
-                        return (
-                          <li key={key} className="flex items-center gap-2">
-                            <label htmlFor={id} className="flex min-h-11 flex-1 cursor-pointer items-center gap-3">
-                              <input
-                                id={id}
-                                type="checkbox"
-                                checked={!!checked[key]}
-                                onChange={() => toggle(key)}
-                                className="h-5 w-5 shrink-0 accent-[var(--color-accent)]"
-                              />
-                              <span className={`text-[15px] leading-snug ${checked[key] ? 'text-muted line-through' : ''}`}>{it.text}</span>
-                            </label>
-                            {it.homeBase && (
-                              <button
-                                type="button"
-                                onClick={() => onOpen(homeBase.id)}
-                                className="min-h-11 max-w-[45%] shrink-0 truncate rounded-lg px-2 text-right text-sm text-accent underline decoration-accent/40 underline-offset-2"
-                              >
-                                {homeBase.name}
-                              </button>
-                            )}
-                            {!it.homeBase && it.ref && names.has(it.ref) && (
-                              <button
-                                type="button"
-                                onClick={() => onOpen(it.ref!)}
-                                className="min-h-11 max-w-[45%] shrink-0 truncate rounded-lg px-2 text-right text-sm text-accent underline decoration-accent/40 underline-offset-2"
-                              >
-                                {names.get(it.ref)}
-                              </button>
-                            )}
-                          </li>
-                        )
-                      })}
-                    </ul>
+      {pack.itinerary.blocks.length === 0 ? (
+        <Card className="border-dashed bg-paper">
+          <p className="text-sm leading-relaxed text-ink-2">
+            {pack.airportGuide
+              ? `${pack.name} is an airport-focused pack with no day plan. The ${pack.airportGuide.airport} airport guide is on the Flights & Lounges tab.`
+              : `No day plan in the ${pack.name} pack yet.`}
+          </p>
+        </Card>
+      ) : (
+        <ol className="space-y-4">
+          {plan.map((d) => (
+            <li key={d.key}>
+              <Card className={d.flex ? 'border-dashed bg-paper' : ''}>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Day {d.day}</div>
+                    <h3 className="font-display text-xl leading-tight">{d.title}</h3>
                   </div>
-                ))}
-            </Card>
-          </li>
-        ))}
-      </ol>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    {d.block && <Tag tone={d.block.priority === 'core' ? 'ink' : d.block.priority === 'recommended' ? 'accent' : 'plain'}>{TIER_LABEL[d.block.priority]}</Tag>}
+                    {d.block && <VerifiedPill item={d.block} />}
+                  </div>
+                </div>
+                {d.flex && (
+                  <p className="mt-2 text-sm text-ink-2">
+                    Unplanned on purpose. Pick something near your Home Base from{' '}
+                    <button type="button" className="min-h-11 font-medium text-accent underline" onClick={onGoToMap}>
+                      Map &amp; Local
+                    </button>
+                    .
+                  </p>
+                )}
+                {d.block?.summary && <p className="mt-1 text-sm text-muted">{d.block.summary}</p>}
+                {d.block &&
+                  slotEntries(d.block).map(([slot, items]) => (
+                    <div key={slot} className="mt-3">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">{SLOT_LABEL[slot]}</div>
+                      <ul className="mt-1">
+                        {items.map((it, i) => {
+                          const key = itemKey(d.key, slot, i)
+                          const id = `chk-${key}`
+                          return (
+                            <li key={key} className="flex items-center gap-2">
+                              <label htmlFor={id} className="flex min-h-11 flex-1 cursor-pointer items-center gap-3">
+                                <input
+                                  id={id}
+                                  type="checkbox"
+                                  checked={!!checked[key]}
+                                  onChange={() => toggle(key)}
+                                  className="h-5 w-5 shrink-0 accent-[var(--color-accent)]"
+                                />
+                                <span className={`text-[15px] leading-snug ${checked[key] ? 'text-muted line-through' : ''}`}>{it.text}</span>
+                              </label>
+                              {it.homeBase && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpen(homeBase.id)}
+                                  className="min-h-11 max-w-[45%] shrink-0 truncate rounded-lg px-2 text-right text-sm text-accent underline decoration-accent/40 underline-offset-2"
+                                >
+                                  {homeBase.name}
+                                </button>
+                              )}
+                              {!it.homeBase && it.ref && names.has(it.ref) && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpen(it.ref!)}
+                                  className="min-h-11 max-w-[45%] shrink-0 truncate rounded-lg px-2 text-right text-sm text-accent underline decoration-accent/40 underline-offset-2"
+                                >
+                                  {names.get(it.ref)}
+                                </button>
+                              )}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+              </Card>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <SectionTitle kicker={saveFailed ? 'Not saved — storage unavailable or full' : 'Saved on this device'}>Trip notes</SectionTitle>
       {saveFailed && (
