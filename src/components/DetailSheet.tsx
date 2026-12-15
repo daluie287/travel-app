@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { DestinationPack, Hotel, Place } from '../types/destination'
-import { formatDistance, formatWalk, googleMapsUrl, haversineKm, walkMinutes } from '../lib/geo'
+import { distanceIsMeaningful, formatDistance, formatWalk, haversineKm, mapsLinkFor, walkMinutes } from '../lib/geo'
 import { CATEGORY_COLOR, CATEGORY_SINGULAR, PROGRAM_LABEL, TAG_LABEL, priceLabel } from '../lib/labels'
 import { Tag, VerifiedPill } from './ui'
 
@@ -36,6 +36,8 @@ export function DetailSheet({ pack, item, homeBase, onClose }: { pack: Destinati
   const km = haversineKm(homeBase, item)
   const place = isPlace(item) ? item : undefined
   const hotel = isPlace(item) ? undefined : item
+  const showDistance = distanceIsMeaningful(homeBase, item)
+  const mapsHref = mapsLinkFor(item)
 
   return (
     <div className="fixed inset-0 z-40" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -80,6 +82,8 @@ export function DetailSheet({ pack, item, homeBase, onClose }: { pack: Destinati
           <div className="mt-4 rounded-xl bg-paper px-4 py-3 text-sm">
             {isHome ? (
               <span className="font-medium">This is your Home Base.</span>
+            ) : !showDistance ? (
+              <span className="text-ink-2">Map position is approximate, so no distance or walking time is shown.</span>
             ) : (
               <>
                 <span className="font-medium tabular-nums">{formatDistance(km)}</span> straight-line from {homeBase.name}
@@ -135,14 +139,16 @@ export function DetailSheet({ pack, item, homeBase, onClose }: { pack: Destinati
             </Field>
           ) : null}
 
-          <a
-            href={googleMapsUrl(item)}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-ink px-4 text-[15px] font-medium text-paper"
-          >
-            Open in Google Maps ↗
-          </a>
+          {mapsHref && (
+            <a
+              href={mapsHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-ink px-4 text-[15px] font-medium text-paper"
+            >
+              {item.googleMapsQuery ? 'Search in Google Maps ↗' : 'Open in Google Maps ↗'}
+            </a>
+          )}
         </div>
       </div>
     </div>

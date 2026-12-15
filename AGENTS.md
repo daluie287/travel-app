@@ -58,8 +58,8 @@ public/                  favicon + icons (copied as-is, precached)
   - On load the app reads the URL hash `#/<from>/<to>/<days>` (e.g. `#/hkg/singapore/7`), then localStorage, then defaults to HKG → Singapore for 7 days. Legacy `#/singapore/7` hashes still work: they assume From = HKG, or SYD when the destination is Hong Kong. Every change is written back to both. Trip lengths are 3, 5, 7 or 10.
   - From never equals To: picking the destination's city as From (or the origin's city as To) swaps them. The ⇄ button swaps From and To; with "Any origin" the destination becomes the origin and the home hub (HKG, or SYD for Hong Kong) becomes the destination.
   - Paris is a hub too (code CDG, picker label "Paris (CDG)", last in the list), so `#/cdg/hong-kong/7` is Paris → Hong Kong. There is no `PAR` code.
-  - The Flights & Lounges tab uses the same origin (no separate selector). If the pack has no route from the selected origin (`noVerifiedRoute` in `src/lib/trip.ts`), the tab and the header summary say "No verified X → Y route yet" and show **no substitute routes**. Today that only happens for Paris pairs other than CDG → HKG; it never happens for the 20 hub pairs. (`effectiveOrigin` still guards unknown codes by falling back to HKG, then the pack's first origin.)
-  - **Airport guide**: when From or To is a pack with an `airportGuide` (today only Paris), the Flights tab shows that guide above the routes (`airportGuidePackFor`, origin pack first). It contains corrections, check-in, a leave-by ESTIMATE table, departure lounges, getting there, terminal layout, security and the pack's airport hotels.
+  - The Flights & Lounges tab uses the same origin (no separate selector). If the pack has no route from the selected origin (`noVerifiedRoute` in `src/lib/trip.ts`), the tab and the header summary say "No verified X → Y route yet", the tab adds "No route is loaded for this airport pair. No substitute routes are shown." and shows **no substitute routes**. Today that only happens for Paris pairs other than CDG → HKG; it never happens for the 20 hub pairs. (`effectiveOrigin` still guards unknown codes by falling back to HKG, then the pack's first origin.)
+  - **Airport guide**: when From or To is a pack with an `airportGuide` (today only Paris), the Flights tab shows that guide above the routes (`airportGuidePackFor`, origin pack first). It contains corrections, check-in, a leave-by ESTIMATE table, departure lounges, getting there, terminal layout, security and the pack's airport hotels. The guide's `personalFlight` (CX260 CDG → HKG) decides personalisation: only for that exact pair does it show `flightSpecific` items ("Your flight: CX260") and the leave-by table. Every other Paris pair shows the general guide with `personalFlight.referenceIntro` at the top.
 - **Home Base**: stored per destination in localStorage. It defaults to `defaultHomeBaseId`. All distances are measured from it.
 - **Distances**: straight-line haversine. The walk estimate is `km × 1.3 ÷ 4.8 km/h`, rounded up and labelled "≈ walk".
 - **Itinerary selection** (`src/lib/itinerary.ts`, deterministic):
@@ -87,8 +87,9 @@ public/                  favicon + icons (copied as-is, precached)
    - `amexFallback`: only `centurion` or `priority-pass` entries.
    - The same lounge may appear in several groups if the objects are identical.
 5. Fill in `hotels`:
-   - `program` is one of `ihg-diamond-ambassador | amex-fhr | amex-thc | independent | other-chain` (`other-chain` = a chain hotel with no IHG/Amex benefit, e.g. Marriott, Hilton, Accor).
-   - Optional `rateQuote: { amount, label, note?, verified }` for a quoted rate, with when it was quoted in `label` (e.g. "quoted 15 Dec for 21–22 Dec").
+   - `program` is one of `ihg-diamond-ambassador | amex-fhr | amex-thc | independent | other-chain` (`other-chain`: Chain hotel without a confirmed IHG or Amex benefit in this pack, e.g. Marriott, Hilton, Accor).
+   - Optional `rateQuote: { amount, label, note?, verified }` for a quoted rate, with when it was quoted in `label` (e.g. "quoted 15 Dec for 21–22 Dec"). Unverified quotes render `note` (fallback "Not rechecked") via the shared `RateQuoteLine`.
+   - `locationApproximate: true` when lat/lng is an approximate placement: the UI then shows no computed distance or walk time, and the Maps link uses `googleMapsQuery` (hotel name + address) instead of coordinates (no link if there is no query).
    - Add `diamondPerks` for IHG and `amexBenefits` for FHR/THC.
    - Set `corporateRateCheck: "Deloitte"` on IHG properties to show the rate-check reminder.
    - Set `defaultHomeBaseId`.
@@ -105,16 +106,20 @@ public/                  favicon + icons (copied as-is, precached)
 
 ## Airport-focused packs (Paris CDG)
 - `destinations/paris.json` is the example. It has hotels (airport hotels only) but `places: []`, `itinerary.blocks: []`, `tips: []`, `flights.origins: {}`, `arrivalLounges: []` and `amexFallback: []`. The Map and Itinerary tabs show a short empty-state note for it.
-- Its optional `airportGuide` block holds `airport`, `title`, `summary`, `corrections[]`, `lounges[]` (departure lounges only), `leaveBy` and `sections[]`. Each section has a `kind` (`check-in | lounges | getting-there | terminal | security | hotels`), a `title` and `items[]` of `{ id, title, body, note?, verified, verifiedAt?, sources? }`. The lounges section also renders `airportGuide.lounges`, and the hotels section renders the pack's `hotels`.
+- Its optional `airportGuide` block holds `airport`, `title`, `summary`, `personalFlight` (`{ flight, from, to, referenceIntro }`), `corrections[]`, `lounges[]` (departure lounges only), `leaveBy` and `sections[]`. Each section has a `kind` (`check-in | lounges | getting-there | terminal | security | hotels`, each at most once), a `title` and `items[]` of `{ id, title, body, note?, flightSpecific?, loungeId?, verified, verifiedAt?, sources? }`. The lounges section also renders `airportGuide.lounges`, and the hotels section renders the pack's `hotels`.
+- `flightSpecific: true` items and the leave-by table appear only for the `personalFlight` pair.
+- `loungeId` (lounges section only) renders an item directly below that lounge. Use it to keep secondary-sourced status eligibility (Emerald/Sapphire, Admirals Club) out of a verified lounge card: the card carries only the official hours/amenities, and the eligibility is a separate unverified item.
 - `leaveBy` is always an estimate: the schema forces `verified: false` and the UI labels it ESTIMATE. List its inputs.
 - **No arrival lounges for Paris.** Don't add any to `paris.json` or to `origins.CDG.lounges.arrival` in other packs. CDG departure lounges live only in the guide, so `hong-kong.json` → `origins.CDG.lounges` is empty.
 - Only real routes: CX260 CDG → HKG (`hong-kong.json`, carrier CX, flight from David, `verified: false`). Don't invent other routes to or from Paris.
 - Data comes only from the research notes (`travel-app-research/CDG_FACTS.md`, 15 Dec 2026). Don't hardcode personal addresses; use area wording ("Left Bank / Montparnasse area"). Map pins in the Paris pack are approximate area placements, and the neighbourhood blurbs say so.
+- Paris hotels are all `verified: false` with `locationApproximate: true` (no surveyed coordinates); each note ends "Map location is approximate and has not been independently verified." Keep their official source URLs.
+- Only OFFICIAL-tier facts (airline, operator or hotel page fetched directly) may be verified. `tests/paris.test.ts` keeps an exact-URL allowlist of the official pages verified Paris records may cite, and asserts the secondary/excerpt/estimate records stay unverified. Add a URL there only after reviewing it.
 
 ## Verified-field conventions
 - The pack and **every item** (neighbourhoods, routes, lounges, hotels, places, blocks, tips, guide items, rate quotes) carry `verified: boolean`, plus optional `verifiedAt` (`YYYY-MM-DD`) and `sources` (URLs).
 - Set `verified: true` only after checking against current primary sources (the airline, airport, transport operator or hotel's own site). When you do, **`verifiedAt` and at least one `sources` URL are required** (the validator enforces both). Secondary sites, search-excerpt-only official pages, estimates and anything supplied without a source stay `verified: false`.
-- In an `airportGuide`, every unverified item (and correction) must have a `note` that says what is unconfirmed (enforced). Unverified lounges and hotels say it in `notes`.
+- In an `airportGuide`, every unverified item (and correction) must have a non-blank `note` that says what is unconfirmed. In packs with an `airportGuide`, unverified guide lounges and hotels need non-blank `notes`, unverified rate quotes a non-blank `note`, and `leaveBy` a non-blank `note` (all enforced; hub packs are exempt from the hotel rule).
 - The UI shows a subtle "Draft — unverified" pill, or "Verified 13 Dec 2026".
 - Don't state Michelin status, lounge access rules or loyalty benefits as fact in draft data. Phrase IHG and Amex perks generally ("per IHG terms").
 
@@ -126,7 +131,7 @@ public/                  favicon + icons (copied as-is, precached)
   - route paths start at the origin and end at the destination, and no origin equals the destination airport;
   - the Amex fallback contains only Centurion or Priority Pass lounges;
   - verified items have `verifiedAt` and at least one source;
-  - airport guides: guide airport = pack airport, guide lounge airports match, ids are unique across the pack, and unverified guide items have a `note`;
+  - airport guides: guide airport = pack airport, guide lounge airports match, ids are unique across the pack, unverified items/lounges/hotels/rate quotes and `leaveBy` have non-blank explanations, section kinds are unique, exactly one `check-in` section when `leaveBy` exists and one `lounges` section when guide lounges exist, `loungeId` points at a guide lounge, and `flightSpecific` items / `leaveBy` require `personalFlight`;
   - there is at most one arrival block and one departure block;
   - slugs match file names, and `index.json` matches the files on disk.
 - To change the schema:
@@ -154,5 +159,8 @@ From the Codex review (`docs/codex-review-v1.md`), not yet fixed:
 - **#11** Itinerary slot items can't carry their own verification metadata (`SlotItem` should extend `Verifiable`).
 - **#14** Itinerary checkboxes are keyed by position; give slot items stable ids.
 - **#16** Schematic map scale bar and drag maths ignore SVG letterboxing when aspect ratios differ.
+
+From the CDG review (`travel-app-codex-cdg.log`), pending David's decision:
+- **#9** HKG departure lounges (The Wing/The Pier First, Qantas HKG) appear under "Arrival · HKG & return" for CDG → HKG. Do not add any CDG arrival entry when fixing it.
 
 Itinerary note: use `"homeBase": true` (not a hotel `ref`) on slot items that mean "your hotel", so they follow the selected Home Base.

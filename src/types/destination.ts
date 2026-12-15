@@ -103,7 +103,7 @@ export interface Flights {
   notes?: string
 }
 
-/** `other-chain` = a chain hotel with no IHG or Amex benefit (e.g. Marriott, Hilton, Accor). */
+/** `other-chain`: Chain hotel without a confirmed IHG or Amex benefit in this pack (e.g. Marriott, Hilton, Accor). */
 export const HOTEL_PROGRAMS = ['ihg-diamond-ambassador', 'amex-fhr', 'amex-thc', 'independent', 'other-chain'] as const
 export type HotelProgram = (typeof HOTEL_PROGRAMS)[number]
 
@@ -128,6 +128,8 @@ export interface Hotel extends Verifiable {
   notes?: string
   googleMapsQuery?: string
   placeId?: string
+  /** lat/lng is an approximate placement: no computed distance/walk time and no coordinate-based Maps link. */
+  locationApproximate?: boolean
 }
 
 export interface RateQuote extends Verifiable {
@@ -229,6 +231,18 @@ export interface GuideItem extends Verifiable {
   title: string
   body: string
   note?: string
+  /** Shown only for the guide's `personalFlight` airport pair. */
+  flightSpecific?: boolean
+  /** Lounges section only: rendered directly below this `airportGuide.lounges` entry. */
+  loungeId?: string
+}
+
+/** The one flight the guide is personalised for. Every other pair gets `referenceIntro` instead. */
+export interface PersonalFlight {
+  flight: string
+  from: string
+  to: string
+  referenceIntro: string
 }
 
 export const GUIDE_SECTION_KINDS = ['check-in', 'lounges', 'getting-there', 'terminal', 'security', 'hotels'] as const
@@ -256,6 +270,8 @@ export interface AirportGuide extends Verifiable {
   airport: string
   title: string
   summary: string
+  /** Flight-specific items and the leave-by table appear only for this pair. */
+  personalFlight?: PersonalFlight
   corrections?: GuideItem[]
   /** Departure lounges at this airport (never arrival lounges). */
   lounges?: Lounge[]

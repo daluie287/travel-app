@@ -56,7 +56,17 @@
           "lat": 49.005,
           "lng": 2.515
         },
-        "blurb": "Village west of the airport. Hotels here reach Terminal 2 by hotel shuttle (free at Holiday Inn, paid at Marriott). Pins are approximate.",
+        "blurb": "Roissy-en-France. Hotels here reach Terminal 2 by hotel shuttle (free at Holiday Inn, paid at Marriott). Pins are approximate.",
+        "verified": false
+      },
+      {
+        "id": "cdgval-parking-pr",
+        "name": "CDGVAL stop: Parking PR",
+        "center": {
+          "lat": 49.015,
+          "lng": 2.556
+        },
+        "blurb": "Holiday Inn Express is about 200 m (2 min walk) from the free CDGVAL stop \"Parking PR\". The pin is approximate.",
         "verified": false
       }
     ]
@@ -66,7 +76,7 @@
     "origins": {},
     "arrivalLounges": [],
     "amexFallback": [],
-    "notes": "No inbound routes to Paris are loaded: routes are added only once checked. The only Paris route in the app is CX260 CDG → HKG, in the Hong Kong pack."
+    "notes": "No route is loaded for this airport pair. No substitute routes are shown. The only Paris route in the app is CX260 CDG → HKG (supplied by David, not independently checked), in the Hong Kong pack."
   },
   "hotels": [
     {
@@ -88,9 +98,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "Free shuttle to and from the CDG Terminal 2 TGV station (Level 5, platform 2), about 10 min, 07:00–22:30 daily, on request and subject to availability (tel +33 1 84 28 07 00). There is no shuttle before 07:00, so take a cab if you leave earlier.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "Free shuttle to and from the CDG Terminal 2 TGV station (Level 5, platform 2), about 10 min, 07:00–22:30 daily, on request and subject to availability (tel +33 1 84 28 07 00). There is no shuttle before 07:00, so take a cab if you leave earlier. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Holiday Inn Paris CDG Airport, 61 rue Houdart, 95700 Roissy-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.ihg.com/holidayinn/hotels/us/en/paris-cdg-airport/parap/hoteldetail/directions"
       ]
@@ -100,7 +111,7 @@
       "name": "Holiday Inn Express Paris CDG Airport",
       "brand": "Holiday Inn Express",
       "program": "ihg-diamond-ambassador",
-      "neighbourhoodId": "roissypole",
+      "neighbourhoodId": "cdgval-parking-pr",
       "lat": 49.015,
       "lng": 2.556,
       "diamondPerks": [
@@ -113,7 +124,9 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "Take the free CDGVAL to the \"Parking PR\" stop, then walk about 200 m (2 min). At Terminal 2, CDGVAL is on level 4 above the TGV station. There is no free shuttle; the front desk can arrange a private one from €8 per person. Unconfirmed: breakfast included (third-party site only; not checked on the IHG page).",
+      "notes": "Take the free CDGVAL to the \"Parking PR\" stop, then walk about 200 m (2 min). At Terminal 2, CDGVAL is on level 4 above the TGV station. There is no free shuttle; the front desk can arrange a private one from €8 per person. Unconfirmed: breakfast included (third-party site only; not checked on the IHG page). Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Holiday Inn Express Paris CDG Airport",
+      "locationApproximate": true,
       "verified": false,
       "sources": [
         "https://www.ihg.com/holidayinnexpress/hotels/us/en/roissy-en-france/pardg/hoteldetail/amenities"
@@ -134,9 +147,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "Inside Terminal 2, with direct access to trains, taxis and car rental: the closest bed to 2A. Marriott Bonvoy, so no IHG points or status.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "Inside Terminal 2, with direct access to trains, taxis and car rental. Marriott Bonvoy. No IHG points. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Sheraton Paris Airport Hotel, Terminal 2C, 95716 Tremblay-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.marriott.com/en-us/hotels/parsi-sheraton-paris-charles-de-gaulle-airport-hotel/overview/what-to-expect/"
       ]
@@ -156,9 +170,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "Next to Terminal 3, CDGVAL and the RER, not Terminal 2. There is no airport shuttle, so take the CDGVAL from Terminal 3–Roissypôle to Terminal 2, then walk to 2A.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "Next to Terminal 3, CDGVAL and the RER, not Terminal 2. There is no airport shuttle, so take the CDGVAL from Terminal 3–Roissypôle to Terminal 2, then walk to 2A. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Hilton Paris Charles de Gaulle Airport, 8 Rue de Rome, Tremblay-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.hilton.com/en/hotels/cdghitw-hilton-paris-charles-de-gaulle-airport/hotel-location/"
       ]
@@ -178,9 +193,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "A short walk from Terminal 3, not Terminal 2. There is no airport shuttle, so take the CDGVAL to Terminal 2 for 2A.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "A short walk from Terminal 3, not Terminal 2. There is no airport shuttle, so take the CDGVAL to Terminal 2 for 2A. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "citizenM Paris Charles de Gaulle Airport, 7 Rue de Rome, Tremblay-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.citizenm.com/hotels/europe/paris/charles-de-gaulle-airport-hotel"
       ]
@@ -200,9 +216,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "To the right of Roissypôle station. Accor: from Terminal 1 or 2, take the CDGVAL (free, every 4 min, 04:00–01:00) and get off at Terminal 3. Flexible rates can be cancelled up to the day of arrival.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "To the right of Roissypôle station. Accor: from Terminal 1 or 2, take the CDGVAL (free, every 4 min, 04:00–01:00) and get off at Terminal 3. Flexible rates can be cancelled up to the day of arrival. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Novotel Paris CDG Airport, Rue de Paris, Roissypôle, Tremblay-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://all.accor.com/hotel/1014/index.en.shtml"
       ]
@@ -222,9 +239,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "Steps from Terminal 3 and directly connected to the Aéroport Charles de Gaulle 1 RER B station, not Terminal 2. Take the CDGVAL to Terminal 2 for 2A.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "Steps from Terminal 3 and directly connected to the Aéroport Charles de Gaulle 1 RER B station, not Terminal 2. Take the CDGVAL to Terminal 2 for 2A. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Radisson Blu CDG Airport Terminal Hotel, Paris, 3 bis Rue de la Haye, Tremblay-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.radissonhotels.com/en-us/hotels/radisson-blu-paris-roissy-cdg-airport"
       ]
@@ -244,9 +262,10 @@
         "note": "Not rechecked: booking engines need dated searches.",
         "verified": false
       },
-      "notes": "About 2 km from CDG (Marriott). The shuttle to Terminal 2 (Level 5, above the TGV station) is on request, not free, and has 8 seats.",
-      "verified": true,
-      "verifiedAt": "2026-12-15",
+      "notes": "About 2 km from CDG (Marriott). The shuttle to Terminal 2 (Level 5, above the TGV station) is on request, not free, and has 8 seats. Map location is approximate and has not been independently verified.",
+      "googleMapsQuery": "Paris Marriott Charles de Gaulle Airport Hotel, Roissy-en-France",
+      "locationApproximate": true,
+      "verified": false,
       "sources": [
         "https://www.marriott.com/en-us/hotels/parmc-paris-marriott-charles-de-gaulle-airport-hotel/overview/what-to-expect/"
       ]
@@ -261,7 +280,13 @@
   "airportGuide": {
     "airport": "CDG",
     "title": "CDG airport guide · Terminal 2A",
-    "summary": "For leaving Paris on Cathay Pacific CX260 from Terminal 2A, Zone 7. Facts gathered 15 Dec 2026. Items marked verified were confirmed on the airline, operator or hotel's own site; every other item says what is unconfirmed.",
+    "summary": "Departing CDG Terminal 2A, Zone 7, on Cathay Pacific. Facts gathered 15 Dec 2026. Verified guide facts carry a date and official sources. Secondary reports, search excerpts, traveller-supplied flight details and rate quotes are identified separately. Map positions are approximate.",
+    "personalFlight": {
+      "flight": "CX260",
+      "from": "CDG",
+      "to": "HKG",
+      "referenceIntro": "Reference guide for departing CDG Terminal 2A on Cathay Pacific. Flight-specific timings apply only to CX260 to Hong Kong on 22 Dec 2026."
+    },
     "corrections": [
       {
         "id": "fix-lounge-0700",
@@ -336,7 +361,6 @@
         "location": "Connector building between 2A and 2C",
         "operator": "American Airlines",
         "accessBasis": "other",
-        "accessNote": "Eligibility isn't taken from aa.com; see \"oneworld Emerald access\" below.",
         "notes": "Open 07:15–13:00 daily. Free food and drinks, self-service bar and Wi-Fi.",
         "verified": true,
         "verifiedAt": "2026-12-15",
@@ -373,14 +397,14 @@
         {
           "mode": "Taxi (fixed fare €65 from the Left Bank)",
           "leaveBy": "07:00–07:15",
-          "arriveBy": "≈ 08:00–08:20",
-          "basis": "35–60 min drive plus 20 min buffer for pre-Christmas traffic on the A1"
+          "arriveBy": "≈ 07:55–08:35",
+          "basis": "35–60 min drive plus 20 min buffer for pre-Christmas traffic on the A1. The arrival window includes the full traffic allowance: 07:00 + 35 + 20 min = 07:55; 07:15 + 60 + 20 min = 08:35."
         },
         {
           "mode": "RER B from the Left Bank (e.g. Denfert-Rochereau)",
           "leaveBy": "06:45–07:00",
           "arriveBy": "≈ 08:05–08:25",
-          "basis": "~10 min to the station, ~45–50 min ride, ~10 min walk from the CDG 2 station to T2A, plus 15 min buffer"
+          "basis": "~10 min to the station, ~45–50 min ride, ~10 min walk from the CDG 2 station to T2A, plus 15 min buffer (80–85 min in total: 06:45 + 80 = 08:05; 07:00 + 85 = 08:25)"
         }
       ],
       "note": "Leaving early isn't wasted: the lounge opens at 07:00 and check-in at 07:35. These times haven't been checked against live traffic or timetables.",
@@ -417,6 +441,7 @@
             "title": "Your flight: CX260 CDG → HKG",
             "body": "Tue 22 Dec 2026, departs 11:35 from Terminal 2A.",
             "note": "Flight details supplied by David, not checked against a published schedule.",
+            "flightSpecific": true,
             "verified": false
           }
         ]
@@ -427,15 +452,27 @@
         "title": "Lounges (airside, 2A/2C connector, Level 2)",
         "items": [
           {
-            "id": "lg-emerald",
-            "title": "oneworld Emerald access",
-            "body": "Cathay Pacific Lounge: a third-party lounge site lists oneworld Emerald/Sapphire entry. CX260 is a same-day oneworld departure on Cathay, so Emerald status should apply. Admirals Club: oneworld Business/First on a same-day ticket, oneworld Sapphire/Emerald on a same-day oneworld flight, Admirals Club members, or a paid day pass ($79 or 7,900 AAdvantage miles, subject to capacity).",
-            "note": "Per-lounge Emerald/Sapphire eligibility comes from secondary sites (flymemaybe.com, loungeiq.com). Cathay's own admittance page is generic and oneworld.com could not be read.",
+            "id": "lg-cathay-status-access",
+            "loungeId": "cdg-cathay-pacific-lounge",
+            "title": "oneworld Emerald/Sapphire access",
+            "body": "Emerald/Sapphire access at this lounge is reported by secondary sources. Cathay's published admission rules are general. Confirm access on the day.",
+            "note": "Lounge-specific Emerald/Sapphire eligibility is from flymemaybe.com (secondary). Cathay's own admittance page is generic and oneworld.com could not be read.",
             "verified": false,
             "sources": [
               "https://flymemaybe.com/en/airport-lounges/paris-cdg",
-              "https://loungeiq.com/lounge/american-airlines-admirals-club-cdg",
               "https://flights.cathaypacific.com/content/cx/en_AU/destinations/lounges/all-lounges-admittance.html"
+            ]
+          },
+          {
+            "id": "lg-aa-status-access",
+            "loungeId": "cdg-aa-admirals-club",
+            "title": "Admirals Club access",
+            "body": "Access is reported by secondary sources for oneworld Business/First on a same-day ticket, oneworld Sapphire/Emerald on a same-day oneworld flight, Admirals Club members, or a paid day pass ($79 or 7,900 AAdvantage miles, subject to capacity). Confirm access on the day.",
+            "note": "Eligibility is from loungeiq.com and flymemaybe.com (secondary), not read on aa.com.",
+            "verified": false,
+            "sources": [
+              "https://loungeiq.com/lounge/american-airlines-admirals-club-cdg",
+              "https://flymemaybe.com/en/airport-lounges/paris-cdg"
             ]
           },
           {

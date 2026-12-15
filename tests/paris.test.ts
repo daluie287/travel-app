@@ -10,6 +10,13 @@ import {
   normalizeTrip, parseTripHash, swapTrip, withFrom, withTo, type Trip,
 } from '../src/lib/trip'
 import { FlightsTab, carriersSummary, noRouteSummary } from '../src/components/FlightsTab'
+import { AirportGuide } from '../src/components/AirportGuide'
+import { HotelsTab } from '../src/components/HotelsTab'
+import { DetailSheet } from '../src/components/DetailSheet'
+import { PROGRAM_LABEL, dayOptionLabel } from '../src/lib/labels'
+import { distanceIsMeaningful, mapsLinkFor } from '../src/lib/geo'
+import agentsMd from '../AGENTS.md?raw'
+import readmeMd from '../README.md?raw'
 import type { DestinationPack } from '../src/types/destination'
 
 const validate = compileSchema(schema)
@@ -226,5 +233,277 @@ describe('Flights tab with Paris', () => {
       expect(html).toContain('CDG airport guide')
       expect(html).not.toContain('Arrival ·')
     }
+  })
+})
+
+const REFERENCE_INTRO =
+  'Reference guide for departing CDG Terminal 2A on Cathay Pacific. Flight-specific timings apply only to CX260 to Hong Kong on 22 Dec 2026.'
+const NO_ROUTE_COPY = 'No route is loaded for this airport pair. No substitute routes are shown.'
+const APPROX = 'Map location is approximate and has not been independently verified.'
+/** All nine ordered Paris pairs without a loaded route: CDG → 4 other hubs, 5 hubs → Paris. */
+const UNSUPPORTED_PARIS_PAIRS: Trip[] = [
+  ...(['singapore', 'new-york', 'san-francisco', 'sydney'] as const).map((to) => t('CDG', to)),
+  ...Object.keys(HUBS).map((from) => t(from, 'paris')),
+]
+const guide = () => paris.airportGuide!
+const guideItem = (id: string) =>
+  [...(guide().corrections ?? []), ...guide().sections.flatMap((s) => s.items)].find((it) => it.id === id)!
+const hotel = (id: string) => paris.hotels.find((h) => h.id === id)!
+// React escapes apostrophes in SSR output.
+const unescape = (html: string) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+
+describe('P1.1 CX260 personalisation only for CDG → HKG', () => {
+  it('there are exactly nine unsupported Paris pairs', () => {
+    expect(UNSUPPORTED_PARIS_PAIRS).toHaveLength(9)
+    for (const trip of UNSUPPORTED_PARIS_PAIRS) expect(noVerifiedRoute(pack(trip.to), trip.from), `${trip.from}→${trip.to}`).toBe(true)
+  })
+  it.each(UNSUPPORTED_PARIS_PAIRS.map((x) => [`${x.from} → ${x.to}`, x] as const))(
+    '%s shows the reference guide with no personal flight, no leave-by table and no "still applies"',
+    (_, trip) => {
+      const html = unescape(renderFlights(trip))
+      expect(html).toContain('CDG airport guide')
+      expect(html).toContain(REFERENCE_INTRO)
+      expect(html).toContain(NO_ROUTE_COPY)
+      expect(html).not.toContain('Your flight')
+      expect(html).not.toContain('ESTIMATE')
+      expect(html).not.toContain('Suggested leave-by')
+      expect(html).not.toContain('guide-leave-by')
+      expect(html).not.toMatch(/still applies/i)
+      expect(html).not.toMatch(/only added once checked/i)
+      expect(html).not.toContain('Best routes')
+    },
+  )
+  it('Any origin → Paris is not personalised either', () => {
+    const html = unescape(renderFlights(t(ANY_ORIGIN, 'paris')))
+    expect(html).toContain(REFERENCE_INTRO)
+    expect(html).not.toContain('Your flight')
+    expect(html).not.toContain('ESTIMATE')
+  })
+  it('CDG → HKG shows the personal flight item and leave-by table, without the reference intro', () => {
+    const html = unescape(renderFlights(t('CDG', 'hong-kong')))
+    expect(html).toContain('Your flight: CX260 CDG → HKG')
+    expect(html).toContain('ESTIMATE')
+    expect(html).toContain('id="guide-leave-by"')
+    expect(html).not.toContain(REFERENCE_INTRO)
+    expect(html).not.toContain(NO_ROUTE_COPY)
+  })
+  it('AirportGuide decides from origin + destination airport', () => {
+    const r = (origin: string, dest: string) => renderToStaticMarkup(createElement(AirportGuide, { pack: paris, origin, destinationAirport: dest }))
+    expect(r('CDG', 'HKG')).toContain('Your flight')
+    expect(r('HKG', 'CDG')).not.toContain('Your flight')
+    expect(r('CDG', 'SIN')).not.toContain('ESTIMATE')
+  })
+})
+
+describe('P1.2 other-chain label makes no Amex/IHG negative claim', () => {
+  it('reads "Other chain"', () => {
+    expect(PROGRAM_LABEL['other-chain']).toBe('Other chain')
+    const html = renderFlights(t('CDG', 'hong-kong'))
+    expect(html).not.toMatch(/no IHG\/Amex perks/)
+    expect(agentsMd).toContain('Chain hotel without a confirmed IHG or Amex benefit in this pack')
+  })
+})
+
+describe('P1.3 / P1.4 Paris hotels: approximate pins, not verified', () => {
+  it('all 8 hotels are unverified with sources, no verifiedAt, the approximate-location note and a name+address Maps query', () => {
+    expect(paris.hotels).toHaveLength(8)
+    for (const h of paris.hotels) {
+      expect(h.verified, h.id).toBe(false)
+      expect(h.verifiedAt, h.id).toBeUndefined()
+      expect(h.sources?.length, h.id).toBeGreaterThan(0)
+      expect(h.notes?.endsWith(APPROX), h.id).toBe(true)
+      expect(h.locationApproximate, h.id).toBe(true)
+      expect(h.googleMapsQuery?.startsWith(h.name), h.id).toBe(true)
+      if (h.address) expect(h.googleMapsQuery, h.id).toContain(h.address.split(',')[0])
+      expect(h.googleMapsQuery, h.id).not.toMatch(/\d+\.\d{3,}/)
+    }
+  })
+  it('Maps links use the query, never coordinates; distances between approximate pins are suppressed', () => {
+    for (const h of paris.hotels) {
+      const url = mapsLinkFor(h)!
+      expect(url).toContain(encodeURIComponent(h.googleMapsQuery!))
+      expect(url).not.toContain(String(h.lat))
+    }
+    const { googleMapsQuery: _q, ...noQuery } = hotel('hilton-paris-cdg')
+    expect(mapsLinkFor(noQuery)).toBeUndefined()
+    expect(distanceIsMeaningful(hotel('holiday-inn-paris-cdg'), hotel('hilton-paris-cdg'))).toBe(false)
+    const html = renderToStaticMarkup(
+      createElement(DetailSheet, { pack: paris, item: hotel('hilton-paris-cdg'), homeBase: hotel('holiday-inn-paris-cdg'), onClose: () => {} }),
+    )
+    expect(html).toContain('Map position is approximate')
+    expect(html).not.toMatch(/min walk|straight-line from/)
+    expect(html).not.toContain(String(hotel('hilton-paris-cdg').lat))
+  })
+  it('Sheraton note is exact and has no superlative', () => {
+    expect(hotel('sheraton-paris-cdg').notes).toBe(
+      `Inside Terminal 2, with direct access to trains, taxis and car rental. Marriott Bonvoy. No IHG points. ${APPROX}`,
+    )
+    expect(JSON.stringify(paris)).not.toMatch(/closest bed/)
+  })
+})
+
+describe('P2 lounge, leave-by and neighbourhood corrections', () => {
+  it('Cathay and Admirals cards stay verified (hours/amenities) and carry no status eligibility themselves', () => {
+    const [cx, aa, prime] = guide().lounges!
+    expect([cx.id, cx.verified, aa.id, aa.verified, prime.id, prime.verified]).toEqual([
+      'cdg-cathay-pacific-lounge', true, 'cdg-aa-admirals-club', true, 'cdg-prime-class-lounge', false,
+    ])
+    for (const l of [cx, aa]) expect(`${l.accessNote ?? ''} ${l.notes ?? ''}`, l.id).not.toMatch(/Emerald|Sapphire/)
+  })
+  it('status eligibility is a separate unverified item rendered directly below each lounge', () => {
+    const cxItem = guideItem('lg-cathay-status-access')
+    expect(cxItem.body).toBe(
+      "Emerald/Sapphire access at this lounge is reported by secondary sources. Cathay's published admission rules are general. Confirm access on the day.",
+    )
+    expect([cxItem.loungeId, cxItem.verified]).toEqual(['cdg-cathay-pacific-lounge', false])
+    const aaItem = guideItem('lg-aa-status-access')
+    expect([aaItem.loungeId, aaItem.verified]).toEqual(['cdg-aa-admirals-club', false])
+    const html = unescape(renderFlights(t('CDG', 'hong-kong')))
+    const pos = (x: string) => html.indexOf(x)
+    expect(pos('Cathay Pacific Lounge')).toBeLessThan(pos(cxItem.body))
+    expect(pos(cxItem.body)).toBeLessThan(pos('American Airlines Admirals Club'))
+    expect(pos('American Airlines Admirals Club')).toBeLessThan(pos(aaItem.body))
+    expect(pos(aaItem.body)).toBeLessThan(pos('Prime Class lounge'))
+  })
+  it('taxi window covers the full traffic allowance and the RER row adds up', () => {
+    const [taxi, rer] = guide().leaveBy!.rows
+    const hm = (x: string) => x.match(/\d\d:\d\d/g)!.map((v) => +v.slice(0, 2) * 60 + +v.slice(3))
+    const [tl0, tl1] = hm(taxi.leaveBy)
+    expect(taxi.arriveBy).toBe('≈ 07:55–08:35')
+    expect(hm(taxi.arriveBy!)).toEqual([tl0 + 35 + 20, tl1 + 60 + 20])
+    expect(taxi.basis).toMatch(/full traffic allowance/)
+    const [rl0, rl1] = hm(rer.leaveBy)
+    expect(hm(rer.arriveBy!)).toEqual([rl0 + 10 + 45 + 10 + 15, rl1 + 10 + 50 + 10 + 15])
+  })
+  it('no compass claim for Roissy; Holiday Inn Express sits under its own unverified Parking PR stop', () => {
+    expect(JSON.stringify(paris)).not.toMatch(/west of the airport/)
+    const nb = paris.map.neighbourhoods.find((n) => n.id === hotel('holiday-inn-express-paris-cdg').neighbourhoodId)!
+    expect([nb.name, nb.verified]).toEqual(['CDGVAL stop: Parking PR', false])
+    expect(paris.hotels.filter((h) => h.neighbourhoodId === nb.id).map((h) => h.id)).toEqual(['holiday-inn-express-paris-cdg'])
+  })
+  it('"(recommended)" only appears for packs with itinerary blocks', () => {
+    expect([3, 5, 7, 10].map((n) => dayOptionLabel(paris, n))).toEqual(['3 days', '5 days', '7 days', '10 days'])
+    expect(dayOptionLabel(pack('singapore'), pack('singapore').recommendedDays)).toMatch(/\(recommended\)$/)
+  })
+  it('rate quote notes render in both the airport guide and the Hotels tab (fallback "Not rechecked")', () => {
+    const note = hotel('sheraton-paris-cdg').rateQuote!.note!
+    const hotelsHtml = renderToStaticMarkup(
+      createElement(HotelsTab, { pack: paris, homeBaseId: paris.defaultHomeBaseId, onSetHomeBase: () => {}, onOpen: () => {} }),
+    )
+    expect(unescape(renderFlights(t('CDG', 'hong-kong')))).toContain(note)
+    expect(unescape(hotelsHtml)).toContain(note)
+    const bare = structuredClone(paris)
+    bare.hotels.forEach((h) => delete h.rateQuote!.note)
+    const bareHtml = renderToStaticMarkup(
+      createElement(HotelsTab, { pack: bare, homeBaseId: bare.defaultHomeBaseId, onSetHomeBase: () => {}, onOpen: () => {} }),
+    )
+    expect(bareHtml.match(/Not rechecked/g)).toHaveLength(8)
+  })
+  it('no-route copy and verification wording (README and pack summary)', () => {
+    expect(paris.flights.notes).toContain(NO_ROUTE_COPY)
+    expect(paris.flights.notes).not.toMatch(/once checked/)
+    const wording =
+      'Verified guide facts carry a date and official sources. Secondary reports, search excerpts, traveller-supplied flight details and rate quotes are identified separately. Map positions are approximate.'
+    expect(guide().summary).toContain(wording)
+    expect(readmeMd).toContain(wording)
+  })
+})
+
+describe('P2.10 / P2.12 validator: explanations and section structure', () => {
+  const errs = (mutate: (p: DestinationPack) => void) => {
+    const p = structuredClone(paris)
+    mutate(p)
+    return referentialErrors(p).join('\n')
+  }
+  it('rejects missing or whitespace-only explanations', () => {
+    expect(errs((p) => (p.airportGuide!.sections[0].items[2].note = '   '))).toMatch(/unverified but has no note/)
+    expect(errs((p) => delete p.airportGuide!.lounges![2].notes)).toMatch(/lounges\[2\].*unverified but has no notes/)
+    expect(errs((p) => (p.airportGuide!.lounges![2].notes = ' \n '))).toMatch(/lounges\[2\].*unverified but has no notes/)
+    expect(errs((p) => delete p.hotels[0].notes)).toMatch(/hotels\[0\].*unverified but has no notes/)
+    expect(errs((p) => (p.hotels[0].notes = '  '))).toMatch(/hotels\[0\].*unverified but has no notes/)
+    expect(errs((p) => delete p.hotels[1].rateQuote!.note)).toMatch(/rateQuote is unverified but has no note/)
+    expect(errs((p) => (p.hotels[1].rateQuote!.note = ' '))).toMatch(/rateQuote is unverified but has no note/)
+    expect(errs((p) => delete p.airportGuide!.leaveBy!.note)).toMatch(/leaveBy is an estimate but has no note/)
+    expect(errs((p) => (p.airportGuide!.leaveBy!.note = '\t'))).toMatch(/leaveBy is an estimate but has no note/)
+  })
+  it('hub packs (no airport guide) are not subject to the hotel-notes rule', () => {
+    for (const slug of Object.values(HUBS)) {
+      const p = structuredClone(pack(slug))
+      p.hotels.forEach((h) => delete h.notes)
+      expect(referentialErrors(p).join('\n'), slug).not.toMatch(/no notes/)
+    }
+  })
+  it('rejects duplicate section kinds and missing check-in / lounges sections', () => {
+    expect(errs((p) => p.airportGuide!.sections.push({ ...structuredClone(p.airportGuide!.sections[4]), id: 'sec-security-2', items: [] }))).toMatch(
+      /kind "security" appears 2 times/,
+    )
+    expect(errs((p) => (p.airportGuide!.sections = p.airportGuide!.sections.filter((s) => s.kind !== 'check-in')))).toMatch(
+      /leaveBy needs exactly one "check-in" section/,
+    )
+    expect(errs((p) => (p.airportGuide!.sections = p.airportGuide!.sections.filter((s) => s.kind !== 'lounges')))).toMatch(
+      /lounges needs exactly one "lounges" section/,
+    )
+    expect(errs((p) => p.airportGuide!.sections.push({ ...structuredClone(p.airportGuide!.sections[0]), id: 'sec-check-in-2', items: [] }))).toMatch(
+      /kind "check-in" appears 2 times[\s\S]*exactly one "check-in"/,
+    )
+  })
+  it('rejects bad lounge links and flight-specific content without a personal flight', () => {
+    expect(errs((p) => (guideItemOf(p, 'lg-aa-status-access').loungeId = 'nope'))).toMatch(/loungeId "nope" is not an airportGuide lounge/)
+    expect(errs((p) => (p.airportGuide!.sections[0].items[0].loungeId = 'cdg-cathay-pacific-lounge'))).toMatch(/not in the lounges section/)
+    expect(errs((p) => delete p.airportGuide!.personalFlight)).toMatch(/flightSpecific but airportGuide has no personalFlight[\s\S]*leaveBy needs airportGuide.personalFlight/)
+  })
+})
+
+function guideItemOf(p: DestinationPack, id: string) {
+  return p.airportGuide!.sections.flatMap((s) => s.items).find((it) => it.id === id)!
+}
+
+/**
+ * P2.11 OFFICIAL-tier-only verified policy. Records sourced from secondary sites, search excerpts, estimates or the
+ * traveller stay unverified. Verified records may cite only these reviewed, exact official URLs (no hostname allowlist).
+ */
+const OFFICIAL_URLS = new Set([
+  'https://www.cathaypacific.com/cx/en_HK/destinations/airports/charles-de-gaulle-airport.html',
+  'https://www.cathaypacific.com/cx/en_HK/destinations/lounges/paris-cdg/cathay-pacific-lounge.html',
+  'https://flights.cathaypacific.com/content/cx/en_AU/destinations/lounges/all-lounges-admittance.html',
+  'https://www.cxagents.com/ta/fr_FR/news/2025/changement-de-terminal-a-l-aeroport-paris---charles-de-gaulle--c.html',
+  'https://www.qantas.com/en-gb/at-the-airport/lounges/locations/paris-partner',
+  'https://www.aa.com/web/i18n/travelInformation/airportAmenities/cdg-club.html',
+  'https://www.ratp.fr/en/titres-et-tarifs/ticket-paris-region-aeroports',
+  'https://www.hilton.com/en/hotels/cdghitw-hilton-paris-charles-de-gaulle-airport/hotel-location/',
+  'https://www.citizenm.com/hotels/europe/paris/charles-de-gaulle-airport-hotel',
+  'https://all.accor.com/hotel/1014/index.en.shtml',
+  'https://www.radissonhotels.com/en-us/hotels/radisson-blu-paris-roissy-cdg-airport',
+])
+
+describe('P2.11 Paris verified policy (OFFICIAL tier only)', () => {
+  it('every verified record cites only reviewed official URLs', () => {
+    for (const { path, v } of verifiables(paris).filter((x) => x.v.verified === true && x.path !== '$')) {
+      for (const u of v.sources as string[]) expect(OFFICIAL_URLS.has(u), `${path}: ${u}`).toBe(true)
+    }
+  })
+  it.each([
+    ['Roissybus correction', 'fix-roissybus'],
+    ['Cathay lounge Emerald/Sapphire eligibility', 'lg-cathay-status-access'],
+    ['Admirals Club eligibility', 'lg-aa-status-access'],
+    ['Priority Pass / Centurion conclusions', 'lg-pp-amex'],
+    ['taxi fares and times (excerpt)', 'gt-taxi'],
+    ['ride-hail (excerpt)', 'gt-vtc'],
+    ['RER timing (excerpt)', 'gt-rer-time'],
+    ['RER station details', 'gt-rer-station'],
+    ['security rules (excerpt)', 'sc-liquids'],
+    ['CX260 schedule (traveller-supplied)', 'ci-cx260'],
+    ['Cathay lounge secondary details', 'lg-cathay-busy'],
+  ])('%s stays unverified', (_, id) => {
+    expect(guideItem(id).verified).toBe(false)
+  })
+  it('Prime Class, the leave-by estimate, all 8 rates, HIX breakfast and the CX260 route stay unverified', () => {
+    expect(guide().lounges!.find((l) => l.id === 'cdg-prime-class-lounge')!.verified).toBe(false)
+    expect(guide().leaveBy!.verified).toBe(false)
+    expect(paris.hotels.map((h) => h.rateQuote!.verified)).toEqual(Array(8).fill(false))
+    const hix = hotel('holiday-inn-express-paris-cdg')
+    expect(hix.notes).toMatch(/Unconfirmed: breakfast included/)
+    expect(hix.verified).toBe(false)
+    expect(pack('hong-kong').flights.origins.CDG.routes.every((r) => !r.verified)).toBe(true)
   })
 })

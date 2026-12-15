@@ -1,4 +1,4 @@
-import type { AccessBasis, Cabin, HotelProgram, PlaceCategory, PlaceTag, PriorityTier, Verifiable } from '../types/destination'
+import type { AccessBasis, Cabin, DestinationPack, HotelProgram, PlaceCategory, PlaceTag, PriorityTier, Verifiable } from '../types/destination'
 
 export const CATEGORY_LABEL: Record<PlaceCategory, string> = {
   restaurant: 'Restaurants',
@@ -58,7 +58,7 @@ export const PROGRAM_LABEL: Record<HotelProgram, string> = {
   'amex-fhr': 'Amex FHR',
   'amex-thc': 'Amex The Hotel Collection',
   independent: 'Independent',
-  'other-chain': 'Other chain · no IHG/Amex perks',
+  'other-chain': 'Other chain',
 }
 
 export const ACCESS_LABEL: Record<AccessBasis, string> = {
@@ -93,4 +93,9 @@ export function formatDate(iso: string): string {
 
 export function priceLabel(level?: number): string {
   return level ? '$'.repeat(level) : ''
+}
+
+/** "7 days", with " (recommended)" only when the pack has an itinerary to recommend a length for. */
+export function dayOptionLabel(pack: Pick<DestinationPack, 'recommendedDays' | 'itinerary'>, n: number): string {
+  return `${n} days${n === pack.recommendedDays && pack.itinerary.blocks.length > 0 ? ' (recommended)' : ''}`
 }

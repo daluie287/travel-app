@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Lounge, Verifiable } from '../types/destination'
+import type { Lounge, RateQuote, Verifiable } from '../types/destination'
 import { ACCESS_LABEL, verifiedLabel } from '../lib/labels'
 
 export function VerifiedPill({ item, className = '' }: { item: Verifiable; className?: string }) {
@@ -76,13 +76,13 @@ export function Tag({ children, tone = 'plain' }: { children: ReactNode; tone?: 
   return <span className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${cls}`}>{children}</span>
 }
 
-/** Source links (host names) for an item, shown small under its text. */
+/** Source links (host names) for an item: each one its own ≥44px tap target, wrapping on narrow screens. */
 export function Sources({ urls }: { urls?: string[] }) {
   if (!urls?.length) return null
   return (
-    <p className="mt-1 text-[11px] leading-snug text-muted">
-      Sources:{' '}
-      {urls.map((u, i) => {
+    <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[11px] leading-snug text-muted">
+      <span>Sources:</span>
+      {urls.map((u) => {
         let host = u
         try {
           host = new URL(u).hostname.replace(/^www\./, '')
@@ -90,33 +90,50 @@ export function Sources({ urls }: { urls?: string[] }) {
           /* keep the raw string */
         }
         return (
-          <span key={u}>
-            {i > 0 && ', '}
-            <a href={u} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-accent">
-              {host}
-            </a>
-          </span>
+          <a
+            key={u}
+            href={u}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 min-w-11 items-center underline decoration-line underline-offset-2 [overflow-wrap:anywhere] hover:text-accent"
+          >
+            {host}
+          </a>
         )
       })}
+    </div>
+  )
+}
+
+/** A quoted hotel rate. Unverified quotes show their note (fallback "Not rechecked"). Shared by the Hotels tab and airport guides. */
+export function RateQuoteLine({ quote, className = '' }: { quote: RateQuote; className?: string }) {
+  const caveat = quote.verified ? '' : quote.note?.trim() || 'Not rechecked'
+  return (
+    <p className={`text-sm text-ink-2 ${className}`}>
+      <span className="font-semibold tabular-nums text-ink">{quote.amount}</span>
+      <span className="text-muted"> · {quote.label}</span>
+      {caveat && <span className="block text-xs leading-snug text-muted">{caveat}</span>}
     </p>
   )
 }
 
-export function LoungeRow({ l, showSources = false }: { l: Lounge; showSources?: boolean }) {
+/** A lounge: name and verification badge on one row, details full width below. */
+export function LoungeRow({ l, showSources = false, children }: { l: Lounge; showSources?: boolean; children?: ReactNode }) {
   const fallback = l.accessBasis === 'centurion' || l.accessBasis === 'priority-pass'
   return (
-    <li className="flex items-start justify-between gap-3 border-b border-line/70 py-3 last:border-0">
-      <div className="min-w-0">
-        <div className="font-medium leading-snug">{l.name}</div>
-        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-          <Tag tone="ink">{l.airport}</Tag>
-          <Tag tone={fallback ? 'plain' : 'accent'}>{ACCESS_LABEL[l.accessBasis]}</Tag>
-          {[l.terminal, l.location].filter(Boolean).join(' · ')}
-        </div>
-        {(l.accessNote || l.notes) && <p className="mt-1 text-sm leading-snug text-ink-2">{[l.accessNote, l.notes].filter(Boolean).join(' ')}</p>}
-        {showSources && <Sources urls={l.sources} />}
+    <li className="border-b border-line/70 py-3 last:border-0">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 font-medium leading-snug">{l.name}</div>
+        <VerifiedPill item={l} />
       </div>
-      <VerifiedPill item={l} />
+      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+        <Tag tone="ink">{l.airport}</Tag>
+        <Tag tone={fallback ? 'plain' : 'accent'}>{ACCESS_LABEL[l.accessBasis]}</Tag>
+        {[l.terminal, l.location].filter(Boolean).join(' · ')}
+      </div>
+      {(l.accessNote || l.notes) && <p className="mt-1 text-sm leading-snug text-ink-2">{[l.accessNote, l.notes].filter(Boolean).join(' ')}</p>}
+      {showSources && <Sources urls={l.sources} />}
+      {children}
     </li>
   )
 }

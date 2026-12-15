@@ -151,6 +151,10 @@ const schema = {
         notes: text,
         googleMapsQuery: text,
         placeId: text,
+        locationApproximate: {
+          type: 'boolean',
+          description: 'true = lat/lng is an approximate placement, so the UI shows no computed distance/walk time and no coordinate-based Maps link',
+        },
       },
       ['id', 'name', 'program', 'neighbourhoodId', 'lat', 'lng'],
     ),
@@ -211,7 +215,26 @@ const schema = {
     ),
     tip: obj({ id, title: text, body: text }, ['id', 'title', 'body']),
     // Optional airport guide (e.g. Paris CDG). Items left unverified must say what is unconfirmed in `note` (validate-core).
-    guideItem: obj({ id, title: text, body: text, note: { ...text, description: 'What is unconfirmed (required when verified is false)' } }, ['id', 'title', 'body']),
+    guideItem: obj(
+      {
+        id,
+        title: text,
+        body: text,
+        note: { ...text, description: 'What is unconfirmed (required when verified is false)' },
+        flightSpecific: { type: 'boolean', description: 'true = shown only for the guide\'s personalFlight airport pair' },
+        loungeId: { ...id, description: 'Lounges section only: render directly below this airportGuide.lounges entry' },
+      },
+      ['id', 'title', 'body'],
+    ),
+    personalFlight: plain(
+      {
+        flight: { ...text, description: 'e.g. "CX260"' },
+        from: airport,
+        to: airport,
+        referenceIntro: { ...text, description: 'Shown instead of flight-specific content for every other airport pair' },
+      },
+      ['flight', 'from', 'to', 'referenceIntro'],
+    ),
     guideSection: plain(
       {
         id,
@@ -240,6 +263,7 @@ const schema = {
         airport,
         title: text,
         summary: text,
+        personalFlight: { $ref: '#/$defs/personalFlight' },
         corrections: { type: 'array', items: { $ref: '#/$defs/guideItem' } },
         lounges: { $ref: '#/$defs/lounges' },
         leaveBy: { $ref: '#/$defs/leaveBy' },

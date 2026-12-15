@@ -137,13 +137,12 @@ export function FlightsTab({
         <Card className="mt-3 border-dashed bg-paper">
           <p className="font-medium">{noRouteSummary(pack, requestedOrigin)}</p>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
-            Routes are only added once checked, so none are shown here (not even substitutes).
-            {guidePack?.airportGuide && ` The ${guidePack.airportGuide.airport} airport guide below still applies.`}
+            No route is loaded for this airport pair. No substitute routes are shown.
           </p>
         </Card>
       )}
 
-      {guidePack && <AirportGuide pack={guidePack} />}
+      {guidePack && <AirportGuide pack={guidePack} origin={requestedOrigin} destinationAirport={dest} />}
 
       {!noRoute && (
         <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

@@ -1,6 +1,6 @@
-import type { DestinationPack, GuideItem, GuideSection, Hotel, LeaveBy } from '../types/destination'
+import type { AirportGuide as Guide, DestinationPack, GuideItem, GuideSection, Hotel, LeaveBy } from '../types/destination'
 import { PROGRAM_LABEL } from '../lib/labels'
-import { Card, LoungeRow, SectionTitle, Sources, Tag, VerifiedPill } from './ui'
+import { Card, LoungeRow, RateQuoteLine, SectionTitle, Sources, Tag, VerifiedPill } from './ui'
 
 const sectionId = (kind: string) => `guide-${kind}`
 
@@ -39,13 +39,7 @@ function HotelRow({ h, area }: { h: Hotel; area: string }) {
         <Tag tone={h.program === 'ihg-diamond-ambassador' ? 'ink' : 'plain'}>{PROGRAM_LABEL[h.program]}</Tag>
         {area}
       </div>
-      {q && (
-        <p className="mt-1.5 text-sm text-ink-2">
-          <span className="font-semibold tabular-nums text-ink">{q.amount}</span>
-          <span className="text-muted"> · {q.label}</span>
-          {!q.verified && <span className="text-muted"> · not rechecked</span>}
-        </p>
-      )}
+      {q && <RateQuoteLine quote={q} className="mt-1.5" />}
       {h.notes && <p className="mt-1 text-sm leading-relaxed text-ink-2">{h.notes}</p>}
       <Sources urls={h.sources} />
     </li>
@@ -61,7 +55,22 @@ function LeaveByTable({ lb }: { lb: LeaveBy }) {
           <span className="shrink-0 rounded-full border border-warn/50 bg-warn/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-warn">ESTIMATE</span>
         </div>
         <p className="mt-1 text-sm text-muted">{lb.flight}</p>
-        <table className="mt-3 w-full text-left text-sm">
+        {/* Below 400px the rows stack; from 400px up they form a table. */}
+        <ul className="mt-3 text-sm min-[400px]:hidden">
+          {lb.rows.map((r) => (
+            <li key={r.mode} className="border-b border-line/70 py-2 last:border-0">
+              <div className="font-medium leading-snug">{r.mode}</div>
+              <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+                <dt className="text-[11px] uppercase tracking-wider text-muted">Leave by</dt>
+                <dd className="font-semibold tabular-nums">{r.leaveBy}</dd>
+                <dt className="text-[11px] uppercase tracking-wider text-muted">At T2A</dt>
+                <dd className="tabular-nums text-ink-2">{r.arriveBy ?? '—'}</dd>
+              </dl>
+              <div className="mt-1 text-xs leading-snug text-muted">{r.basis}</div>
+            </li>
+          ))}
+        </ul>
+        <table className="mt-3 hidden w-full text-left text-sm min-[400px]:table">
           <thead>
             <tr className="border-b border-line text-[11px] uppercase tracking-wider text-muted">
               <th className="py-1.5 pr-2 font-semibold">How</th>
@@ -94,32 +103,44 @@ function LeaveByTable({ lb }: { lb: LeaveBy }) {
   )
 }
 
-function SectionView({ section, pack }: { section: GuideSection; pack: DestinationPack }) {
+function SectionView({ section, pack, personal }: { section: GuideSection; pack: DestinationPack; personal: boolean }) {
   const guide = pack.airportGuide!
   const area = new Map(pack.map.neighbourhoods.map((n) => [n.id, n.name]))
   const lounges = section.kind === 'lounges' ? (guide.lounges ?? []) : []
   const hotels = section.kind === 'hotels' ? pack.hotels : []
+  const visible = section.items.filter((it) => personal || !it.flightSpecific)
+  // Items tied to a lounge (e.g. unverified status eligibility) render directly below that lounge.
+  const byLounge = (id: string) => visible.filter((it) => it.loungeId === id)
+  const items = visible.filter((it) => !it.loungeId || !lounges.some((l) => l.id === it.loungeId))
   return (
     <section id={sectionId(section.kind)} className="mt-6 scroll-mt-24">
       <h3 className="mb-2 font-display text-xl leading-tight">{section.title}</h3>
       <Card>
         {lounges.length > 0 && (
-          <ul className={section.items.length ? 'mb-3 border-b border-line pb-1' : ''}>
+          <ul className={items.length ? 'mb-3 border-b border-line pb-1' : ''}>
             {lounges.map((l) => (
-              <LoungeRow key={l.id} l={l} showSources />
+              <LoungeRow key={l.id} l={l} showSources>
+                {byLounge(l.id).length > 0 && (
+                  <ul className="mt-2 rounded-xl border border-line/70 bg-paper px-3 pt-3 pb-1">
+                    {byLounge(l.id).map((it) => (
+                      <ItemRow key={it.id} it={it} />
+                    ))}
+                  </ul>
+                )}
+              </LoungeRow>
             ))}
           </ul>
         )}
         {hotels.length > 0 && (
-          <ul className={section.items.length ? 'mb-3 border-b border-line pb-1' : ''}>
+          <ul className={items.length ? 'mb-3 border-b border-line pb-1' : ''}>
             {hotels.map((h) => (
               <HotelRow key={h.id} h={h} area={area.get(h.neighbourhoodId) ?? ''} />
             ))}
           </ul>
         )}
-        {section.items.length > 0 && (
+        {items.length > 0 && (
           <ul>
-            {section.items.map((it) => (
+            {items.map((it) => (
               <ItemRow key={it.id} it={it} />
             ))}
           </ul>
@@ -129,17 +150,31 @@ function SectionView({ section, pack }: { section: GuideSection; pack: Destinati
   )
 }
 
+/** True when the trip is the guide's own flight pair (e.g. CDG → HKG for CX260). */
+export function isPersonalFlightPair(guide: Guide, origin: string, destinationAirport: string): boolean {
+  const pf = guide.personalFlight
+  return !!pf && pf.from === origin && pf.to === destinationAirport
+}
+
 /** Departure-airport guide (e.g. Paris CDG): corrections, check-in, leave-by estimate, lounges, transport, layout, security, hotels. */
-export function AirportGuide({ pack }: { pack: DestinationPack }) {
+export function AirportGuide({ pack, origin, destinationAirport }: { pack: DestinationPack; origin: string; destinationAirport: string }) {
   const guide = pack.airportGuide
   if (!guide) return null
+  // Flight-specific items and the leave-by table only for the guide's own pair; every other pair gets the reference intro.
+  const personal = isPersonalFlightPair(guide, origin, destinationAirport)
+  const leaveBy = personal ? guide.leaveBy : undefined
   const jumps = guide.sections.flatMap((s) => [
     { id: sectionId(s.kind), label: s.title.split(' (')[0] },
-    ...(s.kind === 'check-in' && guide.leaveBy ? [{ id: sectionId('leave-by'), label: 'Leave-by' }] : []),
+    ...(s.kind === 'check-in' && leaveBy ? [{ id: sectionId('leave-by'), label: 'Leave-by' }] : []),
   ])
   return (
     <section aria-label={guide.title} className="mt-5">
       <SectionTitle kicker={`Departing ${guide.airport}`}>{guide.title}</SectionTitle>
+      {!personal && guide.personalFlight && (
+        <p className="mb-2 rounded-xl border border-line bg-paper px-3 py-2 text-sm font-medium leading-relaxed text-ink">
+          {guide.personalFlight.referenceIntro}
+        </p>
+      )}
       <p className="text-sm leading-relaxed text-ink-2">{guide.summary}</p>
 
       {guide.corrections?.length ? (
@@ -159,7 +194,7 @@ export function AirportGuide({ pack }: { pack: DestinationPack }) {
             key={j.id}
             type="button"
             onClick={() => document.getElementById(j.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="min-h-9 shrink-0 rounded-full border border-line bg-card px-3 text-[13px] text-ink-2 hover:border-ink-2"
+            className="min-h-11 shrink-0 rounded-full border border-line bg-card px-3 text-[13px] text-ink-2 hover:border-ink-2"
           >
             {j.label}
           </button>
@@ -168,8 +203,8 @@ export function AirportGuide({ pack }: { pack: DestinationPack }) {
 
       {guide.sections.map((s) => (
         <div key={s.id}>
-          <SectionView section={s} pack={pack} />
-          {s.kind === 'check-in' && guide.leaveBy && <LeaveByTable lb={guide.leaveBy} />}
+          <SectionView section={s} pack={pack} personal={personal} />
+          {s.kind === 'check-in' && leaveBy && <LeaveByTable lb={leaveBy} />}
         </div>
       ))}
     </section>

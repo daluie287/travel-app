@@ -3,6 +3,7 @@ import type { DestinationPack, TripLength } from '../types/destination'
 import { TRIP_LENGTHS } from '../types/destination'
 import { offlineStore } from '../lib/pwa'
 import { ANY_ORIGIN, type Hub, type Trip } from '../lib/trip'
+import { dayOptionLabel } from '../lib/labels'
 import { VerifiedPill } from './ui'
 
 function InlineSelect<T extends string | number>({
@@ -124,7 +125,7 @@ export function SentenceHeader({
     { value: ANY_ORIGIN, label: 'Any origin (all hubs)' },
   ]
   const toOptions = hubs.map((h) => ({ value: h.slug, label: `${h.name} (${h.code})` }))
-  const dayOptions = TRIP_LENGTHS.map((n) => ({ value: n, label: `${n} days${n === pack.recommendedDays ? ' (recommended)' : ''}` }))
+  const dayOptions = TRIP_LENGTHS.map((n) => ({ value: n, label: dayOptionLabel(pack, n) }))
   const fromHub = hubs.find((h) => h.code === trip.from)
   const fromName = fromHub?.name ?? 'anywhere'
   const fromCode = fromHub?.code ?? 'Any'

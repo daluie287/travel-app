@@ -595,6 +595,10 @@
           "type": "string",
           "minLength": 1
         },
+        "locationApproximate": {
+          "type": "boolean",
+          "description": "true = lat/lng is an approximate placement, so the UI shows no computed distance/walk time and no coordinate-based Maps link"
+        },
         "verified": {
           "type": "boolean",
           "description": "true only once a human/agent has checked this against sources"
@@ -963,6 +967,15 @@
           "minLength": 1,
           "description": "What is unconfirmed (required when verified is false)"
         },
+        "flightSpecific": {
+          "type": "boolean",
+          "description": "true = shown only for the guide's personalFlight airport pair"
+        },
+        "loungeId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Lounges section only: render directly below this airportGuide.lounges entry"
+        },
         "verified": {
           "type": "boolean",
           "description": "true only once a human/agent has checked this against sources"
@@ -977,6 +990,36 @@
             "type": "string",
             "format": "uri"
           }
+        }
+      }
+    },
+    "personalFlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flight",
+        "from",
+        "to",
+        "referenceIntro"
+      ],
+      "properties": {
+        "flight": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. \"CX260\""
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "referenceIntro": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shown instead of flight-specific content for every other airport pair"
         }
       }
     },
@@ -1118,6 +1161,9 @@
         "summary": {
           "type": "string",
           "minLength": 1
+        },
+        "personalFlight": {
+          "$ref": "#/$defs/personalFlight"
         },
         "corrections": {
           "type": "array",

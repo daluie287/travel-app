@@ -58,3 +58,21 @@ export function googleMapsUrl(item: { name: string; lat: number; lng: number; pl
   const base = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
   return item.placeId ? `${base}&query_place_id=${encodeURIComponent(item.placeId)}` : base
 }
+
+type MaybeApproximate = { locationApproximate?: boolean }
+
+/** Computed distances and walk times are shown only when neither end is an approximate map pin. */
+export function distanceIsMeaningful(a: LatLng & MaybeApproximate, b: LatLng & MaybeApproximate): boolean {
+  return !a.locationApproximate && !b.locationApproximate
+}
+
+/**
+ * Google Maps link for an item, or undefined when the only thing to link would be approximate coordinates
+ * (an approximate pin without a `googleMapsQuery` or `placeId`).
+ */
+export function mapsLinkFor(
+  item: { name: string; lat: number; lng: number; placeId?: string; googleMapsQuery?: string } & MaybeApproximate,
+): string | undefined {
+  if (item.locationApproximate && !item.googleMapsQuery && !item.placeId) return undefined
+  return googleMapsUrl(item)
+}

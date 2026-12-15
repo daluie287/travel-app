@@ -133,25 +133,54 @@ export function referentialErrors(pack) {
 
   // Optional airport guide (airport-focused packs such as Paris CDG).
   const guide = pack.airportGuide
+  const explained = (x) => typeof x === 'string' && x.trim().length > 0
   if (guide) {
     if (guide.airport !== pack.flights.destinationAirport)
       errors.push(`airportGuide.airport ${guide.airport} is not the pack's airport ${pack.flights.destinationAirport}`)
     checkVerified(guide, 'airportGuide')
-    const guideItem = (it, where) => {
+    const pf = guide.personalFlight
+    if (pf) {
+      if (pf.from !== guide.airport) errors.push(`airportGuide.personalFlight.from ${pf.from} is not the guide airport ${guide.airport}`)
+      if (pf.to === pf.from) errors.push('airportGuide.personalFlight.to must differ from personalFlight.from')
+    }
+    const guideLoungeIds = new Set((guide.lounges ?? []).map((l) => l.id))
+    const guideItem = (it, where, sectionKind) => {
       addId(it.id, where)
       checkVerified(it, where)
-      if (!it.verified && !it.note) errors.push(`${where} (${it.id}) is unverified but has no note saying what is unconfirmed`)
+      if (!it.verified && !explained(it.note)) errors.push(`${where} (${it.id}) is unverified but has no note saying what is unconfirmed`)
+      if (it.flightSpecific && !pf) errors.push(`${where} (${it.id}) is flightSpecific but airportGuide has no personalFlight`)
+      if (it.loungeId !== undefined) {
+        if (sectionKind !== 'lounges') errors.push(`${where} (${it.id}) has loungeId but is not in the lounges section`)
+        else if (!guideLoungeIds.has(it.loungeId)) errors.push(`${where} (${it.id}) loungeId "${it.loungeId}" is not an airportGuide lounge`)
+      }
     }
-    ;(guide.corrections ?? []).forEach((it, i) => guideItem(it, `airportGuide.corrections[${i}]`))
+    ;(guide.corrections ?? []).forEach((it, i) => guideItem(it, `airportGuide.corrections[${i}]`, undefined))
     ;(guide.lounges ?? []).forEach((l, i) => {
       const where = `airportGuide.lounges[${i}]`
       addId(l.id, where)
       checkVerified(l, where)
       if (l.airport !== guide.airport) errors.push(`${where} airport ${l.airport} is not the guide airport ${guide.airport}`)
+      if (!l.verified && !explained(l.notes)) errors.push(`${where} (${l.id}) is unverified but has no notes saying what is unconfirmed`)
     })
+    const kindCount = new Map()
     guide.sections.forEach((sec, i) => {
       addId(sec.id, `airportGuide.sections[${i}]`)
-      sec.items.forEach((it, j) => guideItem(it, `airportGuide.sections[${i}].items[${j}]`))
+      kindCount.set(sec.kind, (kindCount.get(sec.kind) ?? 0) + 1)
+      sec.items.forEach((it, j) => guideItem(it, `airportGuide.sections[${i}].items[${j}]`, sec.kind))
+    })
+    for (const [kind, n] of kindCount) if (n > 1) errors.push(`airportGuide.sections: kind "${kind}" appears ${n} times (each kind at most once)`)
+    if (guide.leaveBy) {
+      if (kindCount.get('check-in') !== 1) errors.push('airportGuide.leaveBy needs exactly one "check-in" section (the table renders after it)')
+      if (!explained(guide.leaveBy.note)) errors.push('airportGuide.leaveBy is an estimate but has no note explaining it')
+      if (!pf) errors.push('airportGuide.leaveBy needs airportGuide.personalFlight (it is flight-specific)')
+    }
+    if ((guide.lounges ?? []).length && kindCount.get('lounges') !== 1)
+      errors.push('airportGuide.lounges needs exactly one "lounges" section (the lounges render inside it)')
+    // Airport-guide packs: unverified hotels and rate quotes must explain themselves (hub packs are exempt).
+    pack.hotels.forEach((h, i) => {
+      if (!h.verified && !explained(h.notes)) errors.push(`hotels[${i}] (${h.id}) is unverified but has no notes saying what is unconfirmed`)
+      if (h.rateQuote && !h.rateQuote.verified && !explained(h.rateQuote.note))
+        errors.push(`hotels[${i}] (${h.id}).rateQuote is unverified but has no note`)
     })
   }
   pack.hotels.forEach((h) => h.rateQuote && checkVerified(h.rateQuote, `${h.id}.rateQuote`))

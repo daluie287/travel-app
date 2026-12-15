@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import type { DestinationPack, Hotel } from '../types/destination'
 import { PROGRAM_LABEL, priceLabel } from '../lib/labels'
 import { hotelsInNeighbourhoods, toggle } from '../lib/filters'
-import { Card, Chip, ChipRow, SectionTitle, Tag, VerifiedPill } from './ui'
+import { Card, Chip, ChipRow, RateQuoteLine, SectionTitle, Tag, VerifiedPill } from './ui'
 
 const PROGRAM_TONE: Record<Hotel['program'], string> = {
   'ihg-diamond-ambassador': 'border-ink bg-ink text-paper',
@@ -49,16 +49,7 @@ function HotelCard({
         {hotel.priceLevel ? ` · ${priceLabel(hotel.priceLevel)}` : ''}
         {hotel.address ? ` · ${hotel.address}` : ''}
       </div>
-      {hotel.rateQuote && (
-        <p className="mt-1 text-sm text-ink-2">
-          <span className="font-semibold tabular-nums text-ink">{hotel.rateQuote.amount}</span>
-          <span className="text-muted">
-            {' '}
-            · {hotel.rateQuote.label}
-            {hotel.rateQuote.verified ? '' : ' · not rechecked'}
-          </span>
-        </p>
-      )}
+      {hotel.rateQuote && <RateQuoteLine quote={hotel.rateQuote} className="mt-1" />}
       {hotel.diamondPerks?.length ? (
         <div className="mt-3">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">Diamond Ambassador perks</div>
